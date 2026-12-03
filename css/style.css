@@ -319,3 +319,44 @@ ul.plain{margin:0;padding-inline-start:20px}
   .trip-page{width:100%;max-width:none}
   .trip-card{break-inside:avoid;box-shadow:none}
 }
+
+/* ===== حركات الظهور والبطاقات ===== */
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes heroSettle{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
+
+/* دخول الصفحة: الهيدر والهيرو ثم المحتوى */
+.site-header{animation:slideDown .45s ease both}
+.hero-image{animation:heroSettle 1.6s ease both}
+.hero-content{animation:riseIn .8s cubic-bezier(.2,.7,.3,1) .12s both}
+main{animation:fadeIn .5s ease both}
+
+/* البطاقات تدخل واحدة ورا التانية */
+.grid>*,.city-index-grid>*,.catalog-grid>*{animation:riseIn .55s cubic-bezier(.2,.7,.3,1) both}
+.grid>:nth-child(1),.city-index-grid>:nth-child(1),.catalog-grid>:nth-child(1){animation-delay:.04s}
+.grid>:nth-child(2),.city-index-grid>:nth-child(2),.catalog-grid>:nth-child(2){animation-delay:.08s}
+.grid>:nth-child(3),.city-index-grid>:nth-child(3),.catalog-grid>:nth-child(3){animation-delay:.12s}
+.grid>:nth-child(4),.city-index-grid>:nth-child(4),.catalog-grid>:nth-child(4){animation-delay:.16s}
+.grid>:nth-child(5),.city-index-grid>:nth-child(5),.catalog-grid>:nth-child(5){animation-delay:.2s}
+.grid>:nth-child(6),.city-index-grid>:nth-child(6),.catalog-grid>:nth-child(6){animation-delay:.24s}
+.grid>:nth-child(7),.city-index-grid>:nth-child(7),.catalog-grid>:nth-child(7){animation-delay:.28s}
+.grid>:nth-child(8),.city-index-grid>:nth-child(8),.catalog-grid>:nth-child(8){animation-delay:.32s}
+.grid>:nth-child(9),.city-index-grid>:nth-child(9),.catalog-grid>:nth-child(9){animation-delay:.36s}
+.grid>:nth-child(10),.city-index-grid>:nth-child(10),.catalog-grid>:nth-child(10){animation-delay:.4s}
+.grid>:nth-child(11),.city-index-grid>:nth-child(11),.catalog-grid>:nth-child(11){animation-delay:.44s}
+.grid>:nth-child(12),.city-index-grid>:nth-child(12),.catalog-grid>:nth-child(12){animation-delay:.48s}
+.grid>:nth-child(n+13),.city-index-grid>:nth-child(n+13),.catalog-grid>:nth-child(n+13){animation-delay:.52s}
+
+/* رفعة خفيفة عند المرور بالماوس */
+.home-card,.catalog-card,.city-index-card,.search-result-card{transition:transform .25s ease,box-shadow .25s ease}
+.home-card:hover,.catalog-card:hover,.search-result-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.12)}
+.city-index-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.12)}
+
+/* احترام تقليل الحركة في إعدادات الجهاز */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{
+  *,*::before,*::after{animation:none!important}
+}
