@@ -1,10 +1,38 @@
 {
-  "cities": ["giza", "luxor"],
-  "landmarks": [
-    "pyramids-of-giza",
-    "great-sphinx",
-    "grand-egyptian-museum",
-    "karnak-temple",
-    "luxor-temple"
-  ]
+ "cities": [
+  "giza",
+  "luxor",
+  "cairo",
+  "alexandria",
+  "port-said",
+  "suez",
+  "damietta",
+  "dakahlia",
+  "sharqia",
+  "qalyubia",
+  "kafr-el-sheikh",
+  "gharbia",
+  "monufia",
+  "beheira",
+  "ismailia",
+  "beni-suef",
+  "faiyum",
+  "minya",
+  "asyut",
+  "sohag",
+  "qena",
+  "aswan",
+  "red-sea",
+  "new-valley",
+  "matruh",
+  "north-sinai",
+  "south-sinai"
+ ],
+ "landmarks": [
+  "pyramids-of-giza",
+  "great-sphinx",
+  "grand-egyptian-museum",
+  "karnak-temple",
+  "luxor-temple"
+ ]
 }
