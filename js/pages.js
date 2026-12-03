@@ -329,7 +329,7 @@ function renderCity(d) {
     </div>
     <div class="cover">${imgTag(c.image, c.name)}</div>
     ${section(UI.aboutCity, `<div class="prose">${paras(c.summary)}</div>`)}
-    ${section(UI.location, `<div class="prose">${paras(c.location)}</div>`)}
+    ${c.location ? section(UI.location, `<div class="prose">${paras(c.location)}</div>`) : ''}
     ${section(UI.historyCity, `<div class="prose">${paras(c.history)}</div>`)}
     <div class="profile-actions">${favoriteButton({ type: 'city', id: c.id, name: c.name, url: `city.html?id=${encodeURIComponent(c.id)}`, image: c.image, mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.name}, Egypt`)}` })}<a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.name}, Egypt`)}" target="_blank" rel="noopener noreferrer">افتح موقع ${esc(c.name)} على الخريطة</a></div>
     ${section(UI.landmarksOfCity, ls.length ? `<div class="grid">${ls.map(landmarkCard).join('')}</div>` : '')}

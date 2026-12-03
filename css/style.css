@@ -398,3 +398,49 @@ main{animation:fadeIn .5s ease both}
 .gallery .ph img,.search-result-photo img{transition:transform .5s ease}
 .gallery figure:hover .ph img,.search-result-card:hover .search-result-photo img{transform:scale(1.06)}
 .search-result-photo{position:relative;overflow:hidden}
+
+/* ===== خلفية الموقع: صورة الهيرو نفسها ثابتة في كل الصفحات ===== */
+body{background:var(--bg)}
+body::before{
+  content:"";position:fixed;inset:-2%;z-index:-2;
+  background:url("../assets/images/hero-egypt.webp") center/cover no-repeat;
+  filter:saturate(.85) brightness(.75);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(8,16,18,.55),rgba(8,16,18,.72) 55%,rgba(8,16,18,.8));
+}
+
+/* ===== كروت بزجاج مصنفر (مستوحى من بوستر الفيديو) ===== */
+.card,.home-card,.catalog-card,.city-index-card,.search-result-card,.governorate-card,
+.trip-card,.atlas-card,.fact,.search-panel,.atlas-map-panel,.trip-page .notice{
+  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
+  -webkit-backdrop-filter:blur(14px) saturate(135%);
+  backdrop-filter:blur(14px) saturate(135%);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
+}
+/* طبقة اللون اللي تطلع من تحت لفوق عند المرور (زي البوستر) */
+.card,.home-card,.catalog-card,.city-index-card,.search-result-card,.governorate-card,.atlas-card{position:relative;overflow:hidden}
+.card::after,.home-card::after,.catalog-card::after,.city-index-card::after,
+.search-result-card::after,.governorate-card::after,.atlas-card::after{
+  content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(0deg,rgba(226,181,113,.22),rgba(143,195,200,.14) 55%,rgba(143,195,200,0));
+  transform:translateY(100%);opacity:0;
+  transition:transform .65s cubic-bezier(.2,.7,.3,1),opacity .35s ease;
+}
+@media (hover:hover){
+  .card:hover::after,.home-card:hover::after,.catalog-card:hover::after,.city-index-card:hover::after,
+  .search-result-card:hover::after,.governorate-card:hover::after,.atlas-card:hover::after{
+    transform:translateY(0);opacity:1;
+  }
+}
+/* الهيدر والفوتر فوق الخلفية */
+.site-header{background:rgba(10,18,20,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.site-footer{background:rgba(6,12,14,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* رأس الصفحة: لوحة خفيفة تضمن وضوح النص فوق صورة الخلفية */
+.page-head{padding:18px 20px;margin:16px 0 8px;border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(8,16,18,.62),rgba(8,16,18,.34));
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.08)}
