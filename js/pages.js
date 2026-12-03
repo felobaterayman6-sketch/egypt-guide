@@ -9,13 +9,19 @@ const paras = v => toArray(v).map(t => `<p>${esc(t)}</p>`).join('');
 const cityById = (d, id) => d.cities.find(c => c.id === id);
 
 function landmarkCard(l, extraClass = '') {
-  return `<article class="card${extraClass ? ` ${extraClass}` : ''}"><div class="thumb">${imgTag(l.image, l.name)}</div><div>
+  const info = [l.governorate, l.built, l.visit_status].filter(Boolean).slice(0, 2).map(esc).join(' · ');
+  return `<article class="card${extraClass ? ` ${extraClass}` : ''}"><div class="thumb">${imgTag(l.image, l.name)}${info ? `<span class="card-info">${info}</span>` : ''}</div><div>
     <h3>${esc(l.name)}</h3><p>${esc(l.summary)}</p>
     <a class="more" href="landmark.html?id=${encodeURIComponent(l.id)}">${esc(UI.readMore)}</a>
     ${favoriteButton({ type: 'landmark', id: l.id, name: l.name, governorate: l.governorate || '', url: `landmark.html?id=${encodeURIComponent(l.id)}`, image: l.image, mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.name}, Egypt`)}` })}</div></article>`;
 }
 function cityCard(c, extraClass = '') {
-  return `<article class="card${extraClass ? ` ${extraClass}` : ''}"><div class="thumb">${imgTag(c.image, c.name)}</div><div>
+  const bits = [
+    toArray(c.images).length ? `${toArray(c.images).length} صور` : '',
+    toArray(c.foods).length ? `${toArray(c.foods).length} أكلات` : '',
+    toArray(c.history).length ? `${toArray(c.history).length} محطات تاريخية` : ''
+  ].filter(Boolean).join(' · ');
+  return `<article class="card${extraClass ? ` ${extraClass}` : ''}"><div class="thumb">${imgTag(c.image, c.name)}${bits ? `<span class="card-info">${esc(bits)}</span>` : ''}</div><div>
     <h3>${esc(c.name)}</h3><p>${esc(c.summary)}</p>
     <a class="more" href="city.html?id=${encodeURIComponent(c.id)}">${esc(UI.readMore)}</a>
     ${favoriteButton({ type: 'city', id: c.id, name: c.name, url: `city.html?id=${encodeURIComponent(c.id)}`, image: c.image, mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.name}, Egypt`)}` })}</div></article>`;
@@ -34,9 +40,13 @@ const gallery = items => toArray(items).length
       `<figure><div class="ph">${imgTag(i.src, i.caption)}</div><figcaption>${esc(i.caption)}</figcaption></figure>`).join('')}</div>` : '';
 
 /* ---------- الرئيسية ---------- */
+/* المحافظات المعروضة على الرئيسية: 8 كروت في صفين (4 × 4) — عدّل الترتيب من هنا */
+const HOME_CITY_IDS = ['cairo','giza','luxor','aswan','alexandria','red-sea','south-sinai','matruh'];
 function renderHome({ site, cities, landmarks }) {
   const h = site.hero;
   const featured = landmarks.filter(l => l.featured);
+  const byId = new Map(cities.map(c => [c.id, c]));
+  const homeCities = HOME_CITY_IDS.map(id => byId.get(id)).filter(Boolean);
   return `
   <section class="hero">
     <img class="hero-image" src="${esc(h.image)}" alt="" aria-hidden="true" onerror="this.remove()">
@@ -46,7 +56,8 @@ function renderHome({ site, cities, landmarks }) {
   <div class="container">
     ${section(UI.featured, `<div class="grid home-grid">${featured.map(l => landmarkCard(l, 'home-card')).join('')}</div>`)}
     ${section(UI.about, `<div class="prose">${paras(site.intro)}</div>`)}
-    ${section(UI.citiesTitle, `<div class="grid home-grid">${cities.map(c => cityCard(c, 'home-card')).join('')}</div>`, 'cities')}
+    ${section(UI.citiesTitle, `<div class="grid home-grid home-grid-4">${homeCities.map(c => cityCard(c, 'home-card')).join('')}</div>
+      <p class="home-cities-more"><a class="btn" href="cities.html">عرض كل المحافظات (${cities.length})</a></p>`, 'cities')}
   </div>`;
 }
 
@@ -97,7 +108,7 @@ function renderCatalogPage(d, type) {
     const imageNotice = photo?.image_type === 'illustration'
       ? '<p class="catalog-note">رسم توضيحي أصلي؛ ليس صورة فوتوغرافية للمكان.</p>' : '';
     return `<article class="card catalog-card">
-      <div class="thumb">${imgTag(photo && photo.image, photo ? photo.alt : item.name)}</div>
+      <div class="thumb">${imgTag(photo && photo.image, photo ? photo.alt : item.name)}${[item.governorate, item.location].filter(Boolean).length ? `<span class="card-info">${esc([item.governorate, item.location].filter(Boolean).join(' · '))}</span>` : ''}</div>
       <div class="catalog-card-body"><span class="badge">${esc(item.governorate)}</span>
         <h2>${esc(item.name)}</h2>
         ${imageNotice}
@@ -130,7 +141,7 @@ function renderCities(d) {
   const cityCards = cities.map(c => {
     const count = landmarks.filter(l => l.city === c.id).length;
     return `<article class="city-index-card">
-      <a class="city-index-photo" href="city.html?id=${encodeURIComponent(c.id)}" data-modal-kind="city" data-city-id="${esc(c.id)}">${imgTag(c.image, c.name)}</a>
+      <a class="city-index-photo" href="city.html?id=${encodeURIComponent(c.id)}" data-modal-kind="city" data-city-id="${esc(c.id)}">${imgTag(c.image, c.name)}<span class="photo-info">${count} معالم لها صفحات · ${toArray(c.foods).length} أكلات · ${toArray(c.images).length} صور</span></a>
       <div class="city-index-body"><span class="badge">صفحة تفصيلية</span><h3>${esc(c.name)}</h3>
         <p>${esc(c.summary)}</p>
         <p class="city-index-meta">${count} معالم لها صفحات تفصيلية</p>

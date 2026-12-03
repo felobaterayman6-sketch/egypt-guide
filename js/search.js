@@ -129,7 +129,7 @@
         const map = mapUrl(item);
         const savedType = item.kind === 'landmark' ? 'catalog' : item.kind === 'governorate' ? 'governorate' : ['unit', 'settlement'].includes(item.kind) ? 'administrative' : 'city';
         const badges = [item.kindLabel, ...item.categories].map(label => `<span class="badge">${esc(label)}</span>`).join('');
-        return `<article class="search-result-card"><div class="search-result-photo">${imgTag(item.image, item.alt || item.name)}</div>
+        return `<article class="search-result-card"><div class="search-result-photo">${imgTag(item.image, item.alt || item.name)}<span class="card-info">${esc([item.governorate, item.location].filter(Boolean).join(' · '))}</span></div>
           <div class="search-result-body"><div>${badges}</div><h2><a href="${esc(item.url)}">${esc(item.name)}</a></h2>
             <p class="search-result-location">${esc(item.governorate)}${item.location ? ` · ${esc(item.location)}` : ''}</p>
             <p>${esc(item.summary)}</p>${item.imageType === 'illustration' ? '<p class="catalog-note">رسم توضيحي أصلي، وليس صورة فوتوغرافية للمكان.</p>' : ''}<div class="search-result-actions"><a class="more" href="${esc(item.url)}">افتح الصفحة</a><a class="map-link" href="${esc(map)}" target="_blank" rel="noopener noreferrer">ابحث عنه على الخريطة</a>${favoriteButton({ type: savedType, id: item.id, name: item.name, governorate: item.governorate, url: item.url, image: item.image, mapUrl: map })}</div>
