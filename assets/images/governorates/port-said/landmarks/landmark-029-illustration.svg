@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative museum display</title>
+  <desc id="desc">An original, non-photographic illustration of symbolic archaeological objects in a display case.</desc>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e8f1ed"/><stop offset="1" stop-color="#f8f0df"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#f7fbf6" stop-opacity=".88"/><stop offset="1" stop-color="#d6e7e0" stop-opacity=".72"/></linearGradient>
+    <linearGradient id="pot" x2="0" y2="1"><stop stop-color="#c98752"/><stop offset="1" stop-color="#8b4d34"/></linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#wall)"/>
+  <circle cx="1010" cy="110" r="54" fill="#e5bd70" opacity=".65"/>
+  <path d="M0 510 Q180 468 360 510T720 510T1080 510T1440 510V700H0Z" fill="#4e898b"/>
+  <path d="M0 553 Q160 520 320 553T640 553T960 553T1280 553" fill="none" stroke="#b8d4cb" stroke-width="12" opacity=".65"/>
+  <path d="M0 605 Q180 575 360 605T720 605T1080 605T1440 605" fill="none" stroke="#d7e7dc" stroke-width="8" opacity=".5"/>
+  <rect x="148" y="82" width="904" height="464" rx="28" fill="url(#glass)" stroke="#547a72" stroke-width="12"/>
+  <path d="M185 142H1015" stroke="#ffffff" stroke-width="10" opacity=".72"/>
+  <path d="M205 473H995" stroke="#8c7656" stroke-width="12"/>
+  <path d="M243 483V510M957 483V510" stroke="#8c7656" stroke-width="18" stroke-linecap="round"/>
+  <g transform="translate(318 195)">
+    <path d="M72 19c-7 26-18 39-33 54-10 10-13 31-9 62l13 111c3 24 20 40 43 40s40-16 43-40l13-111c4-31 1-52-9-62-15-15-26-28-33-54z" fill="url(#pot)" stroke="#704633" stroke-width="9"/>
+    <path d="M73 18h27v-27H73zM68 5h37" fill="none" stroke="#704633" stroke-width="10" stroke-linecap="round"/>
+    <path d="M47 126h91M53 164h78" stroke="#e3b078" stroke-width="8" opacity=".8"/>
+  </g>
+  <g transform="translate(530 202)">
+    <path d="M23 246V24q76-45 152 0v222z" fill="#d8bc87" stroke="#94774b" stroke-width="9"/>
+    <path d="M43 74h112M43 105h112M43 136h112M43 167h112" stroke="#ad8d58" stroke-width="7" opacity=".8"/>
+    <circle cx="78" cy="52" r="9" fill="#6f8270"/><circle cx="119" cy="52" r="9" fill="#6f8270"/>
+    <path d="M89 52h20M88 83h23M90 115h18M85 148h30M78 188h45" stroke="#6f8270" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(773 211)">
+    <path d="M71 5c28 0 43 20 43 42 0 14-8 23-15 31 27 31 32 59 28 105-3 41-23 77-56 77s-53-36-56-77c-4-46 1-74 28-105-7-8-15-17-15-31C28 25 43 5 71 5Z" fill="#d4a45f" stroke="#806343" stroke-width="9"/>
+    <path d="M48 90h46M48 119h46M50 149h42" stroke="#f1d69f" stroke-width="8" opacity=".86"/>
+    <path d="M58 183h28" stroke="#806343" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <path d="M230 545h740" stroke="#315d60" stroke-width="10" opacity=".65"/>
+</svg>

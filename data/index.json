@@ -1,0 +1,10 @@
+{
+  "cities": ["giza", "luxor"],
+  "landmarks": [
+    "pyramids-of-giza",
+    "great-sphinx",
+    "grand-egyptian-museum",
+    "karnak-temple",
+    "luxor-temple"
+  ]
+}

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول | دليل مصر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#060c1f; --lapis:#12286b; --lapis2:#1d3f9a;
+  --gold:#e8b94a; --gold2:#ffd98a; --turq:#2bb5a6; --sand:#f3e3c0;
+  --text:#eef1fb; --muted:#9aa6cc; --err:#ff7a7a;
+  --display:"Reem Kufi","Segoe UI",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--text);background:var(--night);overflow-x:hidden}
+.page{min-height:100vh;display:grid;grid-template-columns:minmax(380px,1fr) 1.25fr}
+
+/* ---------- المشهد ---------- */
+.scene{position:relative;order:2;overflow:hidden;
+  background:linear-gradient(180deg,#050a1c 0%,#0e2058 55%,#2a3f86 78%,#d79a52 100%)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.layer{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1);
+  transform:translate(calc(var(--mx,0)*var(--d)*1px),calc(var(--my,0)*var(--d)*.5px))}
+.moon{transform-origin:center;animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.85}to{opacity:1}}
+.dune-a{animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{translate:-8px 0}to{translate:8px 0}}
+.scene-copy{position:absolute;inset-inline:0;top:9%;text-align:center;padding:0 8%;z-index:3;
+  animation:rise 1.4s .2s cubic-bezier(.2,.8,.2,1) both}
+.scene-copy h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.4vw,52px);line-height:1.35;
+  background:linear-gradient(90deg,var(--sand),var(--gold2),var(--sand));background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+.scene-copy p{margin-top:14px;color:#cfd7f5;font-size:clamp(14px,1.2vw,17px);line-height:1.9}
+@keyframes shine{to{background-position:200% center}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ---------- لوحة الدخول ---------- */
+.panel{order:1;display:grid;place-items:center;padding:32px 24px;position:relative;background:
+  radial-gradient(900px 500px at 100% 0%,rgba(43,181,166,.12),transparent 60%),
+  radial-gradient(700px 500px at 0% 100%,rgba(232,185,74,.10),transparent 60%),var(--night)}
+.card{position:relative;width:min(440px,100%);padding:40px 36px 32px;border-radius:26px;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.7);
+  animation:cardIn 1s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(320px circle at var(--x,50%) var(--y,0%),rgba(255,217,138,.16),transparent 60%)}
+.card:hover::before{opacity:1}
+.card::after{content:"";position:absolute;inset-inline:0;top:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--turq),transparent);
+  background-size:200% 100%;animation:sweep 4s linear infinite}
+@keyframes sweep{to{background-position:-200% 0}}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+.card.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--gold),#b8821f);box-shadow:0 8px 24px -6px rgba(232,185,74,.6)}
+.brand .flag{margin-inline-start:auto;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.brand b{font-family:var(--display);font-size:24px;letter-spacing:.3px}
+h1{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.3}
+.sub{color:var(--muted);margin:8px 0 28px;font-size:15px}
+
+.field{position:relative;margin-bottom:20px}
+.field input{width:100%;height:58px;padding:22px 48px 6px 48px;border-radius:14px;color:var(--text);
+  font:500 16px var(--body);background:rgba(8,14,40,.55);border:1.5px solid rgba(255,255,255,.12);
+  outline:none;transition:border-color .25s,box-shadow .25s,background .25s}
+.field input:hover{border-color:rgba(255,255,255,.25)}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,185,74,.16);background:rgba(8,14,40,.8)}
+.field label{position:absolute;inset-inline-start:48px;top:19px;color:var(--muted);font-size:15px;pointer-events:none;
+  transform-origin:right top;transition:transform .25s,color .25s}
+.field input:focus+label,.field input:not(:placeholder-shown)+label{transform:translateY(-11px) scale(.78);color:var(--gold2)}
+.field .ico{position:absolute;inset-inline-end:16px;top:18px;width:22px;height:22px;color:var(--muted);transition:color .25s}
+.field input:focus~.ico{color:var(--gold)}
+.eye{position:absolute;inset-inline-start:10px;top:11px;width:36px;height:36px;border:0;border-radius:10px;
+  background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.eye:hover{background:rgba(255,255,255,.08);color:var(--text)}
+.field.bad input{border-color:var(--err)}
+.msg{display:block;max-height:0;overflow:hidden;opacity:0;color:var(--err);font-size:13px;transition:max-height .3s,opacity .3s,margin .3s}
+.field.bad .msg{max-height:30px;opacity:1;margin-top:6px}
+
+.row{display:flex;justify-content:space-between;align-items:center;margin:2px 0 24px;font-size:14px}
+.check{display:flex;align-items:center;gap:10px;cursor:pointer;color:#cdd5f3;user-select:none}
+.check input{position:absolute;opacity:0}
+.box{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:.2s}
+.box svg{width:12px;stroke:var(--night);stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s .05s}
+.check input:checked+.box{background:var(--gold);border-color:var(--gold)}
+.check input:checked+.box svg{stroke-dashoffset:0}
+.check input:focus-visible+.box{box-shadow:0 0 0 3px rgba(232,185,74,.4)}
+a{color:var(--gold2);text-decoration:none;transition:color .2s}
+a:hover{color:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+.btn{position:relative;width:100%;height:56px;border:0;border-radius:14px;cursor:pointer;overflow:hidden;
+  font:600 17px var(--body);color:#1a1200;
+  background:linear-gradient(110deg,var(--gold),var(--gold2) 45%,var(--gold));background-size:220% 100%;
+  box-shadow:0 14px 30px -10px rgba(232,185,74,.65);transition:transform .2s,box-shadow .2s,background-position .6s}
+.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 18px 36px -10px rgba(232,185,74,.8)}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn span{display:inline-flex;align-items:center;gap:10px;transition:opacity .25s,transform .25s}
+.btn .spin,.btn .ok{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:.3s}
+.spin i{width:24px;height:24px;border-radius:50%;border:3px solid rgba(26,18,0,.25);border-top-color:#1a1200;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.btn.loading span{opacity:0}.btn.loading .spin{opacity:1;transform:none}
+.btn.done{background:var(--turq);color:#032b27;box-shadow:0 14px 30px -10px rgba(43,181,166,.7)}
+.btn.done span{opacity:0}.btn.done .ok{opacity:1;transform:none;font-weight:600}
+.btn:disabled{cursor:default}
+
+.or{display:flex;align-items:center;gap:14px;margin:24px 0 18px;color:var(--muted);font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
+.social{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.social button{height:50px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);
+  color:var(--text);font:500 15px var(--body);display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:.25s}
+.social button:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+.foot{margin-top:24px;text-align:center;color:var(--muted);font-size:14px}
+
+@media (max-width:900px){
+  .page{grid-template-columns:1fr}
+  .scene{position:fixed;inset:0;order:0;z-index:0}
+  .scene-copy{display:none}
+  .panel{position:relative;z-index:1;background:rgba(6,12,31,.35)}
+  .card{padding:32px 24px 26px;background:rgba(8,14,40,.68)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="eagle" viewBox="0 0 24 24"><g fill="#c09300">
+      <path d="M12 5.6c-.9 0-1.5.7-1.5 1.5 0 .5.2.9.5 1.2L10 9.9 5 8.7c-.9-.2-1.8.2-2.2 1l-.6 1.1 3.5.9-2.9 1.6.7 1.2 3.9-1 .1 1.6 2-.3 2.5-1.8 2.5 1.8 2 .3.1-1.6 3.9 1 .7-1.2-2.9-1.6 3.5-.9-.6-1.1c-.4-.8-1.3-1.2-2.2-1L14 9.9l-1-1.6c.3-.3.5-.7.5-1.2 0-.8-.6-1.5-1.5-1.5Z"/>
+      <path d="M8.3 13.4h7.4v3.4c0 1.8-1.7 3.2-3.7 4.4-2-1.2-3.7-2.6-3.7-4.4Z"/></g></symbol>
+    <linearGradient id="cloth" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".25" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset=".5" stop-color="#000" stop-opacity=".14"/><stop offset=".75" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+    </linearGradient>
+    <symbol id="flag" viewBox="0 0 60 40">
+      <rect width="60" height="13.4" fill="#ce1126"/><rect y="13.3" width="60" height="13.4" fill="#fff"/><rect y="26.6" width="60" height="13.4" fill="#000"/>
+      <use href="#eagle" x="24" y="14" width="12" height="12"/>
+      <rect width="60" height="40" fill="url(#cloth)"/>
+    </symbol>
+    <filter id="wave" x="-10%" y="-25%" width="120%" height="150%">
+      <feTurbulence type="turbulence" baseFrequency="0.02 0.05" numOctaves="1" seed="3" result="t">
+        <animate attributeName="baseFrequency" dur="5s" repeatCount="indefinite" values="0.02 0.05;0.032 0.07;0.02 0.05"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="waveS" x="-10%" y="-25%" width="120%" height="150%">
+      <feTurbulence type="turbulence" baseFrequency="0.02 0.05" numOctaves="1" seed="3" result="t">
+        <animate attributeName="baseFrequency" dur="5s" repeatCount="indefinite" values="0.02 0.05;0.032 0.07;0.02 0.05"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<div class="page">
+
+  <main class="panel">
+    <form class="card" id="card" novalidate>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#2a1a00"><path d="M12 3 2 20h20L12 3Zm0 6.2 5.4 9.3H6.6L12 9.2Z"/></svg>
+        </div>
+        <b>دليل مصر</b>
+        <svg class="flag" width="40" height="27" viewBox="0 0 60 40" role="img" aria-label="علم مصر"><g filter="url(#waveS)"><use href="#flag" width="60" height="40"/></g></svg>
+      </div>
+
+      <h1>أهلاً بيك من تاني</h1>
+      <p class="sub">سجّل دخولك وكمّل رحلتك بين المعالم.</p>
+
+      <div class="field" id="f-email">
+        <input id="email" type="email" placeholder=" " autocomplete="email" dir="ltr" style="text-align:right">
+        <label for="email">البريد الإلكتروني</label>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg>
+        <small class="msg" id="m-email"></small>
+      </div>
+
+      <div class="field" id="f-pass">
+        <input id="pass" type="password" placeholder=" " autocomplete="current-password" dir="ltr" style="text-align:right">
+        <label for="pass">كلمة المرور</label>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <button type="button" class="eye" id="eye" aria-label="إظهار كلمة المرور">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="m4 4 16 16" style="display:none"/></svg>
+        </button>
+        <small class="msg" id="m-pass"></small>
+      </div>
+
+      <div class="row">
+        <label class="check">
+          <input type="checkbox" id="remember">
+          <span class="box"><svg viewBox="0 0 12 10" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 5 3.2 3L11 1.5"/></svg></span>
+          خليك فاكرني
+        </label>
+        <a href="#">نسيت كلمة المرور؟</a>
+      </div>
+
+      <button class="btn" id="btn" type="submit">
+        <span>تسجيل الدخول</span>
+        <b class="spin"><i></i></b>
+        <b class="ok">تم تسجيل الدخول ✓</b>
+      </button>
+
+      <div class="or">أو كمّل بـ</div>
+      <div class="social">
+        <button type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.4-1.7 4.1-5.5 4.1a6.2 6.2 0 0 1 0-12.4c2 0 3.3.9 4 1.6l2.7-2.6A9.9 9.9 0 0 0 12 2a10 10 0 1 0 0 20c5.8 0 9.6-4 9.6-9.8 0-.7-.1-1.2-.2-2H12Z"/></svg>
+          Google
+        </button>
+        <button type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg>
+          Facebook
+        </button>
+      </div>
+
+      <p class="foot">لسه ماعندكش حساب؟ <a href="#">أنشئ حساب جديد</a></p>
+    </form>
+  </main>
+
+  <section class="scene" id="scene" aria-hidden="true">
+    <canvas id="sky"></canvas>
+
+    <svg class="layer" style="--d:-6" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="mg"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g class="moon">
+        <circle cx="560" cy="170" r="150" fill="url(#mg)"/>
+        <circle cx="560" cy="170" r="46" fill="#fff3cf"/>
+        <circle cx="545" cy="158" r="9" fill="#f0dca4" opacity=".7"/><circle cx="578" cy="184" r="6" fill="#f0dca4" opacity=".7"/>
+      </g>
+    </svg>
+
+    <svg class="layer" style="--d:-14" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 430 C120 395 240 420 360 405 S600 390 800 420 V600 H0Z" fill="#3a4f9c" opacity=".55"/>
+    </svg>
+
+    <svg class="layer" style="--d:-26" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice">
+      <g>
+        <polygon points="470,455 590,285 710,455" fill="#c88a4a"/><polygon points="590,285 710,455 625,455" fill="#8f5a2c"/>
+        <polygon points="330,455 420,340 510,455" fill="#d89c5a"/><polygon points="420,340 510,455 450,455" fill="#a26a35"/>
+        <polygon points="240,455 300,385 360,455" fill="#c88a4a"/><polygon points="300,385 360,455 322,455" fill="#8f5a2c"/>
+      </g>
+      <line x1="590" y1="287" x2="590" y2="206" stroke="#e9d9a6" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="590" cy="204" r="3" fill="#ffd98a"/>
+      <g filter="url(#wave)"><use href="#flag" x="591" y="208" width="66" height="44"/></g>
+      <path d="M0 455 C150 430 300 460 450 448 S700 430 800 450 V600 H0Z" fill="#7a4a3a" opacity=".6"/>
+    </svg>
+
+    <svg class="layer dune-a" style="--d:-44" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 500 C140 462 280 520 430 492 S680 470 800 500 V600 H0Z" fill="#2a1830"/>
+    </svg>
+    <svg class="layer" style="--d:-70" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 548 C180 515 330 575 520 545 S720 530 800 552 V600 H0Z" fill="#140c1e"/>
+    </svg>
+
+    <div class="scene-copy">
+      <h2>من الأهرامات للبحر الأحمر<br>كل معلم له حكاية</h2>
+      <p>اكتشف المعالم السياحية والدينية والثقافية في كل محافظات مصر.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+/* نجوم متلألئة + شهاب */
+(function(){
+  const c=document.getElementById('sky'),x=c.getContext('2d');
+  let w,h,stars=[],shoot=null,t=0;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    const r=c.parentElement.getBoundingClientRect(),d=devicePixelRatio||1;
+    w=r.width;h=r.height;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
+    stars=Array.from({length:Math.round(w*h/4500)},()=>({x:Math.random()*w,y:Math.random()*h*.7,
+      r:Math.random()*1.3+.2,p:Math.random()*6.28,s:Math.random()*1.5+.5}));
+  }
+  function frame(){
+    t+=.016;x.clearRect(0,0,w,h);
+    for(const s of stars){
+      const a=still?.8:.35+.65*Math.abs(Math.sin(t*s.s+s.p));
+      x.globalAlpha=a*(1-s.y/(h*.8));x.fillStyle='#fff';
+      x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill();
+    }
+    if(!still){
+      if(!shoot&&Math.random()<.004)shoot={x:Math.random()*w*.8+w*.2,y:Math.random()*h*.25,l:0};
+      if(shoot){
+        shoot.l+=9;const sx=shoot.x-shoot.l*1.1,sy=shoot.y+shoot.l*.5;
+        const g=x.createLinearGradient(sx,sy,sx+90,sy-41);
+        g.addColorStop(0,'rgba(255,230,160,0)');g.addColorStop(1,'rgba(255,240,200,.95)');
+        x.globalAlpha=1;x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+90,sy-41);x.stroke();
+        if(shoot.l>420)shoot=null;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  size();addEventListener('resize',size);frame();
+})();
+
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('animate').forEach(a=>a.remove());
+
+/* بارالاكس مع حركة الماوس */
+const scene=document.getElementById('scene');
+addEventListener('pointermove',e=>{
+  scene.style.setProperty('--mx',(e.clientX/innerWidth-.5)*2);
+  scene.style.setProperty('--my',(e.clientY/innerHeight-.5)*2);
+});
+
+/* توهج الكارت مع المؤشر */
+const card=document.getElementById('card');
+card.addEventListener('pointermove',e=>{
+  const r=card.getBoundingClientRect();
+  card.style.setProperty('--x',(e.clientX-r.left)+'px');
+  card.style.setProperty('--y',(e.clientY-r.top)+'px');
+});
+
+/* إظهار/إخفاء كلمة المرور */
+const pass=document.getElementById('pass'),eye=document.getElementById('eye'),slash=document.getElementById('slash');
+eye.addEventListener('click',()=>{
+  const show=pass.type==='password';
+  pass.type=show?'text':'password';slash.style.display=show?'block':'none';
+  eye.setAttribute('aria-label',show?'إخفاء كلمة المرور':'إظهار كلمة المرور');
+});
+
+/* التحقق والإرسال */
+const $=id=>document.getElementById(id),btn=$('btn');
+function setErr(f,m,text){$(f).classList.toggle('bad',!!text);$(m).textContent=text||''}
+['email','pass'].forEach(id=>$(id).addEventListener('input',()=>setErr('f-'+id,'m-'+id,'')));
+card.addEventListener('submit',e=>{
+  e.preventDefault();
+  const email=$('email').value.trim(),pw=pass.value;
+  const e1=!email?'اكتب بريدك الإلكتروني':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?'صيغة البريد غير صحيحة، مثال: name@example.com':'';
+  const e2=!pw?'اكتب كلمة المرور':pw.length<6?'كلمة المرور لازم تكون 6 حروف أو أكتر':'';
+  setErr('f-email','m-email',e1);setErr('f-pass','m-pass',e2);
+  if(e1||e2){card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');return}
+  btn.classList.add('loading');btn.disabled=true;
+  /* هنا اربط الـ API الحقيقي بدل المحاكاة */
+  setTimeout(()=>{
+    btn.classList.remove('loading');btn.classList.add('done');
+    // window.location.href='index.html';
+    setTimeout(()=>{btn.classList.remove('done');btn.disabled=false},2200);
+  },1400);
+});
+</script>
+</body>
+</html>

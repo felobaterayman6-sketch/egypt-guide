@@ -1,0 +1,192 @@
+[
+  {
+    "key": "hero",
+    "path": "assets/images/hero-egypt.png",
+    "commons_title": "الصورة المرفقة من المستخدم",
+    "source": "صورة أرفقها المستخدم في المحادثة",
+    "artist": "غير محدد",
+    "license": "مقدمة من المستخدم",
+    "license_url": "",
+    "alt": "أهرامات الجيزة وأبو الهول مع علم مصر في خلفية غروب"
+  },
+  {
+    "key": "city-giza",
+    "path": "assets/images/cities/giza.jpg",
+    "commons_title": "File:All Gizah Pyramids.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+    "artist": "Ricardo Liberato",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "alt": "منظر لأهرامات الجيزة"
+  },
+  {
+    "key": "city-giza-gallery",
+    "path": "assets/images/cities/giza-1.jpg",
+    "commons_title": "File:Sphinx and the Great Pyramid of Giza panorama.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg",
+    "artist": "kallerna",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "أبو الهول وهرم الجيزة في منظر بانورامي"
+  },
+  {
+    "key": "city-luxor",
+    "path": "assets/images/cities/luxor.jpg",
+    "commons_title": "File:The Nile at the city of Luxor, Egypt.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Nile_at_the_city_of_Luxor,_Egypt.JPG",
+    "artist": "Marina Melik-Adamyan",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "نهر النيل في مدينة الأقصر"
+  },
+  {
+    "key": "city-luxor-gallery",
+    "path": "assets/images/cities/luxor-1.jpg",
+    "commons_title": "File:Nile from the city of Luxor.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nile_from_the_city_of_Luxor.jpg",
+    "artist": "Shimaa younes",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "منظر للنيل من مدينة الأقصر"
+  },
+  {
+    "key": "koshari",
+    "path": "assets/images/foods/koshari.jpg",
+    "commons_title": "File:Egyptian food Koshary.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg",
+    "artist": "Dina Said",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "طبق كشري مصري"
+  },
+  {
+    "key": "taameya",
+    "path": "assets/images/foods/taameya.jpg",
+    "commons_title": "File:Fava falafel (6138972309).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fava_falafel_(6138972309).jpg",
+    "artist": "Leslie Seaton from Seattle, WA, USA",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "طعمية مصرية مصنوعة من الفول"
+  },
+  {
+    "key": "hamam-mahshi",
+    "path": "assets/images/foods/hamam-mahshi.jpg",
+    "commons_title": "File:Hamam mahshi.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hamam_mahshi.jpg",
+    "artist": "medea_material",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "alt": "حمام محشي مصري"
+  },
+  {
+    "key": "feteer",
+    "path": "assets/images/foods/feteer.jpg",
+    "commons_title": "File:Egyptian-food-16.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Egyptian-food-16.jpg",
+    "artist": "Mohamed Ouda",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "فطير مشلتت مصري"
+  },
+  {
+    "key": "pyramids",
+    "path": "assets/images/landmarks/pyramids-of-giza.jpg",
+    "commons_title": "File:The Great Pyramid of Giza from southeast corner.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Great_Pyramid_of_Giza_from_southeast_corner.JPG",
+    "artist": "MusikAnimal",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "الهرم الأكبر في الجيزة"
+  },
+  {
+    "key": "pyramids-gallery",
+    "path": "assets/images/landmarks/pyramids-of-giza-1.jpg",
+    "commons_title": "File:All pyramids of Giza panorama 2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:All_pyramids_of_Giza_panorama_2.jpg",
+    "artist": "kallerna",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "أهرامات الجيزة الثلاثة في منظر بانورامي"
+  },
+  {
+    "key": "sphinx",
+    "path": "assets/images/landmarks/great-sphinx.jpg",
+    "commons_title": "File:Great Sphinx of Giza, Giza, Egypt6.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza,_Giza,_Egypt6.jpg",
+    "artist": "Diego Delso",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "تمثال أبو الهول في هضبة الجيزة"
+  },
+  {
+    "key": "sphinx-gallery",
+    "path": "assets/images/landmarks/great-sphinx-1.jpg",
+    "commons_title": "File:Sphinx and the Great Pyramid of Giza panorama.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg",
+    "artist": "kallerna",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "أبو الهول والهرم الأكبر"
+  },
+  {
+    "key": "gem",
+    "path": "assets/images/landmarks/grand-egyptian-museum.jpg",
+    "commons_title": "File:Grand Egyptian Museum 2025.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum_2025.jpg",
+    "artist": "Amr F.Nagy",
+    "license": "Public domain",
+    "alt": "المتحف المصري الكبير بالجيزة",
+    "license_url": ""
+  },
+  {
+    "key": "gem-gallery",
+    "path": "assets/images/landmarks/grand-egyptian-museum-1.jpg",
+    "commons_title": "File:By ovedc - Grand Egyptian Museum - 02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:By_ovedc_-_Grand_Egyptian_Museum_-_02.jpg",
+    "artist": "Ovedc",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "alt": "واجهة المتحف المصري الكبير"
+  },
+  {
+    "key": "karnak",
+    "path": "assets/images/landmarks/karnak-temple.jpg",
+    "commons_title": "File:Columns at Hypostyle hall of Karnak Temple in Luxor Egypt.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Columns_at_Hypostyle_hall_of_Karnak_Temple_in_Luxor_Egypt.jpg",
+    "artist": "Tim Adams",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "alt": "أعمدة صالة الأعمدة الكبرى بمعبد الكرنك"
+  },
+  {
+    "key": "karnak-gallery",
+    "path": "assets/images/landmarks/karnak-temple-1.jpg",
+    "commons_title": "File:Luxor, Egypt, Karnak, Great Hypostyle Hall, Columns 2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Luxor,_Egypt,_Karnak,_Great_Hypostyle_Hall,_Columns_2.jpg",
+    "artist": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "alt": "أعمدة معبد الكرنك في الأقصر"
+  },
+  {
+    "key": "luxor-temple",
+    "path": "assets/images/landmarks/luxor-temple.jpg",
+    "commons_title": "File:Egypt.LuxorTemple.04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Egypt.LuxorTemple.04.jpg",
+    "artist": "",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "معبد الأقصر في مدينة الأقصر"
+  },
+  {
+    "key": "luxor-temple-gallery",
+    "path": "assets/images/landmarks/luxor-temple-1.jpg",
+    "commons_title": "File:Ramses II in Luxor Temple.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ramses_II_in_Luxor_Temple.jpg",
+    "artist": "Mohammed Moussa",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "alt": "تمثال رمسيس الثاني في معبد الأقصر"
+  }
+]
