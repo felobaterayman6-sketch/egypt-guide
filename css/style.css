@@ -334,7 +334,7 @@ ul.plain{margin:0;padding-inline-start:20px}
 main{animation:fadeIn .5s ease both}
 
 /* البطاقات تدخل واحدة ورا التانية */
-.grid>*,.city-index-grid>*,.catalog-grid>*{animation:riseIn .55s cubic-bezier(.2,.7,.3,1) both}
+.grid>*,.city-index-grid>*,.catalog-grid>*{animation:riseIn .55s cubic-bezier(.2,.7,.3,1) backwards}
 .grid>:nth-child(1),.city-index-grid>:nth-child(1),.catalog-grid>:nth-child(1){animation-delay:.04s}
 .grid>:nth-child(2),.city-index-grid>:nth-child(2),.catalog-grid>:nth-child(2){animation-delay:.08s}
 .grid>:nth-child(3),.city-index-grid>:nth-child(3),.catalog-grid>:nth-child(3){animation-delay:.12s}
@@ -350,9 +350,18 @@ main{animation:fadeIn .5s ease both}
 .grid>:nth-child(n+13),.city-index-grid>:nth-child(n+13),.catalog-grid>:nth-child(n+13){animation-delay:.52s}
 
 /* رفعة خفيفة عند المرور بالماوس */
-.home-card,.catalog-card,.city-index-card,.search-result-card{transition:transform .25s ease,box-shadow .25s ease}
-.home-card:hover,.catalog-card:hover,.search-result-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.12)}
-.city-index-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.12)}
+.home-card,.catalog-card,.city-index-card,.search-result-card,.card,.governorate-card,.trip-card,.atlas-card{
+  position:relative;z-index:0;transform-origin:center;
+  transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s ease,border-color .28s ease}
+@media (hover:hover){
+  .home-card:hover,.catalog-card:hover,.city-index-card:hover,.search-result-card:hover,
+  .card:hover,.governorate-card:hover,.trip-card:hover,.atlas-card:hover{
+    transform:scale(1.05) translateY(-6px);z-index:3;
+    box-shadow:0 18px 38px rgba(0,0,0,.45);border-color:var(--teal)}
+  .home-card:focus-within,.catalog-card:focus-within,.city-index-card:focus-within,.search-result-card:focus-within,
+  .card:focus-within,.governorate-card:focus-within{
+    transform:scale(1.02) translateY(-3px);z-index:3;box-shadow:0 16px 32px rgba(0,0,0,.4)}
+}
 
 /* احترام تقليل الحركة في إعدادات الجهاز */
 @media (prefers-reduced-motion:reduce){
@@ -366,7 +375,7 @@ main{animation:fadeIn .5s ease both}
 .home-card .thumb,.catalog-card .thumb,.city-index-photo{position:relative;overflow:hidden}
 .home-card .thumb img,.catalog-card .thumb img{transition:transform .5s ease}
 .home-card:hover .thumb img,.home-card:focus-within .thumb img,
-.catalog-card:hover .thumb img,.catalog-card:focus-within .thumb img{transform:scale(1.07)}
+.catalog-card:hover .thumb img,.catalog-card:focus-within .thumb img{transform:scale(1.05)}
 .city-index-card:hover .city-index-photo img,.city-index-card:focus-within .city-index-photo img{transform:scale(1.06)}
 .card-info,.photo-info{
   position:absolute;inset-inline:0;bottom:0;z-index:3;padding:26px 14px 9px;
