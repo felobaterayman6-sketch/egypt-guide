@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://felobaterayman6-sketch.github.io/felo/sitemap.xml
+Sitemap: https://felobaterayman6-sketch.github.io/egypt-guide/sitemap.xml
