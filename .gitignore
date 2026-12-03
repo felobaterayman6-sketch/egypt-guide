@@ -1,0 +1,14 @@
+# أسرار ومتغيرات بيئة - ممنوع رفعها أبدًا
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+
+# ملفات نظام وتطوير
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+.vscode/
+.idea/

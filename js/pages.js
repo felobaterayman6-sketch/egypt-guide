@@ -473,7 +473,7 @@ function renderTrip({ site }) {
       <button type="button" data-saved-move="-1" data-saved-key="${esc(item.key)}" ${index === 0 ? 'disabled' : ''} aria-label="تحريك ${esc(item.name)} لأعلى">↑</button>
       <button type="button" data-saved-move="1" data-saved-key="${esc(item.key)}" ${index === saved.length - 1 ? 'disabled' : ''} aria-label="تحريك ${esc(item.name)} لأسفل">↓</button>
       <button type="button" class="remove-saved" data-saved-remove="${esc(item.key)}">إزالة</button></div></article></li>`).join('');
-  return `<div class="container trip-page"><div class="page-head"><p class="eyebrow">دليل اكتشف مصر</p><h1>خطة رحلتي</h1><p>أضف المدن والمعالم من بطاقاتها، ورتّب المحطات وحدد مدة الزيارة المناسبة لك.</p></div>
+  return `<div class="container trip-page"><div class="page-head"><p class="eyebrow">دليل اكتشف مصر</p><h1>خطة رحلتي</h1><p>أضف المدن والمعالم من بطاقاتها، ورتّب المحطات وحدد مدة الزيارة المناسبة لك.</p><p class="notice">خطتك تُحفظ على جهازك فقط ولا تُرسَل إلى أي خادم؛ مسح بيانات المتصفح يحذفها.</p></div>
     <div class="trip-toolbar"><span class="section-count">${saved.length} أماكن محفوظة</span>${saved.length ? `<span class="trip-total">إجمالي مدة الزيارة: <b id="trip-total-duration">${esc(totalMinutes ? formatVisitDuration(totalMinutes) : 'لم تُحدَّد بعد')}</b></span><button class="btn" type="button" data-saved-group>تجميع حسب المحافظة</button><button class="btn" type="button" data-print-plan>طباعة الخطة</button><button class="btn remove-saved" type="button" data-saved-clear>مسح الخطة</button>` : ''}</div>
     ${saved.length ? '<p class="trip-duration-note">مدة الزيارة اختيارية ويحددها الزائر؛ لا تمثل توقيتًا رسميًا من جهة المعلم.</p>' : ''}
     ${saved.length ? `<ol class="trip-list">${cards}</ol>` : '<p class="notice">لم تحفظي أماكن بعد. اضغطي «أضف لخطتي» في بطاقة مدينة أو معلم.</p>'}</div>`;
@@ -502,7 +502,7 @@ function notFound() {
     }
     if (page === 'cities') {
       [data.divisions, data.media, data.catalog, data.religiousAdditions] = await Promise.all([
-        getJSON('data/governorate_settlements.json'),
+        loadAllDivisions(),
         getJSON('data/governorate_images.json'),
         getJSON('data/egypt_tourist_attractions_part1.json'),
         getJSON('data/religious_additions.json')
@@ -510,7 +510,7 @@ function notFound() {
     }
     if (page === 'city' && (param('unit') || param('local'))) {
       [data.divisions, data.catalog, data.media, data.religiousAdditions] = await Promise.all([
-        getJSON('data/governorate_settlements.json'),
+        loadDivisionsForPlace(param('unit') || param('local')),
         getJSON('data/egypt_tourist_attractions_part1.json'),
         getJSON('data/governorate_images.json'),
         getJSON('data/religious_additions.json')

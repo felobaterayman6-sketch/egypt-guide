@@ -1,7 +1,7 @@
 [
   {
     "key": "hero",
-    "path": "assets/images/hero-egypt.png",
+    "path": "assets/images/hero-egypt.webp",
     "commons_title": "الصورة المرفقة من المستخدم",
     "source": "صورة أرفقها المستخدم في المحادثة",
     "artist": "غير محدد",
@@ -11,7 +11,7 @@
   },
   {
     "key": "city-giza",
-    "path": "assets/images/cities/giza.jpg",
+    "path": "assets/images/cities/giza.webp",
     "commons_title": "File:All Gizah Pyramids.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
     "artist": "Ricardo Liberato",
@@ -21,7 +21,7 @@
   },
   {
     "key": "city-giza-gallery",
-    "path": "assets/images/cities/giza-1.jpg",
+    "path": "assets/images/cities/giza-1.webp",
     "commons_title": "File:Sphinx and the Great Pyramid of Giza panorama.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg",
     "artist": "kallerna",
@@ -31,7 +31,7 @@
   },
   {
     "key": "city-luxor",
-    "path": "assets/images/cities/luxor.jpg",
+    "path": "assets/images/cities/luxor.webp",
     "commons_title": "File:The Nile at the city of Luxor, Egypt.JPG",
     "source": "https://commons.wikimedia.org/wiki/File:The_Nile_at_the_city_of_Luxor,_Egypt.JPG",
     "artist": "Marina Melik-Adamyan",
@@ -41,7 +41,7 @@
   },
   {
     "key": "city-luxor-gallery",
-    "path": "assets/images/cities/luxor-1.jpg",
+    "path": "assets/images/cities/luxor-1.webp",
     "commons_title": "File:Nile from the city of Luxor.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Nile_from_the_city_of_Luxor.jpg",
     "artist": "Shimaa younes",
@@ -51,7 +51,7 @@
   },
   {
     "key": "koshari",
-    "path": "assets/images/foods/koshari.jpg",
+    "path": "assets/images/foods/koshari.webp",
     "commons_title": "File:Egyptian food Koshary.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg",
     "artist": "Dina Said",
@@ -61,7 +61,7 @@
   },
   {
     "key": "taameya",
-    "path": "assets/images/foods/taameya.jpg",
+    "path": "assets/images/foods/taameya.webp",
     "commons_title": "File:Fava falafel (6138972309).jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Fava_falafel_(6138972309).jpg",
     "artist": "Leslie Seaton from Seattle, WA, USA",
@@ -71,7 +71,7 @@
   },
   {
     "key": "hamam-mahshi",
-    "path": "assets/images/foods/hamam-mahshi.jpg",
+    "path": "assets/images/foods/hamam-mahshi.webp",
     "commons_title": "File:Hamam mahshi.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Hamam_mahshi.jpg",
     "artist": "medea_material",
@@ -81,7 +81,7 @@
   },
   {
     "key": "feteer",
-    "path": "assets/images/foods/feteer.jpg",
+    "path": "assets/images/foods/feteer.webp",
     "commons_title": "File:Egyptian-food-16.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Egyptian-food-16.jpg",
     "artist": "Mohamed Ouda",
@@ -91,7 +91,7 @@
   },
   {
     "key": "pyramids",
-    "path": "assets/images/landmarks/pyramids-of-giza.jpg",
+    "path": "assets/images/landmarks/pyramids-of-giza.webp",
     "commons_title": "File:The Great Pyramid of Giza from southeast corner.JPG",
     "source": "https://commons.wikimedia.org/wiki/File:The_Great_Pyramid_of_Giza_from_southeast_corner.JPG",
     "artist": "MusikAnimal",
@@ -101,7 +101,7 @@
   },
   {
     "key": "pyramids-gallery",
-    "path": "assets/images/landmarks/pyramids-of-giza-1.jpg",
+    "path": "assets/images/landmarks/pyramids-of-giza-1.webp",
     "commons_title": "File:All pyramids of Giza panorama 2.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:All_pyramids_of_Giza_panorama_2.jpg",
     "artist": "kallerna",
@@ -111,7 +111,7 @@
   },
   {
     "key": "sphinx",
-    "path": "assets/images/landmarks/great-sphinx.jpg",
+    "path": "assets/images/landmarks/great-sphinx.webp",
     "commons_title": "File:Great Sphinx of Giza, Giza, Egypt6.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza,_Giza,_Egypt6.jpg",
     "artist": "Diego Delso",
@@ -121,7 +121,7 @@
   },
   {
     "key": "sphinx-gallery",
-    "path": "assets/images/landmarks/great-sphinx-1.jpg",
+    "path": "assets/images/landmarks/great-sphinx-1.webp",
     "commons_title": "File:Sphinx and the Great Pyramid of Giza panorama.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg",
     "artist": "kallerna",
@@ -131,7 +131,7 @@
   },
   {
     "key": "gem",
-    "path": "assets/images/landmarks/grand-egyptian-museum.jpg",
+    "path": "assets/images/landmarks/grand-egyptian-museum.webp",
     "commons_title": "File:Grand Egyptian Museum 2025.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum_2025.jpg",
     "artist": "Amr F.Nagy",
@@ -141,7 +141,7 @@
   },
   {
     "key": "gem-gallery",
-    "path": "assets/images/landmarks/grand-egyptian-museum-1.jpg",
+    "path": "assets/images/landmarks/grand-egyptian-museum-1.webp",
     "commons_title": "File:By ovedc - Grand Egyptian Museum - 02.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:By_ovedc_-_Grand_Egyptian_Museum_-_02.jpg",
     "artist": "Ovedc",
@@ -151,7 +151,7 @@
   },
   {
     "key": "karnak",
-    "path": "assets/images/landmarks/karnak-temple.jpg",
+    "path": "assets/images/landmarks/karnak-temple.webp",
     "commons_title": "File:Columns at Hypostyle hall of Karnak Temple in Luxor Egypt.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Columns_at_Hypostyle_hall_of_Karnak_Temple_in_Luxor_Egypt.jpg",
     "artist": "Tim Adams",
@@ -161,7 +161,7 @@
   },
   {
     "key": "karnak-gallery",
-    "path": "assets/images/landmarks/karnak-temple-1.jpg",
+    "path": "assets/images/landmarks/karnak-temple-1.webp",
     "commons_title": "File:Luxor, Egypt, Karnak, Great Hypostyle Hall, Columns 2.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Luxor,_Egypt,_Karnak,_Great_Hypostyle_Hall,_Columns_2.jpg",
     "artist": "Vyacheslav Argenberg",
@@ -171,7 +171,7 @@
   },
   {
     "key": "luxor-temple",
-    "path": "assets/images/landmarks/luxor-temple.jpg",
+    "path": "assets/images/landmarks/luxor-temple.webp",
     "commons_title": "File:Egypt.LuxorTemple.04.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Egypt.LuxorTemple.04.jpg",
     "artist": "",
@@ -181,7 +181,7 @@
   },
   {
     "key": "luxor-temple-gallery",
-    "path": "assets/images/landmarks/luxor-temple-1.jpg",
+    "path": "assets/images/landmarks/luxor-temple-1.webp",
     "commons_title": "File:Ramses II in Luxor Temple.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Ramses_II_in_Luxor_Temple.jpg",
     "artist": "Mohammed Moussa",

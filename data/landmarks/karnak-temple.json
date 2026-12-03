@@ -4,7 +4,7 @@
   "name": "معبد الكرنك",
   "types": ["historical", "religious"],
   "featured": true,
-  "image": "assets/images/landmarks/karnak-temple.jpg",
+  "image": "assets/images/landmarks/karnak-temple.webp",
   "summary": "مجمع معابد ضخم في الأقصر، كان المركز الديني الأهم لعبادة الإله آمون في طيبة، ويُعد من أكبر المجمعات الدينية القديمة.",
   "built": "بدأ البناء في الدولة الوسطى (نحو 2000 ق.م) واستمر الإضافة إليه نحو ألفي عام حتى العصر البطلمي",
   "builder": "ساهم في بنائه وتوسيعه ملوك كثيرون، منهم تحتمس الأول وحتشبسوت وتحتمس الثالث ورمسيس الثاني",
@@ -31,7 +31,7 @@
     "أعمال ترميم وتوثيق مستمرة في العصر الحديث."
   ],
   "images": [
-    { "src": "assets/images/landmarks/karnak-temple-1.jpg", "caption": "معبد الكرنك" }
+    { "src": "assets/images/landmarks/karnak-temple-1.webp", "caption": "معبد الكرنك" }
   ],
   "videos": []
 }

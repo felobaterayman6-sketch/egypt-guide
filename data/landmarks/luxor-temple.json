@@ -4,7 +4,7 @@
   "name": "معبد الأقصر",
   "types": ["historical", "religious"],
   "featured": false,
-  "image": "assets/images/landmarks/luxor-temple.jpg",
+  "image": "assets/images/landmarks/luxor-temple.webp",
   "summary": "معبد على الضفة الشرقية للنيل في قلب مدينة الأقصر، خُصص لعبادة الثالوث الطيبي آمون وموت وخونسو.",
   "built": "نحو القرن الرابع عشر قبل الميلاد (الدولة الحديثة)",
   "builder": "الملك أمنحتب الثالث، وأضاف إليه الملك رمسيس الثاني",
@@ -30,7 +30,7 @@
     "أعمال كشف وترميم في العصر الحديث."
   ],
   "images": [
-    { "src": "assets/images/landmarks/luxor-temple-1.jpg", "caption": "معبد الأقصر" }
+    { "src": "assets/images/landmarks/luxor-temple-1.webp", "caption": "معبد الأقصر" }
   ],
   "videos": []
 }

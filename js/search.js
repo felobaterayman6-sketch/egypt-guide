@@ -6,7 +6,7 @@
       loadAll(),
       getJSON('data/egypt_tourist_attractions_part1.json'),
       getJSON('data/religious_additions.json'),
-      getJSON('data/governorate_settlements.json'),
+      loadAllDivisions(),
       getJSON('data/governorate_images.json')
     ]);
     const site = siteData.site;

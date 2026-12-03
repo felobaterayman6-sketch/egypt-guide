@@ -4,7 +4,7 @@
   "name": "تمثال أبو الهول",
   "types": ["historical"],
   "featured": true,
-  "image": "assets/images/landmarks/great-sphinx.jpg",
+  "image": "assets/images/landmarks/great-sphinx.webp",
   "summary": "تمثال ضخم لجسد أسد ورأس إنسان، نُحت من الصخر الجيري في هضبة الجيزة، ويُعد من أشهر التماثيل في العالم.",
   "built": "نحو القرن السادس والعشرين قبل الميلاد (الأسرة الرابعة)",
   "builder": "يُنسب عادةً إلى عهد الملك خفرع",
@@ -29,7 +29,7 @@
     "الحاجة المستمرة إلى الصيانة والترميم."
   ],
   "images": [
-    { "src": "assets/images/landmarks/great-sphinx-1.jpg", "caption": "تمثال أبو الهول" }
+    { "src": "assets/images/landmarks/great-sphinx-1.webp", "caption": "تمثال أبو الهول" }
   ],
   "videos": []
 }

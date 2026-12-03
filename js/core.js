@@ -7,6 +7,30 @@ async function getJSON(path) {
   return res.json();
 }
 
+/* التقسيم الإداري: فهرس + ملف لكل محافظة، تحميل عند الحاجة مع تخزين مؤقت */
+const _govCache = {};
+let _govIndexPromise = null;
+function loadGovernoratesIndex() {
+  if (!_govIndexPromise) _govIndexPromise = getJSON('data/governorates/index.json');
+  return _govIndexPromise;
+}
+async function loadGovernorate(govId) {
+  const key = String(govId || '').slice(0, 4).toLowerCase();
+  if (!ID_RE.test(key)) throw new Error('معرّف محافظة غير صالح: ' + govId);
+  if (!_govCache[key]) _govCache[key] = getJSON(`data/governorates/${key}.json`);
+  return _govCache[key];
+}
+async function loadAllDivisions() {
+  const index = await loadGovernoratesIndex();
+  const governorates = await Promise.all(index.governorates.map(g => loadGovernorate(g.id)));
+  return { metadata: index.metadata, governorates };
+}
+async function loadDivisionsForPlace(placeId) {
+  const index = await loadGovernoratesIndex();
+  const gov = await loadGovernorate(placeId);
+  return { metadata: index.metadata, governorates: [gov] };
+}
+
 function esc(v) {
   return String(v == null ? '' : v).replace(/[&<>"']/g, c =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

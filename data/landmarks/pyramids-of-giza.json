@@ -4,7 +4,7 @@
   "name": "أهرامات الجيزة",
   "types": ["historical"],
   "featured": true,
-  "image": "assets/images/landmarks/pyramids-of-giza.jpg",
+  "image": "assets/images/landmarks/pyramids-of-giza.webp",
   "summary": "مجموعة من المقابر الملكية الحجرية على هضبة الجيزة، تضم ثلاثة أهرامات رئيسية، وهي العجيبة الوحيدة الباقية من عجائب الدنيا السبع في العالم القديم.",
   "built": "نحو القرن السادس والعشرين قبل الميلاد (الأسرة الرابعة، الدولة القديمة)",
   "builder": "الملوك خوفو وخفرع ومنقرع من ملوك الأسرة الرابعة",
@@ -31,7 +31,7 @@
     "ضغوط العمران والزيارة الكثيفة التي تتطلب إجراءات حماية مستمرة."
   ],
   "images": [
-    { "src": "assets/images/landmarks/pyramids-of-giza-1.jpg", "caption": "أهرامات الجيزة" }
+    { "src": "assets/images/landmarks/pyramids-of-giza-1.webp", "caption": "أهرامات الجيزة" }
   ],
   "videos": []
 }
