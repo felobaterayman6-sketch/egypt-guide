@@ -22,7 +22,8 @@ export function useRoute() {
   useEffect(() => {
     const onChange = () => { setRoute(read()); window.scrollTo(0, 0); };
     addEventListener('popstate', onChange);
-    return () => removeEventListener('popstate', onChange);
+    addEventListener('hashchange', onChange);
+    return () => { removeEventListener('popstate', onChange); removeEventListener('hashchange', onChange); };
   }, []);
   const [path, qs = ''] = route.split('?');
   const parts = path.split('/').filter(Boolean);
