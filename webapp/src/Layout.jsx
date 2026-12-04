@@ -17,7 +17,6 @@ function Footer({ site }) {
         <p>{c.about}</p>
         <p className="footer-links">
           <a href={`mailto:${c.email}`}>{c.email}</a>
-          {c.whatsapp && <a href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer">واتساب {c.whatsappLabel || c.whatsapp}</a>}
         </p>
       </div>
       <div className="footer-block">

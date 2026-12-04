@@ -179,7 +179,6 @@ function footerHTML(site) {
       <p>${esc(c.about || '')}</p>
       <p class="footer-links">
         <a href="mailto:${esc(c.email || '')}">${esc(c.email || '')}</a>
-        ${c.whatsapp ? `<a href="https://wa.me/${esc(c.whatsapp)}" target="_blank" rel="noopener noreferrer">واتساب ${esc(c.whatsappLabel || c.whatsapp)}</a>` : ''}
       </p>
     </div>
     <div class="footer-block">
