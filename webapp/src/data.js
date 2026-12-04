@@ -5,7 +5,8 @@ export const asset = p => (p ? SITE_BASE + String(p).replace(/^\//, '') : '');
 /* نسخة مصغّرة من الصورة: 480 و900 بكسل لعرض الكروت على الهاتف */
 export const thumb = (p, w = 480) => String(p).replace(/\.webp$/i, `@${w}.webp`);
 export const hasThumbs = p => /\.webp$/i.test(String(p || ''));
-export const link = (page, params = '') => `#/${page}${params}`;
+// روابط حقيقية بدل الهاش: link('city','/giza') → /egypt-guide/city/giza
+export const link = (page = '', params = '') => SITE_BASE + String(page).replace(/^\/+/, '') + params;
 export const oldPage = p => SITE_BASE + p;
 
 const cache = new Map();
