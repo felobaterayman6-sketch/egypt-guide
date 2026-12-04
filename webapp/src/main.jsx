@@ -18,7 +18,7 @@ import NotFound from './pages/NotFound.jsx';
 // تنسيقات الموقع نفسه (نفس ملف style.css) حتى يبقى التصميم موحّدًا بين النسختين
 function useSiteStyles() {
   useEffect(() => {
-    for (const href of [`${SITE_BASE}css/style.css?v=12`, `${SITE_BASE}css/react.css?v=2`]) {
+    for (const href of [`${SITE_BASE}css/style.css?v=13`, `${SITE_BASE}css/react.css?v=2`]) {
       if (document.querySelector(`link[href="${href}"]`)) continue;
       const l = document.createElement('link');
       l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l);

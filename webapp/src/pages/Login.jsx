@@ -29,15 +29,16 @@ export default function Login() {
           }}>
           {mode === 'signup' && (
             <label>الاسم
-              <input type="text" autoComplete="off" placeholder="اسمك" />
+              <input type="text" autoComplete="off" placeholder="اسمك" disabled />
             </label>
           )}
           <label>البريد الإلكتروني
-            <input type="email" autoComplete="off" placeholder="name@example.com" />
+            <input type="email" autoComplete="off" placeholder="name@example.com" disabled />
           </label>
           <label>كلمة المرور
-            <input type="password" autoComplete="new-password" placeholder="••••••••" />
+            <input type="password" autoComplete="new-password" placeholder="••••••••" disabled />
           </label>
+          <p className="auth-locked">الحقول مقفولة للعرض بس، عشان محدش يكتب كلمة مرور حقيقية في صفحة مش بتسجل حاجة.</p>
           <button type="submit" className="auth-submit">
             {mode === 'login' ? 'دخول' : 'إنشاء الحساب'}
           </button>
