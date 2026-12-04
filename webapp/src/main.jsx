@@ -34,10 +34,10 @@ function App() {
   useEffect(() => { loadAll().then(setData).catch(e => setError(e.message)); }, []);
   useEffect(() => {
     if (!data) return;
-    const t = { home: 'اكتشف مصر', cities: 'المدن والمحافظات', city: data.cities.find(c => c.id === id)?.name,
+    const t = { cities: 'المدن والمحافظات', city: data.cities.find(c => c.id === id)?.name,
       landmarks: 'المعالم', landmark: data.landmarks.find(l => l.id === id)?.name, trip: 'خطتي',
       atlas: 'دليل معالم المحافظات', search: 'ابحث عن مكان', explorer: 'استكشاف المحافظات' }[page || 'home'];
-    document.title = t ? `${t} | ${data.site.name}` : data.site.name;
+    document.title = page && t ? `${t} | ${data.site.name}` : data.site.name;
   }, [data, page, id]);
 
   if (error) return <div className="container"><p className="notice">تعذّر تحميل الموقع. {error}</p></div>;

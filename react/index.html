@@ -2,12 +2,16 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="دليل سياحي لمصر: المدن والمحافظات والمعالم التاريخية والثقافية">
-<title>اكتشف مصر</title>
-  <script type="module" crossorigin src="/egypt-guide/react/assets/index-C3c5jbOv.js"></script>
+<title>انتقل الموقع | اكتشف مصر</title>
+<script>
+  var m = location.pathname.match(/^(.*\/)react\/?$/);
+  location.replace((m ? m[1] : '../') + (location.hash || ''));
+</script>
 </head>
-<body data-page="react">
-<div id="app"></div>
+<body>
+<p style="font-family:Tajawal,Tahoma,sans-serif;text-align:center;padding:24px"><a href="../">افتح الموقع</a></p>
 </body>
 </html>
