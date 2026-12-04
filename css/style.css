@@ -461,3 +461,10 @@ body::after{
   .city-index-card.is-tapped::after,.search-result-card.is-tapped::after,
   .governorate-card.is-tapped::after,.atlas-card.is-tapped::after{transform:translateY(0);opacity:1}
 }
+
+/* ===== الهيرو بدون صورة: العنوان والأزرار فوق لوحة داكنة شفافة ===== */
+.hero{background:linear-gradient(180deg,#0c1618,#111d20);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  border-bottom:1px solid rgba(255,255,255,.08)}
+.hero::before{background:none}
+.hero-image{display:none}

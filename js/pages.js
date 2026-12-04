@@ -49,7 +49,6 @@ function renderHome({ site, cities, landmarks }) {
   const homeCities = HOME_CITY_IDS.map(id => byId.get(id)).filter(Boolean);
   return `
   <section class="hero">
-    <img class="hero-image" src="${esc(h.image)}" alt="" aria-hidden="true" onerror="this.remove()">
     <div class="hero-content"><h1>${esc(h.title)}</h1><p>${esc(h.subtitle)}</p>
     <div class="hero-actions"><a class="btn" href="#cities">${esc(h.button)}</a><a class="btn hero-search-link" href="search.html">${esc(UI.searchButton || 'ابحث عن مكان')}</a></div></div>
   </section>

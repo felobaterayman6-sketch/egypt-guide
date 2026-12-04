@@ -1,4 +1,4 @@
-import { asset, link, oldPage } from '../data.js';
+import { link, oldPage } from '../data.js';
 import { CityCard, LandmarkCard, Prose, Section } from '../ui.jsx';
 
 // كروت المحافظات على الرئيسية: صفّان × 4 — عدّل الترتيب من هنا
@@ -12,7 +12,6 @@ export default function Home({ site, cities, landmarks }) {
   return (
     <>
       <section className="hero">
-        <img className="hero-image" src={asset(site.hero.image)} alt="" aria-hidden="true" />
         <div className="hero-content">
           <h1>{h.title}</h1>
           <p>{h.subtitle}</p>
