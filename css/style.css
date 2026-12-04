@@ -467,3 +467,12 @@ body::after{
 .hero{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
 .hero::before{background:radial-gradient(ellipse at center,rgba(4,10,12,.55),rgba(4,10,12,.28) 70%)}
 .hero-image{display:none}
+
+/* ===== التذييل: عن الموقع، عن المعدّ، المصادر والتراخيص ===== */
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:right;align-items:start}
+.footer-block h3{margin:0 0 8px;font-size:.95rem;color:#fff;font-weight:700}
+.footer-block p{margin:0 0 8px;font-size:.86rem;line-height:1.75;color:var(--muted)}
+.footer-block b{color:#e9e2d4}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 14px}
+.footer-links a{color:var(--teal);word-break:break-word}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr;gap:14px}}

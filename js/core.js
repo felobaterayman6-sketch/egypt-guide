@@ -164,6 +164,34 @@ async function loadAll() {
   return { site, cities, landmarks };
 }
 
+/* تذييل الصفحة: بيانات المعدّ والمصادر والتراخيص */
+function footerHTML(site) {
+  const c = site.creator || {};
+  const credits = 'https://github.com/felobaterayman6-sketch/egypt-guide/blob/main/data/image_credits.md';
+  return `<div class="container footer-grid">
+    <div class="footer-block">
+      <h3>عن الموقع</h3>
+      <p>${esc(site.footer)} © ${new Date().getFullYear()}</p>
+    </div>
+    <div class="footer-block">
+      <h3>عن المعدّ</h3>
+      <p><b>${esc(c.name || '')}</b>${c.nameAr ? ` — ${esc(c.nameAr)}` : ''}</p>
+      <p>${esc(c.about || '')}</p>
+      <p class="footer-links">
+        <a href="mailto:${esc(c.email || '')}">${esc(c.email || '')}</a>
+        ${c.whatsapp ? `<a href="https://wa.me/${esc(c.whatsapp)}" target="_blank" rel="noopener noreferrer">واتساب ${esc(c.whatsappLabel || c.whatsapp)}</a>` : ''}
+      </p>
+    </div>
+    <div class="footer-block">
+      <h3>المصادر والتراخيص</h3>
+      <p>نصوص الصفحات مبنية على مقالات ويكيبيديا العربية (رخصة CC BY-SA 4.0) وأُعيدت صياغتها واختصارها.</p>
+      <p>الصور من ويكيميديا كومنز، وترخيص كل صورة ومنشئها مذكوران في قائمة مصادر الصور.</p>
+      <p>بيانات التقسيمات الإدارية من Open Admin Data — Egypt Administrative Divisions (رخصة CC BY 4.0).</p>
+      <p class="footer-links"><a href="${credits}" target="_blank" rel="noopener noreferrer">قائمة مصادر الصور وتراخيصها</a></p>
+    </div>
+  </div>`;
+}
+
 function renderLayout(site) {
   const here = location.pathname.split('/').pop() || 'index.html';
   const cur = here + location.search;
@@ -179,8 +207,7 @@ function renderLayout(site) {
       <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="${esc(site.ui.menu)}">☰</button>
       <nav id="nav" class="nav" aria-label="${esc(site.ui.menu)}">${links}</nav>
     </div>`;
-  document.getElementById('site-footer').innerHTML =
-    `<p>${esc(site.footer)} © ${new Date().getFullYear()}</p>`;
+  document.getElementById('site-footer').innerHTML = footerHTML(site);
   const btn = document.querySelector('.menu-btn');
   const nav = document.getElementById('nav');
   btn.addEventListener('click', () => {

@@ -1,6 +1,36 @@
 import { useState } from 'react';
 import { link, oldPage } from './data.js';
 
+const CREDITS = 'https://github.com/felobaterayman6-sketch/egypt-guide/blob/main/data/image_credits.md';
+
+function Footer({ site }) {
+  const c = site?.creator || {};
+  return (
+    <div className="container footer-grid">
+      <div className="footer-block">
+        <h3>عن الموقع</h3>
+        <p>{site?.footer} © {new Date().getFullYear()}</p>
+      </div>
+      <div className="footer-block">
+        <h3>عن المعدّ</h3>
+        <p><b>{c.name}</b>{c.nameAr ? ` — ${c.nameAr}` : ''}</p>
+        <p>{c.about}</p>
+        <p className="footer-links">
+          <a href={`mailto:${c.email}`}>{c.email}</a>
+          {c.whatsapp && <a href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer">واتساب {c.whatsappLabel || c.whatsapp}</a>}
+        </p>
+      </div>
+      <div className="footer-block">
+        <h3>المصادر والتراخيص</h3>
+        <p>نصوص الصفحات مبنية على مقالات ويكيبيديا العربية (رخصة CC BY-SA 4.0) وأُعيدت صياغتها واختصارها.</p>
+        <p>الصور من ويكيميديا كومنز، وترخيص كل صورة ومنشئها مذكوران في قائمة مصادر الصور.</p>
+        <p>بيانات التقسيمات الإدارية من Open Admin Data — Egypt Administrative Divisions (رخصة CC BY 4.0).</p>
+        <p className="footer-links"><a href={CREDITS} target="_blank" rel="noopener noreferrer">قائمة مصادر الصور وتراخيصها</a></p>
+      </div>
+    </div>
+  );
+}
+
 const NAV = [
   ['/', 'الرئيسية'],
   ['cities', 'المدن والمحافظات'],
@@ -32,7 +62,7 @@ export default function Layout({ site, children }) {
       </header>
       <main id="app">{children}</main>
       <footer className="site-footer" id="site-footer">
-        <p>{site?.footer} © {new Date().getFullYear()}</p>
+        <Footer site={site} />
       </footer>
     </>
   );
