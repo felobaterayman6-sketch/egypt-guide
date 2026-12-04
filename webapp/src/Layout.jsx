@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { link } from './data.js';
+import { link, oldPage } from './data.js';
 
 const NAV = [
   ['/', 'الرئيسية'],
@@ -25,8 +25,8 @@ export default function Layout({ site, children }) {
             onClick={() => setOpen(!open)}>☰</button>
           <nav id="nav" className={'nav' + (open ? ' open' : '')} aria-label="القائمة">
             {NAV.map(([href, label]) => <a key={href} href={link(href)}>{label}</a>)}
-            <a href="atlas.html">الأطلس</a>
-            <a href="search.html">بحث</a>
+            <a href={oldPage('atlas.html')}>الأطلس</a>
+            <a href={oldPage('search.html')}>بحث</a>
           </nav>
         </div>
       </header>
