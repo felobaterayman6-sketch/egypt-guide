@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative archaeological excavation</title>
+  <desc id="desc">An original, non-photographic illustration of a surveyed excavation mound and pottery fragments.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d9e9e3"/><stop offset="1" stop-color="#f4e7c7"/></linearGradient>
+    <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#c69a63"/><stop offset="1" stop-color="#8e5d3c"/></linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#sky)"/>
+  <circle cx="980" cy="118" r="52" fill="#e9c476" opacity=".75"/>
+  <path d="M0 353 Q150 285 292 327T567 320T858 315T1200 336V700H0Z" fill="#d5b77d"/>
+  <path d="M0 430 Q190 390 360 428T710 419T1200 430V700H0Z" fill="url(#earth)"/>
+  <path d="M0 520 Q180 482 355 522T720 510T1200 526" fill="none" stroke="#dfb279" stroke-width="28" opacity=".8"/>
+  <path d="M0 603 Q220 558 425 600T820 590T1200 603" fill="none" stroke="#6f4937" stroke-width="22" opacity=".7"/>
+  <path d="M110 373 Q270 321 420 370M780 360Q935 310 1090 365" fill="none" stroke="#9a744c" stroke-width="8" opacity=".55"/>
+  <g transform="translate(318 258)">
+    <rect x="0" y="0" width="560" height="306" rx="4" fill="#ddc28c" fill-opacity=".55" stroke="#f5e7c6" stroke-width="18"/>
+    <path d="M140 0V306M280 0V306M420 0V306M0 102H560M0 204H560" stroke="#f8efd9" stroke-width="9" opacity=".9"/>
+    <path d="M17 17H543V289H17Z" fill="none" stroke="#76543a" stroke-width="5" stroke-dasharray="14 12"/>
+    <path d="M240 233c17-29 50-35 76-19l20 33-7 32h-91l-13-23z" fill="#9c6444"/>
+    <path d="M249 232l19-23 24 15 12 22-28 7z" fill="#d4a36d"/>
+    <path d="M351 148l22-19 20 9 10 29-18 20-30-9z" fill="#a96845"/>
+    <circle cx="117" cy="161" r="11" fill="#6f7f62"/><circle cx="440" cy="73" r="9" fill="#6f7f62"/>
+  </g>
+  <g transform="translate(144 523) rotate(-13)">
+    <path d="M12 3h84l-9 38q-2 14-17 17l-8 44H36l-7-44Q14 54 13 41z" fill="#b7714e" stroke="#724733" stroke-width="8"/>
+    <path d="M22 30h63M31 55h48" stroke="#e1b27d" stroke-width="8"/>
+  </g>
+  <g transform="translate(931 510) rotate(14)">
+    <path d="M4 26l29-24 42 8 17 40-23 31-47-2z" fill="#d19a60" stroke="#80553a" stroke-width="8"/>
+    <path d="M20 31l31-15 24 12M36 65l30-14" fill="none" stroke="#f1d6a9" stroke-width="7"/>
+  </g>
+  <path d="M112 618H1088" stroke="#694831" stroke-width="12" opacity=".65"/>
+  <path d="M555 220v-44M545 176h20M655 220v-44M645 176h20" stroke="#668071" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,478 @@
+/* ===== الألوان والإعدادات: عدّلها من هنا ===== */
+:root{
+  --teal:#3d7176; --teal-dark:#8fc3c8; --teal-btn:#2f5b60; --sand:#e2b571;
+  --bg:#0e1517; --surface:#16211f; --surface-2:#1b2a2c; --surface-3:#223538; --surface-4:#2a4145;
+  --ink:#e6edee; --muted:#9fb0b3; --line:#2a3c40;
+  --header:#111b1d; --radius:14px; --maxw:1100px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+img{max-width:100%;display:block}
+a{color:var(--teal-dark)}
+h1,h2,h3{line-height:1.4}
+:focus-visible{outline:3px solid #e0a43a;outline-offset:2px}
+.container{width:min(100% - 32px,var(--maxw));margin:0 auto}
+.skip{position:absolute;top:-60px;right:8px;background:var(--surface);padding:8px 12px;z-index:50;border-radius:6px}
+.skip:focus{top:8px}
+.loading,.notice{padding:40px 0;text-align:center;color:var(--muted)}
+
+/* الهيدر */
+.site-header{background:var(--header);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;position:relative}
+.brand-cluster{display:flex;align-items:center;gap:14px;flex:none}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand-logo{font-size:1.8rem}
+.nav{display:flex;gap:8px}
+.nav a{padding:20px 2px;text-decoration:none;color:var(--ink);border-bottom:3px solid transparent;font-weight:500;font-size:.92rem;white-space:nowrap}
+.nav a:hover,.nav a.active{border-color:var(--teal);color:var(--teal-dark)}
+.menu-btn{display:none;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;font-size:1.3rem;padding:4px 12px;cursor:pointer;color:var(--ink)}
+@media (max-width:1100px){
+  .bar{gap:9px}
+  .brand-cluster{gap:8px}
+  .brand{font-size:1.05rem}
+  .brand-logo{font-size:1.5rem}
+  .menu-btn{display:inline-block}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--header);padding:8px 16px;border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .nav a{padding:12px 4px}
+}
+@media (max-width:420px){
+  .bar{gap:6px}
+  .brand{font-size:.94rem}
+  .brand-logo{display:none}
+}
+
+/* الهيرو (الصورة من data/site.json) */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(320px,52vh,440px);display:grid;place-items:center;text-align:center;color:#fff;padding:48px 16px;background:linear-gradient(135deg,#2f5d63,#d9a85b)}
+.hero-image{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(20,40,45,.28),rgba(20,40,45,.52))}
+.hero-content{position:relative;z-index:2;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.hero h1{margin:0 0 8px;font-size:clamp(2rem,6vw,3.4rem)}
+.hero p{margin:0 auto 24px;max-width:640px;font-size:clamp(1rem,2.4vw,1.2rem)}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.btn{display:inline-block;background:#e9eff0;color:#101a1c;padding:12px 28px;border-radius:8px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.btn:hover{background:#ffffff}
+.hero-search-link{background:var(--teal-btn);color:#fff;border:1px solid rgba(255,255,255,.7)}
+.hero-search-link:hover{background:#24484c;color:#fff}
+
+/* الأقسام والبطاقات */
+.section{padding:28px 0}
+.section h2{margin:0 0 16px;font-size:1.4rem}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.thumb{flex:0 0 84px;height:84px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#7fa6aa,#d9a85b)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.home-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.home-card{display:block;padding:0;overflow:hidden}
+.home-card .thumb{width:100%;height:220px;flex:none;border-radius:0}
+.home-card>div:last-child{padding:0 16px 16px}
+.catalog-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.catalog-card{display:block;padding:0;overflow:hidden}
+.catalog-card .thumb{width:100%;height:190px;flex:none;border-radius:0}
+.catalog-card-body{padding:14px 16px 16px}
+.catalog-card h2{font-size:1.12rem;margin:8px 0 4px}
+.catalog-location,.catalog-note{font-size:.9rem;color:var(--muted)}
+.catalog-status{margin:8px 0}
+.catalog-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.cities-index .page-head>p:last-child{max-width:760px;color:var(--muted)}
+.eyebrow{margin:0 0 4px;color:var(--teal-dark);font-weight:700}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.section-heading h2{margin:0}
+.section-heading p{margin:4px 0 0;color:var(--muted)}
+.section-count{flex:none;background:var(--surface-3);color:var(--teal-dark);padding:4px 12px;border-radius:999px;font-weight:700}
+.city-index-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.city-index-card{overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.city-index-photo{display:block;height:230px;background:linear-gradient(135deg,#7fa6aa,#d9a85b);overflow:hidden}
+.city-index-photo img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.city-index-card:hover .city-index-photo img{transform:scale(1.035)}
+.governorate-index-photo{position:relative;width:100%;padding:0;border:0;text-align:right;color:#fff;cursor:pointer}
+.governorate-index-photo img{position:absolute;inset:0;z-index:1}
+.governorate-photo-fallback{position:absolute;inset:0;z-index:0;display:grid;place-items:center;background:linear-gradient(135deg,#47777e,#d5a75b);font-size:1.8rem;font-weight:700}
+.governorate-photo-caption{position:absolute;inset-inline:0;bottom:0;z-index:2;padding:10px 13px;background:linear-gradient(transparent,rgba(16,32,35,.78));color:#fff;font-size:.88rem;line-height:1.4}
+.governorate-index-card .city-index-link{border:0;font:inherit;cursor:pointer}
+.favorite-btn,.map-link{display:inline-flex;align-items:center;gap:6px;margin:8px 8px 0 0;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--teal-dark);font:inherit;font-size:.9rem;text-decoration:none;cursor:pointer}
+.favorite-btn:hover,.map-link:hover{border-color:var(--teal);background:var(--surface-3)}
+.favorite-btn.is-saved{border-color:#7c4a52;background:#33232a;color:#f0a8a8}
+.profile-actions,.atlas-actions,.trip-toolbar,.trip-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.profile-actions{margin:12px 0}
+.atlas-actions{margin-top:12px}
+.place-modal-landmark{padding:13px 15px;margin-top:10px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2)}
+.place-modal-landmark h4{margin:0 0 5px;font-size:1rem}
+.place-modal-landmark p{margin:5px 0;font-size:.92rem}
+.place-modal-note{color:var(--muted);font-size:.9rem}
+.trip-toolbar{justify-content:space-between;margin:18px 0}
+.trip-toolbar .btn{border:0;background:var(--teal);color:white;box-shadow:none;cursor:pointer}
+.trip-list{display:grid;gap:12px;list-style:none;padding:0;margin:0}
+.trip-card{padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.trip-card h2{margin:7px 0;font-size:1.12rem}
+.trip-card h2 a{text-decoration:none}
+.trip-card p{margin:0;color:var(--muted)}
+.trip-card-actions button{padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.trip-card-actions button:disabled{opacity:.45;cursor:not-allowed}
+.remove-saved{color:#f0a8a8!important}
+.trip-page .notice{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.city-index-body{padding:16px 18px 20px}
+.city-index-body h3{margin:8px 0 4px;font-size:1.25rem}
+.city-index-meta{color:var(--muted);font-size:.9rem}
+.city-index-link{margin-top:8px;background:var(--teal);color:#fff;box-shadow:none;padding:8px 18px}
+.city-index-link:hover{background:var(--teal-btn);color:#fff}
+.governorate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.governorate-card{display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;text-decoration:none;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.governorate-card:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.07)}
+.governorate-card-mark{grid-row:1/3;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--surface-3);color:var(--teal-dark);font-size:1.45rem;font-weight:700}
+.governorate-card-name{font-weight:700;color:var(--ink)}
+.governorate-card-count{font-size:.82rem;color:var(--muted)}
+.scope-note{padding:10px 14px;border-inline-start:3px solid var(--sand);background:var(--surface);color:var(--muted);border-radius:6px;margin:0 0 16px}
+.division-search-label{display:block;font-weight:700;margin:0 0 6px}
+.division-search{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;margin-bottom:14px}
+.division-governorates{display:grid;gap:12px}
+.division-governorate,.division-unit{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.division-governorate{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;text-align:right;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.division-governorate:hover{border-color:var(--teal);box-shadow:0 4px 12px rgba(0,0,0,.07);transform:translateY(-1px)}
+.division-governorate strong{display:block;font-size:1.05rem;color:var(--ink)}
+.division-governorate small{display:block;margin-top:2px;color:var(--muted);font-size:.86rem}
+.division-governorate .division-toggle{width:auto;height:auto;min-width:48px;padding:4px 10px;border-radius:999px;font-size:.82rem}
+.division-governorate:focus-visible,.place-modal-choice:focus-visible,.place-dialog-close:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.division-governorate>summary,.division-unit>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;list-style:none}
+.division-governorate>summary::-webkit-details-marker,.division-unit>summary::-webkit-details-marker{display:none}
+.division-governorate>summary{padding:15px 18px}
+.division-governorate>summary strong{display:block;font-size:1.05rem;color:var(--ink)}
+.division-governorate>summary small,.division-unit>summary small{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
+.division-toggle{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface-3);color:var(--teal-dark);font-size:1.25rem;transition:transform .18s ease}
+.division-governorate[open]>summary .division-toggle,.division-unit[open]>summary .division-toggle{transform:rotate(45deg)}
+.division-governorate-body{padding:0 14px 16px;border-top:1px solid var(--line)}
+.division-atlas-link{margin:12px 4px}
+.division-units{display:grid;gap:8px}
+.division-unit>summary{padding:11px 13px}
+.division-unit>summary strong{color:var(--ink)}
+.division-unit-body{padding:8px 13px 14px;border-top:1px solid var(--line);background:var(--surface-2)}
+.division-unit-body>p{margin:0 0 8px;color:var(--muted);font-size:.88rem}
+.division-detail-link{display:inline-flex;margin:0 0 10px;padding:7px 12px;font-size:.88rem}
+.settlement-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:7px;list-style:none;padding:0;margin:0}
+.settlement-list li{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.9rem;line-height:1.5}
+.settlement-list li a{text-decoration:none;color:var(--teal-dark)}
+.settlement-list li a:hover{text-decoration:underline}
+.admin-place-page .page-head>p:not(.crumbs){max-width:760px;color:var(--muted)}
+.admin-place-facts .fact{overflow-wrap:anywhere}
+.admin-place-section{margin-top:24px}
+.admin-place-list li.current-place{border-color:var(--teal);background:var(--surface-3);font-weight:700}
+.division-search-result{color:inherit;text-decoration:none}
+.division-search-result:hover{border-color:var(--teal);text-decoration:none}
+.division-search-result{width:100%;font:inherit;text-align:right;cursor:pointer}
+.admin-place-landmark{align-items:stretch}
+.admin-place-landmark .thumb{height:190px}
+.admin-place-landmark .catalog-card-body{min-width:0}
+.admin-place-landmark h2{font-size:1.12rem;margin:8px 0 4px}
+.image-credit{display:block;margin-top:8px;color:var(--muted);font-size:.82rem}.division-empty{margin:0;color:var(--muted)}
+.division-attribution{margin:16px 0 0;font-size:.86rem;color:var(--muted)}
+.division-search-results{margin:0 0 16px}
+.division-search-count{color:var(--muted);margin:0 0 8px}
+.division-search-list{display:grid;gap:7px}
+.division-search-result{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:2px 10px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:9px}
+.division-search-result strong{color:var(--ink)}
+.division-search-result small{grid-column:2;color:var(--muted)}
+.division-governorate[open],.division-unit[open]{scroll-margin-top:82px}
+.place-dialog{width:min(900px,calc(100vw - 28px));max-width:none;max-height:88vh;padding:0;border:0;border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.3)}
+.place-dialog::backdrop{background:rgba(14,27,31,.62);backdrop-filter:blur(3px)}
+.place-dialog-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.place-dialog-header h2{margin:0;font-size:1.35rem}
+.place-dialog-close{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--surface-3);color:var(--teal-dark);font-size:1.8rem;line-height:1;cursor:pointer}
+.place-dialog-close:hover{background:var(--surface-3)}
+.place-dialog-content{max-height:calc(88vh - 72px);overflow:auto;padding:18px 20px 24px}
+.place-dialog-content h3{margin:22px 0 10px}
+.place-modal-cover{height:clamp(180px,35vh,330px);margin:0 0 16px;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,#7fa6aa,#d9a85b)}
+.place-modal-cover img{width:100%;height:100%;object-fit:cover}
+.place-modal-gov-photo{margin:0 0 16px}
+.place-modal-gov-photo figcaption{font-size:.88rem;color:var(--muted)}
+.place-modal-city>p{line-height:1.8}
+.place-modal-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.place-modal-facts span{padding:7px 12px;border-radius:999px;background:var(--surface-3);color:var(--teal-dark);font-weight:700}
+.place-modal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.place-modal-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;text-align:right;cursor:pointer}
+.place-modal-choice:hover{border-color:var(--teal);background:var(--surface-2)}
+.place-modal-choice strong,.place-modal-choice small{display:block}
+.place-modal-choice small{margin-top:3px;color:var(--muted);font-size:.84rem}
+.place-modal-choice>span:last-child{font-size:1.45rem;color:var(--teal-dark)}
+.place-modal-city .city-index-link{margin-top:6px}
+@media (max-width:560px){
+  .place-dialog{width:calc(100vw - 18px);max-height:92vh;border-radius:14px}
+  .place-dialog-header{padding:11px 14px}
+  .place-dialog-content{max-height:calc(92vh - 62px);padding:14px}
+  .place-modal-list{grid-template-columns:1fr}
+  .division-search-result{grid-template-columns:max-content minmax(0,1fr);padding:9px}
+}
+.card h3{margin:0 0 2px;font-size:1.05rem}
+.card p{margin:0 0 6px;font-size:.9rem;color:var(--muted);line-height:1.6}
+.more{font-weight:700;text-decoration:none}
+.more:hover{text-decoration:underline}
+.badge{display:inline-block;background:var(--header);color:var(--teal-dark);border-radius:999px;padding:0 12px;font-size:.85rem;margin-inline-end:6px}
+
+/* شريط الأكلات */
+.carousel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.carousel-head h2{margin:0}
+.arrows{display:flex;gap:8px}
+.arrow{width:40px;height:40px;border:0;border-radius:8px;background:var(--surface-3);color:var(--teal-dark);font-size:1.2rem;cursor:pointer}
+.arrow:hover{background:var(--surface-4)}
+.carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.carousel::-webkit-scrollbar{display:none}
+.chip{flex:0 0 min(280px,78%);scroll-snap-align:start;background:var(--teal);color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;text-align:center}
+.chip:hover{background:var(--teal-btn)}
+
+/* فلاتر */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters a{padding:6px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.filters a.active{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* صفحات المدينة والمعلم */
+.page-head{padding:28px 0 8px}
+.page-head h1{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.4rem)}
+.crumbs{font-size:.9rem;color:var(--muted)}
+.cover{height:clamp(200px,38vw,380px);border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,#7fa6aa,#d9a85b);margin:12px 0 8px}
+.cover img{width:100%;height:100%;object-fit:cover}
+.facts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:16px 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+.fact b{display:block;color:var(--teal-dark)}
+.prose h3{margin:16px 0 4px;font-size:1.05rem}
+.prose p{margin:0 0 8px}
+.timeline{list-style:none;padding:0;margin:0;border-inline-start:3px solid var(--teal)}
+.timeline li{padding:0 16px 16px}
+.timeline b{color:var(--teal-dark)}
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.gallery figure{margin:0}
+.ph{height:180px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#7fa6aa,#d9a85b)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{font-size:.85rem;color:var(--muted);padding-top:4px}
+.video{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000;margin-bottom:12px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+ul.plain{margin:0;padding-inline-start:20px}
+
+.site-footer{margin-top:32px;background:#0b1315;color:var(--muted);text-align:center;padding:20px 16px;font-size:.9rem}
+/* دليل المحافظات */
+.atlas-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0 24px}
+.atlas-filters label{display:grid;gap:6px;font-weight:700}
+.atlas-filters select,.atlas-filters input{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.atlas-count{color:var(--muted);margin:0 0 12px}
+.atlas-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 14px}
+.atlas-card h2{font-size:1.2rem;margin:0}
+.atlas-card p{margin:8px 0}
+.atlas-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.atlas-gov{background:var(--surface-3);color:var(--teal-dark);padding:4px 10px;border-radius:999px;white-space:nowrap;font-size:.9rem}
+.atlas-note{color:var(--muted);font-size:.92rem}
+.atlas-photo{height:220px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#7fa6aa,#d9a85b);margin:0 0 14px;display:flex;align-items:center;justify-content:center}
+.atlas-photo img{width:100%;height:100%;object-fit:cover}
+.atlas-no-photo{color:#fff;font-weight:700}
+.atlas-gov-banner{display:flex;align-items:center;gap:12px;padding:10px 0}
+.atlas-gov-banner img{max-width:72px;max-height:72px;object-fit:contain}
+.atlas-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:0 0 14px}
+.atlas-photo-grid .atlas-photo{margin:0;height:220px}
+.atlas-map-panel{margin:18px 0 24px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 14px rgba(25,50,55,.06)}
+.atlas-map-heading h2{margin:0 0 4px;font-size:1.2rem}
+.atlas-map-heading p{margin:0 0 12px;color:var(--muted);font-size:.92rem}
+.atlas-map-frame{height:clamp(260px,42vw,440px);overflow:hidden;border-radius:11px;background:var(--surface-3)}
+.atlas-map-frame iframe{width:100%;height:100%;border:0}
+.atlas-map-select{font:inherit;cursor:pointer}
+.atlas-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.atlas-actions .map-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;margin:0;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);text-decoration:none;color:var(--teal-dark)}
+.atlas-actions .map-link:hover{background:var(--surface-3)}
+.trip-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}
+.trip-total{padding:7px 12px;border-radius:999px;background:var(--surface-3);color:var(--teal-dark)}
+.trip-duration-note{color:var(--muted);font-size:.9rem}
+.trip-duration{display:grid;gap:5px;max-width:280px;margin:10px 0;font-weight:700;font-size:.92rem}
+.trip-duration input{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.trip-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.trip-card-actions button{min-width:38px;min-height:38px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);font:inherit;cursor:pointer}
+.trip-card-actions button:disabled{opacity:.45;cursor:not-allowed}
+.search-page .page-head>p{max-width:820px}
+.search-panel{display:grid;gap:8px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 3px 12px rgba(0,0,0,.04)}
+.search-panel>label,.search-filter-grid label{font-weight:700}
+.search-panel input,.search-panel select{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit}
+.search-filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.search-filter-grid label{display:grid;gap:5px}
+.search-submit{justify-self:start;margin-top:4px;border:0;background:var(--teal);color:#fff;box-shadow:none;cursor:pointer}
+.search-submit:hover{background:var(--teal-btn);color:#fff}
+.search-reset{justify-self:start;padding:6px 2px;border:0;background:transparent;color:var(--teal-dark);font:inherit;text-decoration:underline;cursor:pointer}
+.search-count{margin:14px 0;color:var(--teal-dark);font-weight:700}
+.search-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.search-result-card{overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 3px 12px rgba(0,0,0,.05)}
+.search-result-photo{height:175px;background:linear-gradient(135deg,#7fa6aa,#d9a85b)}
+.search-result-photo img{width:100%;height:100%;object-fit:cover}
+.search-result-body{padding:13px 15px 16px}
+.search-result-body h2{margin:8px 0 3px;font-size:1.1rem}
+.search-result-body h2 a{text-decoration:none}
+.search-result-body p{margin:5px 0;color:var(--muted)}
+.search-result-location{font-size:.9rem}
+.search-result-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.search-result-actions .map-link{margin:0}
+@media (min-width:861px) and (max-width:1080px){.nav{gap:10px}.nav a{font-size:.92rem;padding-inline:2px}}
+@media (max-width:680px){.search-filter-grid{grid-template-columns:1fr}.search-results{grid-template-columns:1fr}.search-panel{padding:13px}}
+@media (max-width:560px){
+  .atlas-map-panel{padding:11px}
+  .atlas-map-frame{height:300px}
+  .atlas-actions{align-items:stretch}
+  .atlas-actions .map-link{flex:1 1 100%}
+  .trip-toolbar>*{flex:1 1 100%;text-align:center}
+  .trip-card-actions>*{flex:1 1 auto;text-align:center}
+}
+@media print{
+  .site-header,.site-footer,.trip-toolbar,.trip-card-actions,.trip-duration-note,.trip-duration,.skip{display:none!important}
+  body{background:var(--surface)}
+  .trip-page{width:100%;max-width:none}
+  .trip-card{break-inside:avoid;box-shadow:none}
+}
+
+/* ===== حركات الظهور والبطاقات ===== */
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes heroSettle{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
+
+/* دخول الصفحة: الهيدر والهيرو ثم المحتوى */
+.site-header{animation:slideDown .45s ease both}
+.hero-image{animation:heroSettle 1.6s ease both}
+.hero-content{animation:riseIn .8s cubic-bezier(.2,.7,.3,1) .12s both}
+main{animation:fadeIn .5s ease both}
+
+/* البطاقات تدخل واحدة ورا التانية */
+.grid>*,.city-index-grid>*,.catalog-grid>*{animation:riseIn .55s cubic-bezier(.2,.7,.3,1) backwards}
+.grid>:nth-child(1),.city-index-grid>:nth-child(1),.catalog-grid>:nth-child(1){animation-delay:.04s}
+.grid>:nth-child(2),.city-index-grid>:nth-child(2),.catalog-grid>:nth-child(2){animation-delay:.08s}
+.grid>:nth-child(3),.city-index-grid>:nth-child(3),.catalog-grid>:nth-child(3){animation-delay:.12s}
+.grid>:nth-child(4),.city-index-grid>:nth-child(4),.catalog-grid>:nth-child(4){animation-delay:.16s}
+.grid>:nth-child(5),.city-index-grid>:nth-child(5),.catalog-grid>:nth-child(5){animation-delay:.2s}
+.grid>:nth-child(6),.city-index-grid>:nth-child(6),.catalog-grid>:nth-child(6){animation-delay:.24s}
+.grid>:nth-child(7),.city-index-grid>:nth-child(7),.catalog-grid>:nth-child(7){animation-delay:.28s}
+.grid>:nth-child(8),.city-index-grid>:nth-child(8),.catalog-grid>:nth-child(8){animation-delay:.32s}
+.grid>:nth-child(9),.city-index-grid>:nth-child(9),.catalog-grid>:nth-child(9){animation-delay:.36s}
+.grid>:nth-child(10),.city-index-grid>:nth-child(10),.catalog-grid>:nth-child(10){animation-delay:.4s}
+.grid>:nth-child(11),.city-index-grid>:nth-child(11),.catalog-grid>:nth-child(11){animation-delay:.44s}
+.grid>:nth-child(12),.city-index-grid>:nth-child(12),.catalog-grid>:nth-child(12){animation-delay:.48s}
+.grid>:nth-child(n+13),.city-index-grid>:nth-child(n+13),.catalog-grid>:nth-child(n+13){animation-delay:.52s}
+
+/* رفعة خفيفة عند المرور بالماوس */
+.home-card,.catalog-card,.city-index-card,.search-result-card,.card,.governorate-card,.trip-card,.atlas-card{
+  position:relative;z-index:0;transform-origin:center;
+  transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s ease,border-color .28s ease}
+@media (hover:hover){
+  .home-card:hover,.catalog-card:hover,.city-index-card:hover,.search-result-card:hover,
+  .card:hover,.governorate-card:hover,.trip-card:hover,.atlas-card:hover{
+    transform:scale(1.05) translateY(-6px);z-index:3;
+    box-shadow:0 18px 38px rgba(0,0,0,.45);border-color:var(--teal)}
+  .home-card:focus-within,.catalog-card:focus-within,.city-index-card:focus-within,.search-result-card:focus-within,
+  .card:focus-within,.governorate-card:focus-within{
+    transform:scale(1.02) translateY(-3px);z-index:3;box-shadow:0 16px 32px rgba(0,0,0,.4)}
+}
+
+/* احترام تقليل الحركة في إعدادات الجهاز */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{
+  *,*::before,*::after{animation:none!important}
+}
+
+/* ===== معلومات إضافية على الصورة عند المرور بالماوس ===== */
+.home-card .thumb,.catalog-card .thumb,.city-index-photo{position:relative;overflow:hidden}
+.home-card .thumb img,.catalog-card .thumb img{transition:transform .5s ease}
+.home-card:hover .thumb img,.home-card:focus-within .thumb img,
+.catalog-card:hover .thumb img,.catalog-card:focus-within .thumb img{transform:scale(1.05)}
+.city-index-card:hover .city-index-photo img,.city-index-card:focus-within .city-index-photo img{transform:scale(1.06)}
+.card-info,.photo-info{
+  position:absolute;inset-inline:0;bottom:0;z-index:3;padding:26px 14px 9px;
+  background:linear-gradient(transparent,rgba(6,14,16,.94));color:#eef4f5;
+  font-size:.84rem;line-height:1.5;text-align:right;pointer-events:none;
+  opacity:0;transform:translateY(101%);transition:opacity .28s ease,transform .28s ease;
+}
+.home-card:hover .card-info,.home-card:focus-within .card-info,
+.catalog-card:hover .card-info,.catalog-card:focus-within .card-info,
+.city-index-card:hover .photo-info,.city-index-card:focus-within .photo-info{opacity:1;transform:none}
+@media (hover:none){.card-info,.photo-info{display:none}}
+
+/* الرئيسية: صفان من كروت المحافظات (4 × 2) */
+.home-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.home-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.home-grid-4{grid-template-columns:1fr}}
+.home-cities-more{margin:18px 0 0;text-align:center}
+/* تكبير صور المعرض والصفحات الأخرى عند المرور */
+.gallery figure{overflow:hidden;border-radius:10px}
+.gallery .ph img,.search-result-photo img{transition:transform .5s ease}
+.gallery figure:hover .ph img,.search-result-card:hover .search-result-photo img{transform:scale(1.06)}
+.search-result-photo{position:relative;overflow:hidden}
+
+/* ===== خلفية الموقع: صورة الهيرو نفسها ثابتة في كل الصفحات ===== */
+html{background:#0e1517}
+body{background:transparent}
+body::before{
+  content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-2;
+  background:#0e1517 url("../assets/images/hero-egypt.webp") center/cover no-repeat;
+  filter:saturate(.85) brightness(.75);
+  will-change:transform;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(8,16,18,.55),rgba(8,16,18,.72) 55%,rgba(8,16,18,.8));
+}
+
+/* ===== كروت بزجاج مصنفر (مستوحى من بوستر الفيديو) ===== */
+.card,.home-card,.catalog-card,.city-index-card,.search-result-card,.governorate-card,
+.trip-card,.atlas-card,.fact,.search-panel,.atlas-map-panel,.trip-page .notice{
+  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
+  -webkit-backdrop-filter:blur(14px) saturate(135%);
+  backdrop-filter:blur(14px) saturate(135%);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
+}
+/* طبقة اللون اللي تطلع من تحت لفوق عند المرور (زي البوستر) */
+.card,.home-card,.catalog-card,.city-index-card,.search-result-card,.governorate-card,.atlas-card{position:relative;overflow:hidden}
+.card::after,.home-card::after,.catalog-card::after,.city-index-card::after,
+.search-result-card::after,.governorate-card::after,.atlas-card::after{
+  content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(0deg,rgba(226,181,113,.22),rgba(143,195,200,.14) 55%,rgba(143,195,200,0));
+  transform:translateY(100%);opacity:0;
+  transition:transform .65s cubic-bezier(.2,.7,.3,1),opacity .35s ease;
+}
+@media (hover:hover){
+  .card:hover::after,.home-card:hover::after,.catalog-card:hover::after,.city-index-card:hover::after,
+  .search-result-card:hover::after,.governorate-card:hover::after,.atlas-card:hover::after{
+    transform:translateY(0);opacity:1;
+  }
+}
+/* الهيدر والفوتر فوق الخلفية */
+.site-header{background:rgba(10,18,20,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.site-footer{background:rgba(6,12,14,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* رأس الصفحة: لوحة خفيفة تضمن وضوح النص فوق صورة الخلفية */
+.page-head{padding:18px 20px;margin:16px 0 8px;border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(8,16,18,.62),rgba(8,16,18,.34));
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.08)}
+
+/* ===== تفاعل اللمس: نفس حركة الكارت على التليفون ===== */
+@media (hover:none){
+  /* شريط المعلومات يظهر دائمًا على الأجهزة اللمسية */
+  .card-info,.photo-info{display:block;opacity:1;transform:none}
+  /* الضغط على الكارت: تكبير + طبقة اللون تطلع من تحت */
+  .card.is-tapped,.home-card.is-tapped,.catalog-card.is-tapped,.city-index-card.is-tapped,
+  .search-result-card.is-tapped,.governorate-card.is-tapped,.atlas-card.is-tapped{
+    transform:scale(1.03) translateY(-4px);z-index:3;
+    box-shadow:0 16px 34px rgba(0,0,0,.5);border-color:var(--teal);
+  }
+  .card.is-tapped::after,.home-card.is-tapped::after,.catalog-card.is-tapped::after,
+  .city-index-card.is-tapped::after,.search-result-card.is-tapped::after,
+  .governorate-card.is-tapped::after,.atlas-card.is-tapped::after{transform:translateY(0);opacity:1}
+}
+
+/* ===== الهيرو بدون صورة: العنوان والأزرار فوق لوحة داكنة شفافة ===== */
+/* العنوان والأزرار عايمين فوق خلفية الموقع، مع تعتيم خفيف لوضوح النص */
+.hero{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
+.hero::before{background:radial-gradient(ellipse at center,rgba(4,10,12,.55),rgba(4,10,12,.28) 70%)}
+.hero-image{display:none}
+
+/* ===== التذييل: عن الموقع، عن المعدّ، المصادر والتراخيص ===== */
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:right;align-items:start}
+.footer-block h3{margin:0 0 8px;font-size:.95rem;color:#fff;font-weight:700}
+.footer-block p{margin:0 0 8px;font-size:.86rem;line-height:1.75;color:var(--muted)}
+.footer-block b{color:#e9e2d4}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 14px}
+.footer-links a{color:var(--teal);word-break:break-word}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr;gap:14px}}

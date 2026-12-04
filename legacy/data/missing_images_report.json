@@ -1,0 +1,18 @@
+[
+  {
+    "type": "صورة معلم",
+    "governorate": "بورسعيد",
+    "landmark": "متحف بورسعيد القومي للآثار",
+    "reason": "لم أعثر على صورة فوتوغرافية مطابقة يمكن التحقق من ترخيص إعادة استخدامها؛ أضيف رسم توضيحي موسوم بوضوح بدلًا منها.",
+    "illustration": "assets/images/governorates/port-said/landmarks/landmark-029-illustration.svg",
+    "illustration_note": "رسم توضيحي أصلي، وليس صورة فوتوغرافية للموقع الفعلي."
+  },
+  {
+    "type": "صورة معلم",
+    "governorate": "الدقهلية",
+    "landmark": "موقع كوم الخلجان الأثري",
+    "reason": "لم أعثر على صورة فوتوغرافية مطابقة يمكن التحقق من ترخيص إعادة استخدامها؛ أضيف رسم توضيحي موسوم بوضوح بدلًا منها.",
+    "illustration": "assets/images/governorates/dakahlia/landmarks/landmark-037-illustration.svg",
+    "illustration_note": "رسم توضيحي أصلي، وليس صورة فوتوغرافية للموقع الفعلي."
+  }
+]

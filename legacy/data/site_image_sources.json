@@ -1,0 +1,332 @@
+[
+ {
+  "key": "hero",
+  "path": "assets/images/hero-egypt.webp",
+  "commons_title": "الصورة المرفقة من المستخدم",
+  "source": "صورة أرفقها المستخدم في المحادثة",
+  "artist": "غير محدد",
+  "license": "مقدمة من المستخدم",
+  "license_url": "",
+  "alt": "أهرامات الجيزة وأبو الهول مع علم مصر في خلفية غروب"
+ },
+ {
+  "key": "city-giza",
+  "path": "assets/images/cities/giza.webp",
+  "commons_title": "File:All Gizah Pyramids.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+  "artist": "Ricardo Liberato",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "alt": "منظر لأهرامات الجيزة"
+ },
+ {
+  "key": "city-giza-gallery",
+  "path": "assets/images/cities/giza-1.webp",
+  "commons_title": "File:Sphinx and the Great Pyramid of Giza panorama.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg",
+  "artist": "kallerna",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "alt": "أبو الهول وهرم الجيزة في منظر بانورامي"
+ },
+ {
+  "key": "city-luxor",
+  "path": "assets/images/cities/luxor.webp",
+  "commons_title": "File:The Nile at the city of Luxor, Egypt.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Nile_at_the_city_of_Luxor,_Egypt.JPG",
+  "artist": "Marina Melik-Adamyan",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": "نهر النيل في مدينة الأقصر"
+ },
+ {
+  "key": "city-luxor-gallery",
+  "path": "assets/images/cities/luxor-1.webp",
+  "commons_title": "File:Nile from the city of Luxor.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Nile_from_the_city_of_Luxor.jpg",
+  "artist": "Shimaa younes",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": "منظر للنيل من مدينة الأقصر"
+ },
+ {
+  "key": "koshari",
+  "path": "assets/images/foods/koshari.webp",
+  "commons_title": "File:Egyptian food Koshary.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg",
+  "artist": "Dina Said",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": "طبق كشري مصري"
+ },
+ {
+  "key": "taameya",
+  "path": "assets/images/foods/taameya.webp",
+  "commons_title": "File:Fava falafel (6138972309).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Fava_falafel_(6138972309).jpg",
+  "artist": "Leslie Seaton from Seattle, WA, USA",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "alt": "طعمية مصرية مصنوعة من الفول"
+ },
+ {
+  "key": "hamam-mahshi",
+  "path": "assets/images/foods/hamam-mahshi.webp",
+  "commons_title": "File:Hamam mahshi.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Hamam_mahshi.jpg",
+  "artist": "medea_material",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "alt": "حمام محشي مصري"
+ },
+ {
+  "key": "feteer",
+  "path": "assets/images/foods/feteer.webp",
+  "commons_title": "File:Egyptian-food-16.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Egyptian-food-16.jpg",
+  "artist": "Mohamed Ouda",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": "فطير مشلتت مصري"
+ },
+ {
+  "key": "pyramids",
+  "path": "assets/images/landmarks/pyramids-of-giza.webp",
+  "commons_title": "File:The Great Pyramid of Giza from southeast corner.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Great_Pyramid_of_Giza_from_southeast_corner.JPG",
+  "artist": "MusikAnimal",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": "الهرم الأكبر في الجيزة"
+ },
+ {
+  "key": "pyramids-gallery",
+  "path": "assets/images/landmarks/pyramids-of-giza-1.webp",
+  "commons_title": "File:All pyramids of Giza panorama 2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:All_pyramids_of_Giza_panorama_2.jpg",
+  "artist": "kallerna",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "alt": "أهرامات الجيزة الثلاثة في منظر بانورامي"
+ },
+ {
+  "key": "sphinx",
+  "path": "assets/images/landmarks/great-sphinx.webp",
+  "commons_title": "File:Great Sphinx of Giza, Giza, Egypt6.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza,_Giza,_Egypt6.jpg",
+  "artist": "Diego Delso",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "alt": "تمثال أبو الهول في هضبة الجيزة"
+ },
+ {
+  "key": "sphinx-gallery",
+  "path": "assets/images/landmarks/great-sphinx-1.webp",
+  "commons_title": "File:Sphinx and the Great Pyramid of Giza panorama.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Sphinx_and_the_Great_Pyramid_of_Giza_panorama.jpg",
+  "artist": "kallerna",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "alt": "أبو الهول والهرم الأكبر"
+ },
+ {
+  "key": "gem",
+  "path": "assets/images/landmarks/grand-egyptian-museum.webp",
+  "commons_title": "File:Grand Egyptian Museum 2025.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum_2025.jpg",
+  "artist": "Amr F.Nagy",
+  "license": "Public domain",
+  "alt": "المتحف المصري الكبير بالجيزة",
+  "license_url": ""
+ },
+ {
+  "key": "gem-gallery",
+  "path": "assets/images/landmarks/grand-egyptian-museum-1.webp",
+  "commons_title": "File:By ovedc - Grand Egyptian Museum - 02.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:By_ovedc_-_Grand_Egyptian_Museum_-_02.jpg",
+  "artist": "Ovedc",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": "واجهة المتحف المصري الكبير"
+ },
+ {
+  "key": "karnak",
+  "path": "assets/images/landmarks/karnak-temple.webp",
+  "commons_title": "File:Columns at Hypostyle hall of Karnak Temple in Luxor Egypt.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Columns_at_Hypostyle_hall_of_Karnak_Temple_in_Luxor_Egypt.jpg",
+  "artist": "Tim Adams",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "alt": "أعمدة صالة الأعمدة الكبرى بمعبد الكرنك"
+ },
+ {
+  "key": "karnak-gallery",
+  "path": "assets/images/landmarks/karnak-temple-1.webp",
+  "commons_title": "File:Luxor, Egypt, Karnak, Great Hypostyle Hall, Columns 2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Luxor,_Egypt,_Karnak,_Great_Hypostyle_Hall,_Columns_2.jpg",
+  "artist": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "alt": "أعمدة معبد الكرنك في الأقصر"
+ },
+ {
+  "key": "luxor-temple",
+  "path": "assets/images/landmarks/luxor-temple.webp",
+  "commons_title": "File:Egypt.LuxorTemple.04.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Egypt.LuxorTemple.04.jpg",
+  "artist": "",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "alt": "معبد الأقصر في مدينة الأقصر"
+ },
+ {
+  "key": "luxor-temple-gallery",
+  "path": "assets/images/landmarks/luxor-temple-1.webp",
+  "commons_title": "File:Ramses II in Luxor Temple.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramses_II_in_Luxor_Temple.jpg",
+  "artist": "Mohammed Moussa",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "alt": "تمثال رمسيس الثاني في معبد الأقصر"
+ },
+ {
+  "key": "kaware",
+  "path": "assets/images/foods/kaware.webp",
+  "commons_title": "File:كوارع.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%D9%83%D9%88%D8%A7%D8%B1%D8%B9.jpg",
+  "artist": "TARO EATandART",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": "طبق كوارع مصري"
+ },
+ {
+  "key": "foul-medames",
+  "path": "assets/images/foods/foul-medames.webp",
+  "commons_title": "File:Ful Medames.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:Ful_Medames.JPG",
+  "artist": "Miansari66",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "alt": "طبق فول مدمس"
+ },
+ {
+  "key": "kebda-iskandarani",
+  "path": "assets/images/foods/kebda-iskandarani.webp",
+  "commons_title": "File:Alexandria delight Liver sandwiches.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Alexandria_delight_Liver_sandwiches.jpg",
+  "artist": "Bastique",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "alt": "سندوتشات كبدة إسكندراني"
+ },
+ {
+  "key": "samak-singari",
+  "path": "assets/images/foods/samak-singari.webp",
+  "commons_title": "File:السمك السنجاري.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B3%D9%85%D9%83_%D8%A7%D9%84%D8%B3%D9%86%D8%AC%D8%A7%D8%B1%D9%8A.jpg",
+  "artist": "Smilebocy",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": "طبق سمك سنجاري"
+ },
+ {
+  "key": "sayadiya",
+  "path": "assets/images/foods/sayadiya.webp",
+  "commons_title": "File:Fish Sayadieh.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Fish_Sayadieh.jpg",
+  "artist": "young shanahan",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "alt": "طبق صيادية بالسمك والأرز"
+ },
+ {
+  "key": "gebna-baladi",
+  "path": "assets/images/foods/gebna-baladi.webp",
+  "commons_title": "File:جبن2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%D8%AC%D8%A8%D9%862.jpg",
+  "artist": "Rotana Nawwaf Al Hasanat",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": "جبن بلدي أبيض"
+ },
+ {
+  "key": "morata",
+  "path": "assets/images/foods/morata.webp",
+  "commons_title": "File:Egyptian-food-10.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Egyptian-food-10.jpg",
+  "artist": "Mohamed Ouda",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": "طبق مورتة"
+ },
+ {
+  "key": "makhrouta",
+  "path": "assets/images/foods/makhrouta.webp",
+  "commons_title": "File:IMG المخروطة jpg.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:IMG_%D8%A7%D9%84%D9%85%D8%AE%D8%B1%D9%88%D8%B7%D8%A9_jpg.jpg",
+  "artist": "TARO EATandART",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": "طبق مخروطة"
+ },
+ {
+  "key": "eish-shamsi",
+  "path": "assets/images/foods/eish-shamsi.webp",
+  "commons_title": "File:العيش الشمسي.png",
+  "source": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B9%D9%8A%D8%B4_%D8%A7%D9%84%D8%B4%D9%85%D8%B3%D9%8A.png",
+  "artist": "مجهول لكن أسم قناته على اليوتيوب: (بنت الريف في البندر).",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "alt": "خبز عيش شمسي"
+ },
+ {
+  "key": "fayesh",
+  "path": "assets/images/foods/fayesh.webp",
+  "commons_title": "File:فايش.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%D9%81%D8%A7%D9%8A%D8%B4.jpg",
+  "artist": "Youssefmohmmed23",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": "خبز فايش أصفر"
+ },
+ {
+  "key": "kabed",
+  "path": "assets/images/foods/kabed.webp",
+  "commons_title": "File:خبز الكابد .jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%D8%AE%D8%A8%D8%B2_%D8%A7%D9%84%D9%83%D8%A7%D8%A8%D8%AF_.jpg",
+  "artist": "محمد أبو شنب",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "alt": "خبز الكابد النوبي"
+ },
+ {
+  "key": "fattah",
+  "path": "assets/images/foods/fattah.webp",
+  "commons_title": "File:فتّة باللحمة و الصّنوبر.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%D9%81%D8%AA%D9%91%D8%A9_%D8%A8%D8%A7%D9%84%D9%84%D8%AD%D9%85%D8%A9_%D9%88_%D8%A7%D9%84%D8%B5%D9%91%D9%86%D9%88%D8%A8%D8%B1.jpg",
+  "artist": "Eaeeae",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "alt": "طبق فتة باللحمة"
+ },
+ {
+  "key": "kishk",
+  "path": "assets/images/foods/kishk.webp",
+  "commons_title": "File:Kesk-meledi1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Kesk-meledi1.jpg",
+  "artist": "Bablekan at Kurdish Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "alt": "كشك"
+ },
+ {
+  "key": "kibbeh-ghamrawi",
+  "path": "assets/images/foods/kibbeh-ghamrawi.webp",
+  "commons_title": "File:Kibbeh3.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Kibbeh3.jpg",
+  "artist": "Bazel",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "alt": "كبيبة مقلية"
+ }
+]

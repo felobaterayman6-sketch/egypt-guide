@@ -1,0 +1,997 @@
+{
+  "title": "صور دليل المحافظات",
+  "source_data": "data/egypt_tourist_attractions_part1.json",
+  "generated_at": "2026-11-05",
+  "image_source": "Wikimedia Commons للصور الفوتوغرافية؛ والرسوم التوضيحية الأصلية موضحة داخل سجلاتها",
+  "governorates": [
+    {
+      "name": "القاهرة",
+      "slug": "cairo",
+      "logo": "assets/images/governorates/cairo/logo.webp",
+      "logo_alt": "شعار محافظة القاهرة",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Cairo_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "قلعة صلاح الدين الأيوبي",
+          "slug": "landmark-001",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-001.webp",
+          "alt": "صورة قلعة صلاح الدين الأيوبي في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_HuTect_ShOts_-_Citadel_of_Salah_El.Din_and_Masjid_Muhammad_Ali_%D9%82%D9%84%D8%B9%D8%A9_%D8%B5%D9%84%D8%A7%D8%AD_%D8%A7%D9%84%D8%AF%D9%8A%D9%86_%D8%A7%D9%84%D8%A3%D9%8A%D9%88%D8%A8%D9%8A_%D9%88%D9%85%D8%B3%D8%AC%D8%AF_%D9%85%D8%AD%D9%85%D8%AF_%D8%B9%D9%84%D9%8A_-_Cairo_-_Egypt_-_17_04_2010_(4).jpg",
+          "license": "CC BY-SA 2.0",
+          "artist": "Ahmed Al.Badawy from Cairo, Egypt",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Flickr - HuTect ShOts - Citadel of Salah El.Din and Masjid Muhammad Ali قلعة صلاح الدين الأيوبي ومسجد محمد علي - Cairo - Egypt - 17 04 2010 (4).jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+        },
+        {
+          "name": "مسجد ومدرسة السلطان حسن ومسجد الرفاعي",
+          "slug": "landmark-002",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-002.webp",
+          "alt": "مسجدا السلطان حسن والرفاعي متقابلان في ميدان صلاح الدين بالقاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:Al-Rifa%27i_%26_Sultan_Hassan_Mosques.jpg",
+          "license": "CC0 1.0",
+          "artist": "Hesham Ebaid",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:Al-Rifa'i & Sultan Hassan Mosques.jpg",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "name": "مسجد أحمد بن طولون",
+          "slug": "landmark-003",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-003.webp",
+          "alt": "صورة مسجد أحمد بن طولون في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:Kairo_Ibn_Tulun_Moschee_BW_7.jpg",
+          "license": "CC BY 3.0",
+          "artist": "Berthold Werner",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Kairo Ibn Tulun Moschee BW 7.jpg",
+          "license_url": "https://creativecommons.org/licenses/by/3.0"
+        },
+        {
+          "name": "خان الخليلي",
+          "slug": "landmark-004",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-004.webp",
+          "alt": "صورة خان الخليلي في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Khan_el-Khalili_market_in_Cairo,_Egypt_(2743501345).jpg",
+          "license": "CC BY 2.0",
+          "artist": "V Manninen from Funland",
+          "status": "matched-and-previewed",
+          "commons_title": "File:The Khan el-Khalili market in Cairo, Egypt (2743501345).jpg",
+          "license_url": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "name": "جامع الأزهر",
+          "slug": "landmark-005",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-005.webp",
+          "alt": "صورة جامع الأزهر في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:Cairo_-_Islamic_district_-_Al_Azhar_Mosque_and_University.JPG",
+          "license": "CC BY-SA 4.0",
+          "artist": "Daniel Mayer",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Cairo - Islamic district - Al Azhar Mosque and University.JPG",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "name": "حديقة الأزهر",
+          "slug": "landmark-006",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-006.webp",
+          "alt": "صورة حديقة الأزهر في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:Al-Azhar-Park_2016-03-28l.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Djehouty",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Al-Azhar-Park 2016-03-28l.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "name": "كنيسة أبي سرجة (القديسين سرجيوس وباخوس)",
+          "slug": "landmark-007",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-007.webp",
+          "alt": "صورة كنيسة أبي سرجة (القديسين سرجيوس وباخوس) في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:Cairo,_chiesa_di_san_sergio_01.JPG",
+          "license": "CC BY 3.0",
+          "artist": "Sailko",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Cairo,_chiesa_di_san_sergio_01.JPG",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/"
+        },
+        {
+          "name": "كنيسة القديسة بربارة",
+          "slug": "landmark-008",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-008.webp",
+          "alt": "صورة كنيسة القديسة بربارة في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:Cairo_-_Coptic_area_-_Church_of_Saint_Barbara_-_exterior.JPG",
+          "license": "CC BY-SA 4.0",
+          "artist": "Daniel Mayer",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Cairo - Coptic area - Church of Saint Barbara - exterior.JPG",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "name": "معبد بن عزرا",
+          "slug": "landmark-009",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-009.webp",
+          "alt": "صورة معبد بن عزرا في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:Ben_Ezra_Synagogue-1.jpg",
+          "license": "CC BY-SA 3.0",
+          "artist": "Faris knight",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Ben Ezra Synagogue-1.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "name": "جامع عمرو بن العاص",
+          "slug": "landmark-010",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-010.webp",
+          "alt": "صورة جامع عمرو بن العاص في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:Mosque_of_Amr_ibn_al-As_005.JPG",
+          "license": "CC BY-SA 3.0",
+          "artist": "لا روسا",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Mosque of Amr ibn al-As 005.JPG",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "name": "المتحف المصري بالتحرير",
+          "slug": "landmark-011",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-011.webp",
+          "alt": "صورة المتحف المصري بالتحرير في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D9%81_%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A_%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Jalila233",
+          "status": "matched-and-previewed",
+          "commons_title": "File:المتحف الوطني المصري.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "name": "متحف الفن الإسلامي بالقاهرة",
+          "slug": "landmark-012",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-012.webp",
+          "alt": "صورة متحف الفن الإسلامي بالقاهرة في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:Museum_of_Islamic_Art,_Cairo.jpg",
+          "license": "CC BY-SA 2.0",
+          "artist": "richardavis",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Museum of Islamic Art, Cairo.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+        },
+        {
+          "name": "المتحف القومي للحضارة المصرية",
+          "slug": "landmark-013",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-013.webp",
+          "alt": "صورة المتحف القومي للحضارة المصرية في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%82%D8%AA%D9%86%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D9%81_%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A_%D9%84%D9%84%D8%AD%D8%B6%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-_Artifacts_of_the_National_Museum_of_Egyptian_Civilization_05.jpg",
+          "license": "Public domain",
+          "artist": "Sohilaali869",
+          "status": "matched-and-previewed",
+          "commons_title": "File:مقتنيات المتحف القومي للحضارة المصرية- Artifacts of the National Museum of Egyptian Civilization 05.jpg",
+          "license_url": ""
+        },
+        {
+          "name": "متحف قصر عابدين",
+          "slug": "landmark-014",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-014.webp",
+          "alt": "صورة متحف قصر عابدين في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AA%D8%AD%D9%81_%D9%82%D8%B5%D8%B1_%D8%B9%D8%A7%D8%A8%D8%AF%D9%8A%D9%86.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "White boat",
+          "status": "matched-and-previewed",
+          "commons_title": "File:متحف قصر عابدين.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "name": "بيت زينب خاتون",
+          "slug": "landmark-015",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-015.webp",
+          "alt": "صورة بيت زينب خاتون في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:Zainab_Khatoon_house.jpg",
+          "license": "CC BY-SA 3.0",
+          "artist": "Mohamed Ouda",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Zainab Khatoon house.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "name": "بيت الهراوي",
+          "slug": "landmark-016",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-016.webp",
+          "alt": "طلاب يتدربون على العود في مدرسة بيت العود داخل بيت الهراوي بالقاهرة القديمة",
+          "source": "https://commons.wikimedia.org/wiki/File:Oud_students_practice_at_the_Beit_el-Oud_music_school_in_Old_Cairo.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Enas El Masry",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:Oud students practice at the Beit el-Oud music school in Old Cairo.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "name": "المتحف القبطي",
+          "slug": "landmark-017",
+          "image": "assets/images/governorates/cairo/landmarks/landmark-017.webp",
+          "alt": "صورة المتحف القبطي في محافظة القاهرة",
+          "source": "https://commons.wikimedia.org/wiki/File:Coptic_Museum_in_Cairo.jpg",
+          "license": "CC BY 3.0 pl",
+          "artist": "Radosław Botev",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Coptic Museum in Cairo.jpg",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/pl/deed.en"
+        }
+      ]
+    },
+    {
+      "name": "الإسكندرية",
+      "slug": "alexandria",
+      "logo": "assets/images/governorates/alexandria/logo.webp",
+      "logo_alt": "شعار محافظة الإسكندرية",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Alexandria_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "قلعة قايتباي",
+          "slug": "landmark-018",
+          "image": "assets/images/governorates/alexandria/landmarks/landmark-018.webp",
+          "alt": "صورة قلعة قايتباي في محافظة الإسكندرية",
+          "source": "https://commons.wikimedia.org/wiki/File:Citadel_of_Qaitbay_014.JPG",
+          "license": "CC BY-SA 3.0",
+          "artist": "لا روسا",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Citadel of Qaitbay 014.JPG",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "name": "عمود السواري والسيرابيوم",
+          "slug": "landmark-019",
+          "image": "assets/images/governorates/alexandria/landmarks/landmark-019.webp",
+          "alt": "صورة عمود السواري والسيرابيوم في محافظة الإسكندرية",
+          "source": "https://commons.wikimedia.org/wiki/File:Pompey%27s_Pillar_(Archaeological_site_in_Alexandria_2017)_,_photo_by_Hatem_moushir_9.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Hatem Moushir",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Pompey's_Pillar_(Archaeological_site_in_Alexandria_2017)_,_photo_by_Hatem_moushir_9.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "name": "مقابر كوم الشقافة",
+          "slug": "landmark-020",
+          "image": "assets/images/governorates/alexandria/landmarks/landmark-020.webp",
+          "alt": "صورة مقابر كوم الشقافة في محافظة الإسكندرية",
+          "source": "https://commons.wikimedia.org/wiki/File:Catacombs_of_Kom_El_Shoqafa,_Alexandria,_Egypt.jpg",
+          "license": "CC BY-SA 2.0",
+          "artist": "Following Hadrian",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Catacombs of Kom El Shoqafa, Alexandria, Egypt.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+        },
+        {
+          "name": "كوم الدكة والمسرح الروماني",
+          "slug": "landmark-021",
+          "image": "assets/images/governorates/alexandria/landmarks/landmark-021.webp",
+          "alt": "صورة كوم الدكة والمسرح الروماني في محافظة الإسكندرية",
+          "source": "https://commons.wikimedia.org/wiki/File:Kom_el-Dikka,_Alexandria.jpg",
+          "license": "CC BY 4.0",
+          "artist": "Abdelrhman 1990",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Kom el-Dikka, Alexandria.jpg",
+          "license_url": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "name": "مكتبة الإسكندرية",
+          "slug": "landmark-022",
+          "image": "assets/images/governorates/alexandria/landmarks/landmark-022.webp",
+          "alt": "صورة مكتبة الإسكندرية في محافظة الإسكندرية",
+          "source": "https://commons.wikimedia.org/wiki/File:Bibliotiqa_Alexandria_9_edited.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Original:  Mono Abo-Abda\nDerivative work:  Radomianin",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Bibliotiqa Alexandria 9 edited.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "name": "حدائق وقصر المنتزه وشواطئ الإسكندرية",
+          "slug": "landmark-023",
+          "image": "assets/images/governorates/alexandria/landmarks/landmark-023.webp",
+          "alt": "صورة حدائق وقصر المنتزه وشواطئ الإسكندرية في محافظة الإسكندرية",
+          "source": "https://commons.wikimedia.org/wiki/File:MONTAZA_GARDENS_AND_PARK,_ALEXANDRIA,_EGYPT.jpg",
+          "license": "CC BY-SA 3.0",
+          "artist": "Jerrye &amp; Roy Klotz, MD",
+          "status": "matched-and-previewed",
+          "commons_title": "File:MONTAZA_GARDENS_AND_PARK,_ALEXANDRIA,_EGYPT.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "name": "متحف الإسكندرية القومي",
+          "slug": "landmark-024",
+          "image": "assets/images/governorates/alexandria/landmarks/landmark-024.webp",
+          "alt": "صورة متحف الإسكندرية القومي في محافظة الإسكندرية",
+          "source": "https://commons.wikimedia.org/wiki/File:Musee_national_-_alexandrie_facade_vue_large.JPG",
+          "license": "CC BY-SA 3.0",
+          "artist": "Papillus",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Musee national - alexandrie facade vue large.JPG",
+          "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "name": "المتحف اليوناني الروماني بالإسكندرية",
+          "slug": "landmark-025",
+          "image": "assets/images/governorates/alexandria/landmarks/landmark-025.webp",
+          "alt": "صورة المتحف اليوناني الروماني بالإسكندرية في محافظة الإسكندرية",
+          "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%82%D8%AA%D9%86%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D9%81_%D8%A7%D9%84%D9%8A%D9%88%D9%86%D8%A7%D9%86%D9%8A_%D8%A7%D9%84%D8%B1%D9%88%D9%85%D8%A7%D9%86%D9%8A_%D8%A8%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Sohilaali869",
+          "status": "matched-and-previewed",
+          "commons_title": "File:مقتنيات المتحف اليوناني الروماني بالإسكندرية.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "name": "متحف المجوهرات الملكية",
+          "slug": "landmark-026",
+          "image": "assets/images/governorates/alexandria/landmarks/landmark-026.webp",
+          "alt": "صورة متحف المجوهرات الملكية في محافظة الإسكندرية",
+          "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AA%D8%AD%D9%81_%D8%A7%D9%84%D9%85%D8%AC%D9%88%D9%87%D8%B1%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9_02.jpg",
+          "license": "CC0",
+          "artist": "المجلس الاعلى للاثار",
+          "status": "matched-and-previewed",
+          "commons_title": "File:متحف المجوهرات الملكية 02.jpg",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
+    },
+    {
+      "name": "بورسعيد",
+      "slug": "port-said",
+      "logo": "assets/images/governorates/port-said/logo.webp",
+      "logo_alt": "شعار محافظة بورسعيد",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Port_Said_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "متحف بورسعيد الحربي",
+          "slug": "landmark-027",
+          "image": "assets/images/governorates/port-said/landmarks/landmark-027.webp",
+          "alt": "صورة متحف بورسعيد الحربي في محافظة بورسعيد",
+          "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AA%D8%AD%D9%81_%D8%A8%D9%88%D8%B1%D8%B3%D8%B9%D9%8A%D8%AF_%D8%A7%D9%84%D8%AD%D8%B1%D8%A8%D9%8A.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Ahmed.m.hanfy",
+          "status": "matched-and-previewed",
+          "commons_title": "File:متحف بورسعيد الحربي.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "name": "محمية أشتوم الجميل وجزيرة تنيس",
+          "slug": "landmark-028",
+          "image": "assets/images/governorates/port-said/landmarks/landmark-028.webp",
+          "alt": "صورة محمية أشتوم الجميل وجزيرة تنيس في محافظة بورسعيد",
+          "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AD%D9%85%D9%8A%D8%A9_%D8%A7%D8%B4%D8%AA%D9%88%D9%85_%D8%A7%D9%84%D8%AC%D9%85%D9%8A%D9%84_1.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Mohamed kamal 1984",
+          "status": "matched-and-previewed",
+          "commons_title": "File:محمية اشتوم الجميل 1.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "name": "متحف بورسعيد القومي للآثار",
+          "slug": "landmark-029",
+          "image": "assets/images/governorates/port-said/landmarks/landmark-029-illustration.svg",
+          "alt": "رسم توضيحي أصلي لمشهد متحفي؛ لا يصوّر متحف بورسعيد القومي للآثار الفعلي",
+          "source": null,
+          "license": "رسم SVG توضيحي أصلي للموقع، وليس صورة فوتوغرافية",
+          "artist": "إعداد الموقع",
+          "status": "illustration-not-photograph",
+          "commons_title": null,
+          "image_type": "illustration"
+        }
+      ]
+    },
+    {
+      "name": "السويس",
+      "slug": "suez",
+      "logo": "assets/images/governorates/suez/logo.webp",
+      "logo_alt": "شعار محافظة السويس",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Suez_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "المتحف القومي بالسويس",
+          "slug": "landmark-030",
+          "image": "assets/images/governorates/suez/landmarks/landmark-030.webp",
+          "alt": "صورة المتحف القومي بالسويس في محافظة السويس",
+          "source": "https://commons.wikimedia.org/wiki/File:SuezNationalMuseum.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Roland Unger",
+          "status": "matched-and-previewed",
+          "commons_title": "File:SuezNationalMuseum.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "name": "الجيزة",
+      "slug": "giza",
+      "logo": "assets/images/governorates/giza/logo.webp",
+      "logo_alt": "شعار محافظة الجيزة",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Giza_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "هضبة الجيزة: الأهرامات وأبو الهول",
+          "slug": "landmark-031",
+          "image": "assets/images/landmarks/pyramids-of-giza.webp",
+          "alt": "الهرم الأكبر في الجيزة",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Great_Pyramid_of_Giza_from_southeast_corner.JPG",
+          "license": "CC BY-SA 4.0",
+          "artist": "MusikAnimal",
+          "status": "matched-and-previewed",
+          "commons_title": "File:The Great Pyramid of Giza from southeast corner.JPG",
+          "images": [
+            {
+              "image": "assets/images/landmarks/pyramids-of-giza.webp",
+              "alt": "الهرم الأكبر في الجيزة",
+              "source": "https://commons.wikimedia.org/wiki/File:The_Great_Pyramid_of_Giza_from_southeast_corner.JPG",
+              "license": "CC BY-SA 4.0",
+              "artist": "MusikAnimal",
+              "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+            },
+            {
+              "image": "assets/images/landmarks/great-sphinx.webp",
+              "alt": "تمثال أبو الهول في هضبة الجيزة",
+              "source": "https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza,_Giza,_Egypt6.jpg",
+              "license": "CC BY-SA 3.0",
+              "artist": "Diego Delso",
+              "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+            }
+          ],
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "name": "جبانة العمال وبلدة هيت الغراب",
+          "slug": "landmark-032",
+          "image": "assets/images/governorates/giza/landmarks/landmark-032.webp",
+          "alt": "رسم تاريخي لبوابة السد الجنوبي في موقع هيت الغراب بهضبة الجيزة",
+          "source": "https://commons.wikimedia.org/wiki/File:Southern_Dyke-Vyse1837.jpg",
+          "license": "Public Domain Mark 1.0",
+          "artist": "Historic image (W. M. Flinders Petrie collection)",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:Southern Dyke-Vyse1837.jpg",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+        },
+        {
+          "name": "سقارة",
+          "slug": "landmark-033",
+          "image": "assets/images/governorates/giza/landmarks/landmark-033.webp",
+          "alt": "صورة سقارة في محافظة الجيزة",
+          "source": "https://commons.wikimedia.org/wiki/File:Saqqara,_Ancient_Egypt.jpg",
+          "license": "CC BY 4.0",
+          "artist": "Vyacheslav Argenberg",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Saqqara,_Ancient_Egypt.jpg",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "name": "دهشور والهرم الأحمر والهرم المنحني",
+          "slug": "landmark-034",
+          "image": "assets/images/governorates/giza/landmarks/landmark-034.webp",
+          "alt": "صورة دهشور والهرم الأحمر والهرم المنحني في محافظة الجيزة",
+          "source": "https://commons.wikimedia.org/wiki/File:Sneferu%27s_Bent_Pyramid_%26_Red_Pyramid,_Giza,_Egypt.png",
+          "license": "CC BY-SA 4.0",
+          "artist": "Mohamed abdelzaher",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Sneferu's_Bent_Pyramid_&_Red_Pyramid,_Giza,_Egypt.png",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "name": "المتحف المصري الكبير",
+          "slug": "landmark-035",
+          "image": "assets/images/governorates/giza/landmarks/landmark-035.webp",
+          "alt": "صورة المتحف المصري الكبير في محافظة الجيزة",
+          "source": "https://commons.wikimedia.org/wiki/File:View_of_Pyramids_of_Giza_from_Grand_Egyptian_Museum.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Caoimheen3",
+          "status": "matched-and-previewed",
+          "commons_title": "File:View_of_Pyramids_of_Giza_from_Grand_Egyptian_Museum.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "name": "دمياط",
+      "slug": "damietta",
+      "logo": "assets/images/governorates/damietta/logo.webp",
+      "logo_alt": "شعار محافظة دمياط",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Damietta_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "رأس البر ومصب فرع دمياط",
+          "slug": "landmark-036",
+          "image": "assets/images/governorates/damietta/landmarks/landmark-036.webp",
+          "alt": "صورة رأس البر ومصب فرع دمياط في محافظة دمياط",
+          "source": "https://commons.wikimedia.org/wiki/File:Red_lighthouse.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Myousry6666",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Red_lighthouse.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "name": "الدقهلية",
+      "slug": "dakahlia",
+      "logo": "assets/images/governorates/dakahlia/logo.webp",
+      "logo_alt": "شعار محافظة الدقهلية",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Dakahlia_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "موقع كوم الخلجان الأثري",
+          "slug": "landmark-037",
+          "image": "assets/images/governorates/dakahlia/landmarks/landmark-037-illustration.svg",
+          "alt": "رسم توضيحي أصلي لتنقيب أثري؛ لا يصوّر موقع كوم الخلجان الفعلي",
+          "source": null,
+          "license": "رسم SVG توضيحي أصلي للموقع، وليس صورة فوتوغرافية",
+          "artist": "إعداد الموقع",
+          "status": "illustration-not-photograph",
+          "image_type": "illustration"
+        }
+      ]
+    },
+    {
+      "name": "الشرقية",
+      "slug": "sharqia",
+      "logo": "assets/images/governorates/sharqia/logo.webp",
+      "logo_alt": "شعار محافظة الشرقية",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Sharqia_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "تل بسطا (بوباستيس)",
+          "slug": "landmark-038",
+          "image": "assets/images/governorates/sharqia/landmarks/landmark-038.webp",
+          "alt": "صورة تل بسطا (بوباستيس) في محافظة الشرقية",
+          "source": "https://commons.wikimedia.org/wiki/File:Bubastis_012.JPG",
+          "license": "CC BY-SA 3.0",
+          "artist": "Einsamer Schütze",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:Bubastis 012.JPG",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "name": "القليوبية",
+      "slug": "qalyubia",
+      "logo": "assets/images/governorates/qalyubia/logo.webp",
+      "logo_alt": "شعار محافظة القليوبية",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Qalyubia_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "قناطر محمد علي بالقناطر الخيرية",
+          "slug": "landmark-039",
+          "image": "assets/images/governorates/qalyubia/landmarks/landmark-039.webp",
+          "alt": "صورة قناطر محمد علي بالقناطر الخيرية في محافظة القليوبية",
+          "source": "https://commons.wikimedia.org/wiki/File:El_Qanater_El_Khayreya_,_photo_by_Hatem_Moushir_22.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Hatem Moushir",
+          "status": "matched-and-previewed",
+          "commons_title": "File:El_Qanater_El_Khayreya_,_photo_by_Hatem_Moushir_22.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "name": "كفر الشيخ",
+      "slug": "kafr-el-sheikh",
+      "logo": "assets/images/governorates/kafr-el-sheikh/logo.webp",
+      "logo_alt": "شعار محافظة كفر الشيخ",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Kafr_el-Sheikh_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "متحف كفر الشيخ وتل الفراعين (بوتو)",
+          "slug": "landmark-040",
+          "image": "assets/images/governorates/kafr-el-sheikh/landmarks/landmark-040.webp",
+          "alt": "واجهة متحف كفر الشيخ",
+          "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AA%D8%AD%D9%81_%D9%83%D9%81%D8%B1_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE.png",
+          "license": "CC BY 4.0",
+          "artist": "Hanaelbndar",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:متحف كفر الشيخ.png",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
+    },
+    {
+      "name": "الغربية",
+      "slug": "gharbia",
+      "logo": "assets/images/governorates/gharbia/logo.webp",
+      "logo_alt": "شعار محافظة الغربية",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Gharbia_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "مسجد السيد البدوي وسبيل علي بك الكبير",
+          "slug": "landmark-041",
+          "image": "assets/images/governorates/gharbia/landmarks/landmark-041.webp",
+          "alt": "واجهة مسجد السيد البدوي في طنطا",
+          "source": "https://commons.wikimedia.org/wiki/File:El-Sayed_el-Badawy_Mosque_-_Tanta_-_Egypt2.JPG",
+          "license": "CC BY-SA 3.0",
+          "artist": "Ashashyou",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:El-Sayed el-Badawy Mosque - Tanta - Egypt2.JPG",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "name": "المنوفية",
+      "slug": "monufia",
+      "logo": "assets/images/governorates/monufia/logo.webp",
+      "logo_alt": "شعار محافظة المنوفية",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Monufia_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "متحف دنشواي ومسجد سيدي خميس",
+          "slug": "landmark-042",
+          "image": "assets/images/governorates/monufia/landmarks/landmark-042.webp",
+          "alt": "صورة أرشيفية لمتهمين في قضية دنشواي عام 1906، وهي مرتبطة بموضوع متحف دنشواي ولا تُظهر مبنى المتحف",
+          "source": "https://commons.wikimedia.org/wiki/File:Dunshuwai_trial_prisoners_1906.jpg",
+          "license": "Public domain (Egyptian work)",
+          "artist": "Unknown author",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:Dunshuwai trial prisoners 1906.jpg",
+          "license_url": "https://commons.wikimedia.org/wiki/Template:PD-Egypt"
+        }
+      ]
+    },
+    {
+      "name": "البحيرة",
+      "slug": "beheira",
+      "logo": "assets/images/governorates/beheira/logo.webp",
+      "logo_alt": "شعار محافظة البحيرة",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Beheira_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "مدينة رشيد التاريخية وقلعة قايتباي برشيد",
+          "slug": "landmark-043",
+          "image": "assets/images/governorates/beheira/landmarks/landmark-043.webp",
+          "alt": "صورة مدينة رشيد التاريخية وقلعة قايتباي برشيد في محافظة البحيرة",
+          "source": "https://commons.wikimedia.org/wiki/File:Citadel_of_Qaitbay,_Rosetta,_Egypt_02.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "لا روسا",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Citadel_of_Qaitbay,_Rosetta,_Egypt_02.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "name": "الإسماعيلية",
+      "slug": "ismailia",
+      "logo": "assets/images/governorates/ismailia/logo.webp",
+      "logo_alt": "شعار محافظة الإسماعيلية",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Ismailia_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "متحف الإسماعيلية",
+          "slug": "landmark-044",
+          "image": "assets/images/governorates/ismailia/landmarks/landmark-044.webp",
+          "alt": "صورة متحف الإسماعيلية في محافظة الإسماعيلية",
+          "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_casillero_-_Ismailia,_Egyptian_Museum_2.jpg",
+          "license": "CC BY-SA 2.0",
+          "artist": "Terry Cliss from Frome, Somerset, United Kingdom",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Flickr_-_casillero_-_Ismailia,_Egyptian_Museum_2.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    },
+    {
+      "name": "بني سويف",
+      "slug": "beni-suef",
+      "logo": "assets/images/governorates/beni-suef/logo.webp",
+      "logo_alt": "شعار محافظة بني سويف",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Beni_Suef_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "هرم ميدوم",
+          "slug": "landmark-045",
+          "image": "assets/images/governorates/beni-suef/landmarks/landmark-045.webp",
+          "alt": "صورة هرم ميدوم في محافظة بني سويف",
+          "source": "https://commons.wikimedia.org/wiki/File:Meidum_Pyramid_S10.08_Gizeh,_image_9942.jpg",
+          "license": "Public domain",
+          "artist": "William Henry Goodyear",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Meidum_Pyramid_S10.08_Gizeh,_image_9942.jpg",
+          "license_url": ""
+        }
+      ]
+    },
+    {
+      "name": "الفيوم",
+      "slug": "faiyum",
+      "logo": "assets/images/governorates/faiyum/logo.webp",
+      "logo_alt": "شعار محافظة الفيوم",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Faiyum_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "وادي الحيتان ومحمية وادي الريان",
+          "slug": "landmark-046",
+          "image": "assets/images/governorates/faiyum/landmarks/landmark-046.webp",
+          "alt": "صورة وادي الحيتان ومحمية وادي الريان في محافظة الفيوم",
+          "source": "https://commons.wikimedia.org/wiki/File:Wadi_Al_Rayan_Protected_Area.jpg",
+          "license": "CC0",
+          "artist": "Egypt Tour Magic",
+          "status": "matched-and-previewed",
+          "commons_title": "File:Wadi_Al_Rayan_Protected_Area.jpg",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ]
+    },
+    {
+      "name": "المنيا",
+      "slug": "minya",
+      "logo": "assets/images/governorates/minya/logo.webp",
+      "logo_alt": "شعار محافظة المنيا",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Minya_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "جبانة بني حسن",
+          "slug": "landmark-047",
+          "image": "assets/images/governorates/minya/landmarks/landmark-047.webp",
+          "alt": "المقابر الصخرية في جبانة بني حسن بمحافظة المنيا",
+          "source": "https://commons.wikimedia.org/wiki/File:BeniHasanTombs.jpg",
+          "license": "CC BY-SA 3.0",
+          "artist": "Roland Unger",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:BeniHasanTombs.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "name": "أسيوط",
+      "slug": "asyut",
+      "logo": "assets/images/governorates/asyut/logo.webp",
+      "logo_alt": "شعار محافظة أسيوط",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Asyut_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "محمية الوادي الأسيوطي",
+          "slug": "landmark-048",
+          "image": "assets/images/governorates/asyut/landmarks/landmark-048.jpg",
+          "alt": "غزالان في محمية الوادي الأسيوطي؛ الصورة الأصلية منخفضة الدقة (138×137)",
+          "source": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%8A%D8%A9_%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A%D8%A9_-_%D8%A7%D9%84%D9%88%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D8%A3%D8%B3%D9%8A%D9%88%D8%B7%D9%8A_-_%D8%A3%D8%B3%D9%8A%D9%88%D8%B7_-_%D9%85%D8%B5%D8%B1_-_The_Natural_Reserve_-_Al-Wady_El-Assiuty_-_Assiut_-_Egypt.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Tour Mana Ali",
+          "status": "matched-low-resolution",
+          "commons_title": "File:المحمية الطبيعية - الوادي الأسيوطي - أسيوط - مصر - The Natural Reserve - Al-Wady El-Assiuty - Assiut - Egypt.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "name": "سوهاج",
+      "slug": "sohag",
+      "logo": "assets/images/governorates/sohag/logo.webp",
+      "logo_alt": "شعار محافظة سوهاج",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Sohag_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "جبانة الحواويش",
+          "slug": "landmark-049",
+          "image": "assets/images/governorates/sohag/landmarks/landmark-049.webp",
+          "alt": "المقابر الصخرية في جبانة الحواويش بمحافظة سوهاج",
+          "source": "https://commons.wikimedia.org/wiki/File:HawawishRockTombs.jpg",
+          "license": "CC BY-SA 3.0",
+          "artist": "Roland Unger",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:HawawishRockTombs.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "name": "الدير الأحمر (دير الأنبا بيشاي والأنبا بيجول)",
+          "slug": "landmark-050",
+          "image": "assets/images/governorates/sohag/landmarks/landmark-050.webp",
+          "alt": "المدخل الشمالي للدير الأحمر بمحافظة سوهاج",
+          "source": "https://commons.wikimedia.org/wiki/File:RedMonasteryNorthernEntrance.jpg",
+          "license": "CC BY-SA 3.0",
+          "artist": "Roland Unger",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:RedMonasteryNorthernEntrance.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
+    },
+    {
+      "name": "قنا",
+      "slug": "qena",
+      "logo": "assets/images/governorates/qena/logo.webp",
+      "logo_alt": "شعار محافظة قنا",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Qena_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "معبد دندرة",
+          "slug": "landmark-051",
+          "image": "assets/images/governorates/qena/landmarks/landmark-051.webp",
+          "alt": "واجهة معبد حتحور في دندرة بمحافظة قنا",
+          "source": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_temple_d%27Hathor_Dendara.jpg",
+          "license": "CC BY 4.0",
+          "artist": "Nawel yh",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:Façade temple d'Hathor Dendara.jpg",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
+    },
+    {
+      "name": "الأقصر",
+      "slug": "luxor",
+      "logo": "assets/images/governorates/luxor/logo.webp",
+      "logo_alt": "شعار محافظة الأقصر",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Luxor_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "طيبة القديمة ومقابرها: معابد الكرنك والأقصر ووادي الملوك",
+          "slug": "landmark-052",
+          "image": "assets/images/governorates/luxor/landmarks/landmark-052.webp",
+          "alt": "الأعمدة الضخمة في بهو معبد الكرنك بمحافظة الأقصر",
+          "source": "https://commons.wikimedia.org/wiki/File:Columns_at_Hypostyle_hall_of_Karnak_Temple_in_Luxor_Egypt.jpg",
+          "license": "CC BY 3.0",
+          "artist": "Tim Adams",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:Columns at Hypostyle hall of Karnak Temple in Luxor Egypt.jpg",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      ]
+    },
+    {
+      "name": "أسوان",
+      "slug": "aswan",
+      "logo": "assets/images/governorates/aswan/logo.webp",
+      "logo_alt": "شعار محافظة أسوان",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Aswan_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "مواقع أسوان الأثرية ومتحف النوبة وفيلة",
+          "slug": "landmark-053",
+          "image": "assets/images/governorates/aswan/landmarks/landmark-053.webp",
+          "alt": "معبد فيلة على جزيرة أجيليكا في أسوان",
+          "source": "https://commons.wikimedia.org/wiki/File:Aswan_Philae_temple.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Mmelouk",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:Aswan Philae temple.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "name": "البحر الأحمر",
+      "slug": "red-sea",
+      "logo": "assets/images/governorates/red-sea/logo.webp",
+      "logo_alt": "شعار محافظة البحر الأحمر",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Red_Sea_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "محمية وادي الجمال",
+          "slug": "landmark-054",
+          "image": "assets/images/governorates/red-sea/landmarks/landmark-054.webp",
+          "alt": "صورة محمية وادي الجمال في محافظة البحر الأحمر",
+          "source": "https://commons.wikimedia.org/wiki/File:Wadi_el_Gemal_National_Park_27045.jpg",
+          "license": "CC BY-SA 2.0",
+          "artist": "Panegyrics of Granovetter",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:Wadi el Gemal National Park 27045.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    },
+    {
+      "name": "الوادي الجديد",
+      "slug": "new-valley",
+      "logo": "assets/images/governorates/new-valley/logo.webp",
+      "logo_alt": "شعار محافظة الوادي الجديد",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_New_Valley_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "معبد هيبس وواحة الخارجة",
+          "slug": "landmark-055",
+          "image": "assets/images/governorates/new-valley/landmarks/landmark-055.webp",
+          "alt": "صورة معبد هيبس وواحة الخارجة في محافظة الوادي الجديد",
+          "source": "https://commons.wikimedia.org/wiki/File:HibisTemple.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Roland Unger",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:HibisTemple.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "name": "مطروح",
+      "slug": "matruh",
+      "logo": "assets/images/governorates/matruh/logo.webp",
+      "logo_alt": "شعار محافظة مطروح",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_Matrouh_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "واحة سيوة ومعبد آمون وجبل الموتى",
+          "slug": "landmark-056",
+          "image": "assets/images/governorates/matruh/landmarks/landmark-056.webp",
+          "alt": "صورة واحة سيوة ومعبد آمون وجبل الموتى في محافظة مطروح",
+          "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Amon_-_Siwa_Oasis.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "Amrshehata88",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:Temple of Amon - Siwa Oasis.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    {
+      "name": "شمال سيناء",
+      "slug": "north-sinai",
+      "logo": "assets/images/governorates/north-sinai/logo.webp",
+      "logo_alt": "شعار محافظة شمال سيناء",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_North_Sinai_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "محمية الزرانيق وسبخة البردويل",
+          "slug": "landmark-057",
+          "image": "assets/images/governorates/north-sinai/landmarks/landmark-057.webp",
+          "alt": "صورة فضائية لمحمية الزرانيق في شمال سيناء التقطتها ناسا",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Zaranik_Protectorate_nature_preserve_in_Egypt%27s_North_Sinai_region_%28iss073e0857395%29.jpg",
+          "license": "Public domain (NASA)",
+          "artist": "NASA Johnson Space Center",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:The Zaranik Protectorate nature preserve in Egypt's North Sinai region (iss073e0857395).jpg",
+          "license_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA"
+        }
+      ]
+    },
+    {
+      "name": "جنوب سيناء",
+      "slug": "south-sinai",
+      "logo": "assets/images/governorates/south-sinai/logo.webp",
+      "logo_alt": "شعار محافظة جنوب سيناء",
+      "logo_source": "https://commons.wikimedia.org/wiki/File:Emblem_South_Sinai_Governorate.jpg",
+      "logo_license": "Public domain (official Egyptian Government document; Article 141, Law 82/2002)",
+      "landmarks": [
+        {
+          "name": "دير سانت كاترين وجبل موسى وقلعة صلاح الدين بجزيرة فرعون",
+          "slug": "landmark-058",
+          "image": "assets/images/governorates/south-sinai/landmarks/landmark-058.webp",
+          "alt": "دير سانت كاترين في جنوب سيناء",
+          "source": "https://commons.wikimedia.org/wiki/File:Saint_Catherine%27s_Monastery,_Sinai,_Egypt.jpg",
+          "license": "CC BY-SA 4.0",
+          "artist": "J ansari",
+          "status": "matched-and-downloaded",
+          "commons_title": "File:Saint Catherine's Monastery, Sinai, Egypt.jpg",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    }
+  ],
+  "landmark_count": 58,
+  "images_found": 58,
+  "images_missing": 0,
+  "illustrations_added": 2,
+  "photographs_found": 56,
+  "photographs_missing": 2
+}
