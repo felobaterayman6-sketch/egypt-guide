@@ -463,8 +463,7 @@ body::after{
 }
 
 /* ===== الهيرو بدون صورة: العنوان والأزرار فوق لوحة داكنة شفافة ===== */
-.hero{background:linear-gradient(180deg,#0c1618,#111d20);
-  -webkit-backdrop-filter:none;backdrop-filter:none;
-  border-bottom:1px solid rgba(255,255,255,.08)}
-.hero::before{background:none}
+/* العنوان والأزرار عايمين فوق خلفية الموقع، مع تعتيم خفيف لوضوح النص */
+.hero{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
+.hero::before{background:radial-gradient(ellipse at center,rgba(4,10,12,.55),rgba(4,10,12,.28) 70%)}
 .hero-image{display:none}
