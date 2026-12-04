@@ -564,3 +564,27 @@ body::after{
 .account-out{font-family:inherit;font-size:.82rem;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
 .account-out:hover{border-color:var(--teal);color:var(--teal-dark)}
 @media (max-width:520px){.account-name{max-width:70px;font-size:.82rem}.account-out{padding:6px 10px;font-size:.78rem}}
+
+/* ===== تحسينات للشاشات الكبيرة فقط (الموبايل زي ما هو تمامًا) ===== */
+/* على الشاشات الكبيرة الزجاج المصنفر والخلفية الثابتة بيتكرروا عشرات المرات،
+   وده اللي بيخلي التصفح تقيل على أجهزة الكمبيوتر الضعيفة. التغييرات هنا محصورة
+   في العرض 1101px وأكبر، فنسخة الموبايل ما بتتأثرش بأي حرف. */
+@media (min-width:1101px){
+  /* الخلفية الثابتة: بدون فلتر على كل الشاشة، ونفس الدرجة تقريبًا من تعتيم أقوى */
+  body::before{filter:none;will-change:auto}
+  body::after{background:linear-gradient(180deg,rgba(8,16,18,.66),rgba(8,16,18,.79) 55%,rgba(8,16,18,.85))}
+  /* نصف قطر أقل للصنفرة = تكلفة أقل بكثير مع نفس الشكل الزجاجي */
+  .card,.home-card,.catalog-card,.city-index-card,.search-result-card,.governorate-card,
+  .trip-card,.atlas-card,.fact,.search-panel,.atlas-map-panel,.trip-page .notice{
+    -webkit-backdrop-filter:blur(8px) saturate(125%);
+    backdrop-filter:blur(8px) saturate(125%);
+  }
+  .site-header{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .site-footer,.page-head{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  /* حركة الدخول: قصيرة وسريعة بدل ما الصفحة تفضل بتترتب لمدة ثانية وربع */
+  .site-header{animation-duration:.2s}
+  .hero-image{animation-duration:.3s}
+  .hero-content{animation-duration:.3s;animation-delay:0s}
+  main{animation-duration:.2s}
+  .grid>*,.city-index-grid>*,.catalog-grid>*{animation-duration:.22s;animation-delay:0s!important}
+}
