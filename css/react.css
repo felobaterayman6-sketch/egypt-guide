@@ -35,3 +35,24 @@ input:focus,select:focus,textarea:focus{border-color:rgba(255,255,255,.4);outlin
 .thumb,.ph,.cover,.city-index-photo,.search-result-photo,.atlas-photo,.place-modal-cover{background:linear-gradient(135deg,#262626,#171717)}
 body::before{background-color:#0a0a0a;filter:grayscale(.55) brightness(.6)}
 body::after{background:linear-gradient(180deg,rgba(10,10,10,.6),rgba(10,10,10,.82) 50%,rgba(10,10,10,.92))}
+
+/* ===== تحسينات الموبايل: أزرار بحجم يناسب الإصبع، بدون تكبير تلقائي، مسافات مريحة ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,select,input,summary,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (max-width:700px){
+  body{font-size:16px;line-height:1.75}
+  .container{width:min(100% - 24px,var(--maxw))}
+  input,select,textarea{font-size:16px!important;min-height:46px;padding:10px 12px}
+  .btn,button,.card button,.city-index-card a.btn{min-height:44px}
+  .menu-btn{min-height:44px;min-width:46px;display:inline-flex;align-items:center;justify-content:center}
+  .nav a{min-height:48px;display:flex;align-items:center;font-size:1rem}
+  .card button,.city-index-card button,.search-result-card button,[class*="fav"],[class*="save"]{min-height:44px;padding-inline:14px}
+  .bar{min-height:58px}
+  .account-out,.account-name{min-height:40px}
+  .section{padding:20px 0}
+  .hero{min-height:clamp(260px,46vh,380px);padding:36px 14px}
+  .hero-actions .btn{flex:1 1 140px;text-align:center}
+  .city-index-photo{height:200px}
+  .site-footer{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+}
+@media (max-width:420px){.hero h1{font-size:2rem}.page-head h1{font-size:1.6rem}}
