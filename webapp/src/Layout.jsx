@@ -12,7 +12,7 @@ function Footer({ site }) {
         <p>{site?.footer} © {new Date().getFullYear()}</p>
       </div>
       <div className="footer-block">
-        <h3>عن المعدّ</h3>
+        <h3>عن المطور</h3>
         <p><b>{c.name}</b>{c.nameAr ? ` — ${c.nameAr}` : ''}</p>
         <p>{c.about}</p>
         <p className="footer-links">

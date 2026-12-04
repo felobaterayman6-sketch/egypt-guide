@@ -174,7 +174,7 @@ function footerHTML(site) {
       <p>${esc(site.footer)} © ${new Date().getFullYear()}</p>
     </div>
     <div class="footer-block">
-      <h3>عن المعدّ</h3>
+      <h3>عن المطور</h3>
       <p><b>${esc(c.name || '')}</b>${c.nameAr ? ` — ${esc(c.nameAr)}` : ''}</p>
       <p>${esc(c.about || '')}</p>
       <p class="footer-links">
