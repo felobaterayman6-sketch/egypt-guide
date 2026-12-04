@@ -13,6 +13,8 @@ export default function Atlas({ query }) {
   const [text, setText] = useState(query.get('search') || '');
   const [mapSrc, setMapSrc] = useState(MAP_EMBED('Egypt tourist attractions'));
   const [mapNote, setMapNote] = useState('خريطة عامة لمصر. اختر «اعرضه في الخريطة» بجوار معلم لعرض نتيجة بحثه.');
+  const PAGE = 24;                      // عدد السجلات المعروضة في المرة، لتخفيف تحميل الصور
+  const [shown, setShown] = useState(PAGE);
 
   useEffect(() => { loadCatalog().then(setData).catch(() => setData({ catalog: {}, additions: [], media: {} })); }, []);
 
@@ -29,6 +31,8 @@ export default function Atlas({ query }) {
       (!visit || (x.visit_status || 'غير معلوم') === visit) &&
       (!q || normalizeName(`${x.name} ${x.governorate} ${x.location || ''} ${x.summary || ''} ${(x.facts || []).join(' ')}`).includes(q)));
   }, [records, gov, cat, visit, text]);
+
+  useEffect(() => { setShown(PAGE); }, [gov, cat, visit, text]);
 
   useEffect(() => {
     setMapSrc(MAP_EMBED(gov ? `معالم سياحية ${gov}, Egypt` : 'Egypt tourist attractions'));
@@ -78,7 +82,7 @@ export default function Atlas({ query }) {
       <p className="atlas-count">{`عدد النتائج: ${filtered.length} من ${records.length} سجلًا مدرجًا في الدليل الحالي.`}</p>
       {filtered.length === 0 && <Notice>لا توجد نتائج مطابقة.</Notice>}
       <div className="grid">
-        {filtered.map((x, i) => {
+        {filtered.slice(0, shown).map((x, i) => {
           const pic = images.get(`${x.governorate}|${x.name}`);
           const pics = pic?.images?.length ? pic.images : pic?.image ? [{ image: pic.image, alt: pic.alt }] : [];
           const mapQuery = `${x.name}, ${x.location || ''}, ${x.governorate}, Egypt`;
@@ -108,6 +112,13 @@ export default function Atlas({ query }) {
           );
         })}
       </div>
+      {filtered.length > shown && (
+        <p className="atlas-more">
+          <button type="button" className="btn" onClick={() => setShown(s => s + PAGE)}>
+            {`عرض المزيد (باقي ${filtered.length - shown} سجلًا)`}
+          </button>
+        </p>
+      )}
     </div>
   );
 }

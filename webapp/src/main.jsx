@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { SITE_BASE, loadAll } from './data.js';
+import { SITE_BASE, byId, getJSON } from './data.js';
 import { useRoute } from './router.jsx';
 import Layout from './Layout.jsx';
 import Home from './pages/Home.jsx';
@@ -17,12 +17,28 @@ import NotFound from './pages/NotFound.jsx';
 // تنسيقات الموقع نفسه (نفس ملف style.css) حتى يبقى التصميم موحّدًا بين النسختين
 function useSiteStyles() {
   useEffect(() => {
-    for (const href of [`${SITE_BASE}css/style.css?v=10`, `${SITE_BASE}css/react.css?v=1`]) {
+    for (const href of [`${SITE_BASE}css/style.css?v=11`, `${SITE_BASE}css/react.css?v=2`]) {
       if (document.querySelector(`link[href="${href}"]`)) continue;
       const l = document.createElement('link');
       l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l);
     }
   }, []);
+}
+
+const CITY_PAGES = ['', 'cities', 'city', 'landmark', 'search'];
+const LANDMARK_PAGES = ['', 'cities', 'city', 'landmarks', 'landmark'];
+
+async function loadFor(page) {
+  const site = await getJSON('data/site.json');
+  const wantCities = CITY_PAGES.includes(page);
+  const wantLandmarks = LANDMARK_PAGES.includes(page);
+  if (!wantCities && !wantLandmarks) return { site, cities: [], landmarks: [], index: null };
+  const index = await getJSON('data/index.json');
+  const [cities, landmarks] = await Promise.all([
+    wantCities ? byId('cities')(index.cities) : [],
+    wantLandmarks ? byId('landmarks')(index.landmarks) : []
+  ]);
+  return { site, cities, landmarks, index };
 }
 
 function App() {
@@ -31,7 +47,13 @@ function App() {
   const [error, setError] = useState(null);
   const { page, id, query } = useRoute();
 
-  useEffect(() => { loadAll().then(setData).catch(e => setError(e.message)); }, []);
+  // تحميل ما تحتاجه الصفحة فقط، بدل تحميل كل المدن والمعالم في كل صفحة
+  useEffect(() => {
+    let alive = true;
+    setData(null);
+    loadFor(page).then(d => { if (alive) setData(d); }).catch(e => { if (alive) setError(e.message); });
+    return () => { alive = false; };
+  }, [page]);
   useEffect(() => {
     if (!data) return;
     const t = { cities: 'المدن والمحافظات', city: data.cities.find(c => c.id === id)?.name,

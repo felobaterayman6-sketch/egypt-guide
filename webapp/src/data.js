@@ -2,6 +2,9 @@
 const BASE = import.meta.env.BASE_URL;
 export const SITE_BASE = BASE.replace(/react\/$/, '');
 export const asset = p => (p ? SITE_BASE + String(p).replace(/^\//, '') : '');
+/* نسخة مصغّرة من الصورة: 480 و900 بكسل لعرض الكروت على الهاتف */
+export const thumb = (p, w = 480) => String(p).replace(/\.webp$/i, `@${w}.webp`);
+export const hasThumbs = p => /\.webp$/i.test(String(p || ''));
 export const link = (page, params = '') => `#/${page}${params}`;
 export const oldPage = p => SITE_BASE + p;
 
@@ -17,7 +20,7 @@ export function getJSON(path) {
 }
 
 export const toArray = v => (v == null || v === '' ? [] : Array.isArray(v) ? v : [v]);
-const byId = folder => ids => Promise.all(
+export const byId = folder => ids => Promise.all(
   toArray(ids).map(id => getJSON(`data/${folder}/${id}.json`).catch(() => null))
 ).then(list => list.filter(Boolean));
 

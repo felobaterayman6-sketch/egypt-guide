@@ -476,3 +476,22 @@ body::after{
 .footer-links{display:flex;flex-wrap:wrap;gap:6px 14px}
 .footer-links a{color:var(--teal);word-break:break-word}
 @media (max-width:760px){.footer-grid{grid-template-columns:1fr;gap:14px}}
+
+/* ===== أداء الهاتف: تقليل الزجاج المصنفر والتأثيرات الثقيلة على الشاشات الصغيرة ===== */
+@media (max-width: 700px){
+  .card,.home-card,.catalog-card,.city-index-card,.search-result-card,.governorate-card,
+  .trip-card,.atlas-card,.fact,.search-panel,.atlas-map-panel,.trip-page .notice{
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    background:linear-gradient(160deg,rgba(20,32,34,.86),rgba(13,23,25,.78));
+  }
+  .site-header{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .site-footer{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,12,14,.94)}
+  .page-head{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,16,18,.62)}
+  .card::after,.home-card::after,.catalog-card::after,.city-index-card::after,
+  .search-result-card::after,.governorate-card::after,.atlas-card::after{display:none}
+  .card.is-tapped,.home-card.is-tapped,.catalog-card.is-tapped,.city-index-card.is-tapped,
+  .search-result-card.is-tapped,.governorate-card.is-tapped,.atlas-card.is-tapped{
+    transform:none;box-shadow:0 10px 24px rgba(0,0,0,.45);border-color:var(--teal);
+  }
+}
+.atlas-more{margin:22px 0 8px;text-align:center}

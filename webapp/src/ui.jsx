@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { asset, link } from './data.js';
+import { asset, hasThumbs, link, thumb } from './data.js';
 import { getSaved, toggleSaved } from './saved.js';
 
-export const Img = ({ src, alt = '' }) => src ? (
+export const Img = ({ src, alt = '', sizes = '(max-width: 700px) 92vw, 340px' }) => src ? (
   <img src={asset(src)} alt={alt} loading="lazy" decoding="async"
+    srcSet={hasThumbs(src) ? `${asset(thumb(src, 480))} 480w, ${asset(thumb(src, 900))} 900w` : undefined}
+    sizes={hasThumbs(src) ? sizes : undefined}
     onError={e => { e.currentTarget.style.display = 'none'; }} />
 ) : null;
 
