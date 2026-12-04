@@ -193,3 +193,19 @@ function renderLayout(site) {
     }
   });
 }
+
+/* تفاعل اللمس: تكبير الكارت وطبقة اللون عند الضغط (بدون تعطيل الروابط) */
+(function () {
+  var SEL = '.card,.home-card,.catalog-card,.city-index-card,.search-result-card,.governorate-card,.atlas-card';
+  function isTouch() {
+    return window.matchMedia && window.matchMedia('(hover: none)').matches;
+  }
+  document.addEventListener('touchstart', function (e) {
+    if (!isTouch() || !e.target || !e.target.closest) return;
+    var card = e.target.closest(SEL);
+    if (!card) return;
+    card.classList.add('is-tapped');
+    clearTimeout(card._tapTimer);
+    card._tapTimer = setTimeout(function () { card.classList.remove('is-tapped'); }, 1000);
+  }, { passive: true });
+})();

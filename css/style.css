@@ -400,11 +400,13 @@ main{animation:fadeIn .5s ease both}
 .search-result-photo{position:relative;overflow:hidden}
 
 /* ===== خلفية الموقع: صورة الهيرو نفسها ثابتة في كل الصفحات ===== */
-body{background:var(--bg)}
+html{background:#0e1517}
+body{background:transparent}
 body::before{
-  content:"";position:fixed;inset:-2%;z-index:-2;
-  background:url("../assets/images/hero-egypt.webp") center/cover no-repeat;
+  content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-2;
+  background:#0e1517 url("../assets/images/hero-egypt.webp") center/cover no-repeat;
   filter:saturate(.85) brightness(.75);
+  will-change:transform;
 }
 body::after{
   content:"";position:fixed;inset:0;z-index:-1;
@@ -444,3 +446,18 @@ body::after{
   background:linear-gradient(180deg,rgba(8,16,18,.62),rgba(8,16,18,.34));
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border:1px solid rgba(255,255,255,.08)}
+
+/* ===== تفاعل اللمس: نفس حركة الكارت على التليفون ===== */
+@media (hover:none){
+  /* شريط المعلومات يظهر دائمًا على الأجهزة اللمسية */
+  .card-info,.photo-info{display:block;opacity:1;transform:none}
+  /* الضغط على الكارت: تكبير + طبقة اللون تطلع من تحت */
+  .card.is-tapped,.home-card.is-tapped,.catalog-card.is-tapped,.city-index-card.is-tapped,
+  .search-result-card.is-tapped,.governorate-card.is-tapped,.atlas-card.is-tapped{
+    transform:scale(1.03) translateY(-4px);z-index:3;
+    box-shadow:0 16px 34px rgba(0,0,0,.5);border-color:var(--teal);
+  }
+  .card.is-tapped::after,.home-card.is-tapped::after,.catalog-card.is-tapped::after,
+  .city-index-card.is-tapped::after,.search-result-card.is-tapped::after,
+  .governorate-card.is-tapped::after,.atlas-card.is-tapped::after{transform:translateY(0);opacity:1}
+}

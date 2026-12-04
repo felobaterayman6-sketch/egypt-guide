@@ -147,3 +147,23 @@ Derivative work:  Radomianin | CC BY-SA 4.0 | [المصدر](https://commons.wik
 
 
 
+
+
+## صور الأكلات المحلية
+
+| المفتاح | ملف Commons | المنشئ | الترخيص | المصدر / الترخيص |
+|---|---|---|---|---|
+| kaware | File:كوارع.jpg | TARO EATandART | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:%D9%83%D9%88%D8%A7%D8%B1%D8%B9.jpg) / [الترخيص](https://creativecommons.org/licenses/by-sa/4.0) |
+| foul-medames | File:Ful Medames.JPG | Miansari66 | CC0 | [المصدر](https://commons.wikimedia.org/wiki/File:Ful_Medames.JPG) / [الترخيص](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| kebda-iskandarani | File:Alexandria delight Liver sandwiches.jpg | Bastique | CC BY-SA 3.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Alexandria_delight_Liver_sandwiches.jpg) / [الترخيص](https://creativecommons.org/licenses/by-sa/3.0) |
+| samak-singari | File:السمك السنجاري.jpg | Smilebocy | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B3%D9%85%D9%83_%D8%A7%D9%84%D8%B3%D9%86%D8%AC%D8%A7%D8%B1%D9%8A.jpg) / [الترخيص](https://creativecommons.org/licenses/by-sa/4.0) |
+| sayadiya | File:Fish Sayadieh.jpg | young shanahan | CC BY 2.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Fish_Sayadieh.jpg) / [الترخيص](https://creativecommons.org/licenses/by/2.0) |
+| gebna-baladi | File:جبن2.jpg | Rotana Nawwaf Al Hasanat | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:%D8%AC%D8%A8%D9%862.jpg) / [الترخيص](https://creativecommons.org/licenses/by-sa/4.0) |
+| morata | File:Egyptian-food-10.jpg | Mohamed Ouda | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Egyptian-food-10.jpg) / [الترخيص](https://creativecommons.org/licenses/by-sa/4.0) |
+| makhrouta | File:IMG المخروطة jpg.jpg | TARO EATandART | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:IMG_%D8%A7%D9%84%D9%85%D8%AE%D8%B1%D9%88%D8%B7%D8%A9_jpg.jpg) / [الترخيص](https://creativecommons.org/licenses/by-sa/4.0) |
+| eish-shamsi | File:العيش الشمسي.png | مجهول لكن أسم قناته على اليوتيوب: (بنت الريف في البندر). | CC BY 3.0 | [المصدر](https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%B9%D9%8A%D8%B4_%D8%A7%D9%84%D8%B4%D9%85%D8%B3%D9%8A.png) / [الترخيص](https://creativecommons.org/licenses/by/3.0) |
+| fayesh | File:فايش.jpg | Youssefmohmmed23 | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:%D9%81%D8%A7%D9%8A%D8%B4.jpg) / [الترخيص](https://creativecommons.org/licenses/by-sa/4.0) |
+| kabed | File:خبز الكابد .jpg | محمد أبو شنب | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:%D8%AE%D8%A8%D8%B2_%D8%A7%D9%84%D9%83%D8%A7%D8%A8%D8%AF_.jpg) / [الترخيص](https://creativecommons.org/licenses/by-sa/4.0) |
+| fattah | File:فتّة باللحمة و الصّنوبر.jpg | Eaeeae | CC BY 3.0 | [المصدر](https://commons.wikimedia.org/wiki/File:%D9%81%D8%AA%D9%91%D8%A9_%D8%A8%D8%A7%D9%84%D9%84%D8%AD%D9%85%D8%A9_%D9%88_%D8%A7%D9%84%D8%B5%D9%91%D9%86%D9%88%D8%A8%D8%B1.jpg) / [الترخيص](https://creativecommons.org/licenses/by/3.0) |
+| kishk | File:Kesk-meledi1.jpg | Bablekan at Kurdish Wikipedia | CC BY-SA 3.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Kesk-meledi1.jpg) / [الترخيص](https://creativecommons.org/licenses/by-sa/3.0) |
+| kibbeh-ghamrawi | File:Kibbeh3.jpg | Bazel | CC BY-SA 3.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Kibbeh3.jpg) / [الترخيص](http://creativecommons.org/licenses/by-sa/3.0/) |
