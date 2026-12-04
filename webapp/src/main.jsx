@@ -1,0 +1,54 @@
+import { useEffect, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { SITE_BASE, loadAll } from './data.js';
+import { useRoute } from './router.jsx';
+import Layout from './Layout.jsx';
+import Home from './pages/Home.jsx';
+import Cities from './pages/Cities.jsx';
+import City from './pages/City.jsx';
+import Landmarks from './pages/Landmarks.jsx';
+import Landmark from './pages/Landmark.jsx';
+import Trip from './pages/Trip.jsx';
+import NotFound from './pages/NotFound.jsx';
+
+// تنسيقات الموقع نفسه (نفس ملف style.css) حتى يبقى التصميم موحّدًا بين النسختين
+function useSiteStyles() {
+  useEffect(() => {
+    for (const href of [`${SITE_BASE}css/style.css?v=5`, `${SITE_BASE}css/react.css?v=1`]) {
+      if (document.querySelector(`link[href="${href}"]`)) continue;
+      const l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l);
+    }
+  }, []);
+}
+
+function App() {
+  useSiteStyles();
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+  const { page, id, query } = useRoute();
+
+  useEffect(() => { loadAll().then(setData).catch(e => setError(e.message)); }, []);
+  useEffect(() => {
+    if (!data) return;
+    const t = { home: 'اكتشف مصر', cities: 'المدن والمحافظات', city: data.cities.find(c => c.id === id)?.name,
+      landmarks: 'المعالم', landmark: data.landmarks.find(l => l.id === id)?.name, trip: 'خطتي' }[page || 'home'];
+    document.title = t ? `${t} | ${data.site.name}` : data.site.name;
+  }, [data, page, id]);
+
+  if (error) return <div className="container"><p className="notice">تعذّر تحميل الموقع. {error}</p></div>;
+  if (!data) return <div className="container"><p className="notice">جارٍ التحميل…</p></div>;
+
+  const routes = {
+    '': () => <Home {...data} />,
+    cities: () => <Cities {...data} />,
+    city: () => <City {...data} id={id} />,
+    landmarks: () => <Landmarks {...data} query={query} />,
+    landmark: () => <Landmark {...data} id={id} />,
+    trip: () => <Trip />
+  };
+  const View = routes[page];
+  return <Layout site={data.site}>{View ? <View /> : <NotFound />}</Layout>;
+}
+
+createRoot(document.getElementById('app')).render(<App />);
