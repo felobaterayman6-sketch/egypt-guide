@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { SITE_BASE, byId, getJSON } from './data.js';
 import { useRoute } from './router.jsx';
+import { AuthProvider } from './auth.jsx';
 import Layout from './Layout.jsx';
 import Home from './pages/Home.jsx';
 import Cities from './pages/Cities.jsx';
@@ -18,7 +19,7 @@ import NotFound from './pages/NotFound.jsx';
 // تنسيقات الموقع نفسه (نفس ملف style.css) حتى يبقى التصميم موحّدًا بين النسختين
 function useSiteStyles() {
   useEffect(() => {
-    for (const href of [`${SITE_BASE}css/style.css?v=13`, `${SITE_BASE}css/react.css?v=2`]) {
+    for (const href of [`${SITE_BASE}css/style.css?v=14`, `${SITE_BASE}css/react.css?v=2`]) {
       if (document.querySelector(`link[href="${href}"]`)) continue;
       const l = document.createElement('link');
       l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l);
@@ -83,4 +84,4 @@ function App() {
   return <Layout site={data.site} page={page}>{View ? <View /> : <NotFound />}</Layout>;
 }
 
-createRoot(document.getElementById('app')).render(<App />);
+createRoot(document.getElementById('app')).render(<AuthProvider><App /></AuthProvider>);

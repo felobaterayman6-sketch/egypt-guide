@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useAuth } from './auth.jsx';
 import { link } from './data.js';
 
 const CREDITS = 'https://github.com/felobaterayman6-sketch/egypt-guide/blob/main/data/image_credits.md';
@@ -41,6 +42,7 @@ const NAV = [
 
 export default function Layout({ site, page = '', children }) {
   const [open, setOpen] = useState(false);
+  const { user, loading, logout } = useAuth();
   const name = site?.name || 'اكتشف مصر';
   return (
     <>
@@ -60,11 +62,18 @@ export default function Layout({ site, page = '', children }) {
                 aria-current={page === href ? 'page' : undefined}>{label}</a>
             ))}
           </nav>
-          <a className={'login-btn' + (page === 'login' ? ' active' : '')} href={link('login')}>
-            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="8" r="3.4" /><path d="M4.8 20c0-3.6 3.2-6.2 7.2-6.2s7.2 2.6 7.2 6.2" /></svg>
-            <span className="login-long">تسجيل دخول</span>
-            <span className="login-short">دخول</span>
-          </a>
+          {loading ? null : user ? (
+            <div className="account-box">
+              <span className="account-name" title={user.email}>{user.name}</span>
+              <button type="button" className="account-out" onClick={logout}>خروج</button>
+            </div>
+          ) : (
+            <a className={'login-btn' + (page === 'login' ? ' active' : '')} href={link('login')}>
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="8" r="3.4" /><path d="M4.8 20c0-3.6 3.2-6.2 7.2-6.2s7.2 2.6 7.2 6.2" /></svg>
+              <span className="login-long">تسجيل دخول</span>
+              <span className="login-short">دخول</span>
+            </a>
+          )}
         </div>
       </header>
       <main id="app">{children}</main>

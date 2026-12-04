@@ -557,3 +557,10 @@ body::after{
 .auth-note{margin:12px 0 0;color:var(--sand);font-size:.95rem}
 .auth-form input:disabled{opacity:.72;cursor:not-allowed;background:var(--surface-3)}
 .auth-locked{margin:0;color:var(--muted);font-size:.9rem}
+.auth-form input:disabled{opacity:.72}
+.auth-error{margin:12px 0 0;background:rgba(220,80,80,.14);border:1px solid rgba(220,80,80,.45);color:#ffd9d9;border-radius:10px;padding:10px 12px;font-size:.93rem}
+.account-box{display:flex;align-items:center;gap:8px;flex:none;max-width:220px}
+.account-name{font-size:.9rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.account-out{font-family:inherit;font-size:.82rem;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.account-out:hover{border-color:var(--teal);color:var(--teal-dark)}
+@media (max-width:520px){.account-name{max-width:70px;font-size:.82rem}.account-out{padding:6px 10px;font-size:.78rem}}

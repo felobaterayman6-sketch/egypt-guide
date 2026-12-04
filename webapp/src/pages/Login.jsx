@@ -1,49 +1,89 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useAuth } from '../auth.jsx';
 import { PageHead } from '../ui.jsx';
 
-/* صفحة عرض فقط: لا تُرسل أي بيانات ولا تُخزَّن، لأن قاعدة البيانات لم تُربط بعد */
+const EMPTY = { name: '', email: '', phone: '', password: '' };
+
 export default function Login() {
+  const { user, register, login } = useAuth();
   const [mode, setMode] = useState('login');
-  const [note, setNote] = useState('');
+  const [form, setForm] = useState(EMPTY);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  // بعد الدخول نرجع للصفحة الرئيسية
+  useEffect(() => {
+    if (user) { location.hash = '#/'; window.scrollTo(0, 0); }
+  }, [user]);
+
+  const set = k => e => setForm(f => ({ ...f, [k]: e.target.value }));
+
+  const submit = async e => {
+    e.preventDefault();
+    if (busy) return;
+    setError('');
+    setBusy(true);
+    try {
+      if (mode === 'signup') {
+        await register({ name: form.name, email: form.email, phone: form.phone, password: form.password });
+      } else {
+        await login({ identifier: form.identifier, password: form.password });
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (user) return <div className="container"><p className="notice">جارٍ تحويلك إلى الصفحة الرئيسية…</p></div>;
 
   return (
     <div className="container auth-page">
       <PageHead title={mode === 'login' ? 'تسجيل الدخول' : 'إنشاء حساب'}>
-        <p>الحسابات هتكون متاحة بعد ربط قاعدة البيانات.</p>
+        <p>الحساب بيحفظ بياناتك معاك، وتقدر تسجّل الدخول بالبريد أو رقم الموبايل.</p>
       </PageHead>
       <div className="auth-card">
         <div className="auth-tabs">
           <button type="button" className={mode === 'login' ? 'active' : ''}
-            onClick={() => { setMode('login'); setNote(''); }}>دخول</button>
+            onClick={() => { setMode('login'); setError(''); }}>دخول</button>
           <button type="button" className={mode === 'signup' ? 'active' : ''}
-            onClick={() => { setMode('signup'); setNote(''); }}>حساب جديد</button>
+            onClick={() => { setMode('signup'); setError(''); }}>حساب جديد</button>
         </div>
-        <p className="auth-notice">
-          الدخول والتسجيل مش مفعّلين لسه. الحسابات هتشتغل بعد ربط قاعدة البيانات،
-          وأي بيانات تتكتب هنا مش بتتسجل ولا بتتبعت لأي مكان.
-        </p>
-        <form className="auth-form" autoComplete="off"
-          onSubmit={e => {
-            e.preventDefault();
-            setNote('مفيش قاعدة بيانات مربوطة بعد، فمفيش حساب اتسجل. البيانات اللي كتبتها لم تُحفظ.');
-          }}>
+
+        <form className="auth-form" autoComplete="on" onSubmit={submit}>
           {mode === 'signup' && (
             <label>الاسم
-              <input type="text" autoComplete="off" placeholder="اسمك" disabled />
+              <input type="text" name="name" autoComplete="name" value={form.name} onChange={set('name')} placeholder="اسمك" required />
             </label>
           )}
-          <label>البريد الإلكتروني
-            <input type="email" autoComplete="off" placeholder="name@example.com" disabled />
-          </label>
+          {mode === 'signup' ? (
+            <>
+              <label>البريد الإلكتروني
+                <input type="email" name="email" autoComplete="email" value={form.email} onChange={set('email')} placeholder="name@example.com" required />
+              </label>
+              <label>رقم الموبايل
+                <input type="tel" name="phone" autoComplete="tel" value={form.phone} onChange={set('phone')} placeholder="01xxxxxxxxx" required dir="ltr" />
+              </label>
+            </>
+          ) : (
+            <label>البريد الإلكتروني أو رقم الموبايل
+              <input type="text" name="identifier" autoComplete="username" value={form.identifier || ''} onChange={set('identifier')} placeholder="name@example.com أو 01xxxxxxxxx" required />
+            </label>
+          )}
           <label>كلمة المرور
-            <input type="password" autoComplete="new-password" placeholder="••••••••" disabled />
+            <input type="password" name="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+              value={form.password} onChange={set('password')} placeholder="8 أحرف على الأقل" required minLength={mode === 'signup' ? 8 : undefined} />
           </label>
-          <p className="auth-locked">الحقول مقفولة للعرض بس، عشان محدش يكتب كلمة مرور حقيقية في صفحة مش بتسجل حاجة.</p>
-          <button type="submit" className="auth-submit">
-            {mode === 'login' ? 'دخول' : 'إنشاء الحساب'}
+          <button type="submit" className="auth-submit" disabled={busy}>
+            {busy ? 'جارٍ التنفيذ…' : mode === 'login' ? 'دخول' : 'إنشاء الحساب'}
           </button>
         </form>
-        {note && <p className="auth-note" role="status">{note}</p>}
+
+        {error && <p className="auth-error" role="alert">{error}</p>}
+        <p className="auth-locked">
+          بنحفظ الاسم والبريد ورقم الموبايل فقط، وكلمة المرور محفوظة مشفّرة. مش بنشارك بياناتك مع حد.
+        </p>
       </div>
     </div>
   );
