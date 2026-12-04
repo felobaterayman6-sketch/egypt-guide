@@ -16,17 +16,8 @@ import Explorer from './pages/Explorer.jsx';
 import Login from './pages/Login.jsx';
 import NotFound from './pages/NotFound.jsx';
 
-// تنسيقات الموقع نفسه (نفس ملف style.css) حتى يبقى التصميم موحّدًا بين النسختين
-function useSiteStyles() {
-  useEffect(() => {
-    for (const href of [`${SITE_BASE}css/style.css?v=14`, `${SITE_BASE}css/react.css?v=2`]) {
-      if (document.querySelector(`link[href="${href}"]`)) continue;
-      const l = document.createElement('link');
-      l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l);
-    }
-  }, []);
-}
-
+// تنسيقات الموقع (style.css و react.css و fonts.css) صارت في index.html مباشرة،
+// فالمتصفح يبدأ تحميلها مع الصفحة بدل ما يستنى ملف الجافاسكريبت يشتغل الأول.
 const CITY_PAGES = ['', 'cities', 'city', 'landmark', 'search'];
 const LANDMARK_PAGES = ['', 'cities', 'city', 'landmarks', 'landmark'];
 
@@ -44,7 +35,6 @@ async function loadFor(page) {
 }
 
 function App() {
-  useSiteStyles();
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const { page, id, query } = useRoute();
