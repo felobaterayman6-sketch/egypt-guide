@@ -12,12 +12,13 @@ import Trip from './pages/Trip.jsx';
 import Atlas from './pages/Atlas.jsx';
 import Search from './pages/Search.jsx';
 import Explorer from './pages/Explorer.jsx';
+import Login from './pages/Login.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 // تنسيقات الموقع نفسه (نفس ملف style.css) حتى يبقى التصميم موحّدًا بين النسختين
 function useSiteStyles() {
   useEffect(() => {
-    for (const href of [`${SITE_BASE}css/style.css?v=11`, `${SITE_BASE}css/react.css?v=2`]) {
+    for (const href of [`${SITE_BASE}css/style.css?v=12`, `${SITE_BASE}css/react.css?v=2`]) {
       if (document.querySelector(`link[href="${href}"]`)) continue;
       const l = document.createElement('link');
       l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l);
@@ -58,7 +59,8 @@ function App() {
     if (!data) return;
     const t = { cities: 'المدن والمحافظات', city: data.cities.find(c => c.id === id)?.name,
       landmarks: 'المعالم', landmark: data.landmarks.find(l => l.id === id)?.name, trip: 'خطتي',
-      atlas: 'دليل معالم المحافظات', search: 'ابحث عن مكان', explorer: 'استكشاف المحافظات' }[page || 'home'];
+      atlas: 'دليل معالم المحافظات', search: 'ابحث عن مكان', explorer: 'استكشاف المحافظات',
+      login: 'تسجيل الدخول' }[page || 'home'];
     document.title = page && t ? `${t} | ${data.site.name}` : data.site.name;
   }, [data, page, id]);
 
@@ -74,10 +76,11 @@ function App() {
     atlas: () => <Atlas query={query} />,
     search: () => <Search {...data} query={query} />,
     explorer: () => <Explorer id={id} />,
-    trip: () => <Trip />
+    trip: () => <Trip />,
+    login: () => <Login />
   };
   const View = routes[page];
-  return <Layout site={data.site}>{View ? <View /> : <NotFound />}</Layout>;
+  return <Layout site={data.site} page={page}>{View ? <View /> : <NotFound />}</Layout>;
 }
 
 createRoot(document.getElementById('app')).render(<App />);
