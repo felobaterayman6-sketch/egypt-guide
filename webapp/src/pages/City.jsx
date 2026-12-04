@@ -1,4 +1,4 @@
-import { mapUrl, oldPage } from '../data.js';
+import { mapUrl } from '../data.js';
 import { Bullets, FavoriteButton, Gallery, Img, LandmarkCard, Notice, PageHead, Prose, Section } from '../ui.jsx';
 
 const FoodCard = ({ f }) => (
@@ -21,7 +21,7 @@ export default function City({ site, cities, landmarks, id }) {
   return (
     <div className="container">
       <PageHead title={c.name} crumbs={[{ label: 'الرئيسية', href: '#/' }, { label: 'المدن والمحافظات', href: '#/cities' }, { label: c.name }]}>
-        <a className="more" href={oldPage(`atlas.html?governorate=${encodeURIComponent(c.name)}`)}>عرض كل معالم محافظة {c.name} في الدليل</a>
+        <a className="more" href={`#/atlas?governorate=${encodeURIComponent(c.name)}`}>عرض كل معالم محافظة {c.name} في الدليل</a>
       </PageHead>
       <div className="cover"><Img src={c.image} alt={c.name} /></div>
       <Section title="نبذة عن المدينة"><Prose text={c.summary} /></Section>

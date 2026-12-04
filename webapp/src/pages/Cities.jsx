@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getJSON, mapUrl, oldPage, toArray } from '../data.js';
+import { getJSON, link, mapUrl, toArray } from '../data.js';
 import { FavoriteButton, Img, Notice, PageHead } from '../ui.jsx';
 
 export default function Cities({ cities, landmarks }) {
@@ -47,7 +47,7 @@ export default function Cities({ cities, landmarks }) {
         <div className="city-index-grid governorate-index-grid">
           {governorates.map((g, i) => (
             <article className="city-index-card governorate-index-card" key={g.id}>
-              <a className="city-index-photo governorate-index-photo" href={oldPage(`city.html?unit=${g.id}`)}>
+              <a className="city-index-photo governorate-index-photo" href={link(`explorer/${g.id}`)}>
                 <span className="governorate-photo-fallback">{g.name}</span>
                 <span className="governorate-photo-caption">دليل المحافظة</span>
               </a>
@@ -56,8 +56,8 @@ export default function Cities({ cities, landmarks }) {
                 <h3>{g.name}</h3>
                 <p>استكشف مراكز وأقسام ووحدات {g.name} ومعالمها المسجلة في الدليل.</p>
                 <p className="city-index-meta">{g.unit_count} وحدة إدارية · {g.settlement_count} وحدة محلية</p>
-                <a className="btn city-index-link" href={oldPage(`city.html?unit=${g.id}`)}>استكشف {g.name}</a>
-                <FavoriteButton record={{ type: 'governorate', id: g.id, name: g.name, key: `governorate:${g.id}`, url: oldPage(`city.html?unit=${g.id}`), mapUrl: mapUrl(g.name) }} />
+                <a className="btn city-index-link" href={link(`explorer/${g.id}`)}>استكشف {g.name}</a>
+                <FavoriteButton record={{ type: 'governorate', id: g.id, name: g.name, key: `governorate:${g.id}`, url: link(`explorer/${g.id}`), mapUrl: mapUrl(g.name) }} />
               </div>
             </article>
           ))}

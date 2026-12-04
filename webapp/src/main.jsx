@@ -9,6 +9,9 @@ import City from './pages/City.jsx';
 import Landmarks from './pages/Landmarks.jsx';
 import Landmark from './pages/Landmark.jsx';
 import Trip from './pages/Trip.jsx';
+import Atlas from './pages/Atlas.jsx';
+import Search from './pages/Search.jsx';
+import Explorer from './pages/Explorer.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 // تنسيقات الموقع نفسه (نفس ملف style.css) حتى يبقى التصميم موحّدًا بين النسختين
@@ -32,7 +35,8 @@ function App() {
   useEffect(() => {
     if (!data) return;
     const t = { home: 'اكتشف مصر', cities: 'المدن والمحافظات', city: data.cities.find(c => c.id === id)?.name,
-      landmarks: 'المعالم', landmark: data.landmarks.find(l => l.id === id)?.name, trip: 'خطتي' }[page || 'home'];
+      landmarks: 'المعالم', landmark: data.landmarks.find(l => l.id === id)?.name, trip: 'خطتي',
+      atlas: 'دليل معالم المحافظات', search: 'ابحث عن مكان', explorer: 'استكشاف المحافظات' }[page || 'home'];
     document.title = t ? `${t} | ${data.site.name}` : data.site.name;
   }, [data, page, id]);
 
@@ -45,6 +49,9 @@ function App() {
     city: () => <City {...data} id={id} />,
     landmarks: () => <Landmarks {...data} query={query} />,
     landmark: () => <Landmark {...data} id={id} />,
+    atlas: () => <Atlas query={query} />,
+    search: () => <Search {...data} query={query} />,
+    explorer: () => <Explorer id={id} />,
     trip: () => <Trip />
   };
   const View = routes[page];

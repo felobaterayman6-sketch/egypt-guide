@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { link, oldPage } from './data.js';
+import { link } from './data.js';
 
 const CREDITS = 'https://github.com/felobaterayman6-sketch/egypt-guide/blob/main/data/image_credits.md';
 
@@ -34,6 +34,8 @@ const NAV = [
   ['/', 'الرئيسية'],
   ['cities', 'المدن والمحافظات'],
   ['landmarks', 'المعالم'],
+  ['atlas', 'الأطلس'],
+  ['search', 'بحث'],
   ['trip', 'خطتي']
 ];
 
@@ -54,8 +56,6 @@ export default function Layout({ site, children }) {
             onClick={() => setOpen(!open)}>☰</button>
           <nav id="nav" className={'nav' + (open ? ' open' : '')} aria-label="القائمة">
             {NAV.map(([href, label]) => <a key={href} href={link(href)}>{label}</a>)}
-            <a href={oldPage('atlas.html')}>الأطلس</a>
-            <a href={oldPage('search.html')}>بحث</a>
           </nav>
         </div>
       </header>

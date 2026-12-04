@@ -28,3 +28,31 @@ export async function loadAll() {
 }
 
 export const mapUrl = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q + ', Egypt')}`;
+
+/* تطبيع الاسم العربي للمقارنة بين سجلات المعالم وأسماء الوحدات الإدارية */
+export function normalizeName(value) {
+  return String(value || '').normalize('NFKC')
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي')
+    .toLocaleLowerCase('ar').replace(/\s+/g, ' ').trim();
+}
+
+/* ملفات الكتالوج والصور والتقسيمات، محمّلة مرة واحدة */
+export const loadCatalog = () => Promise.all([
+  getJSON('data/egypt_tourist_attractions_part1.json'),
+  getJSON('data/religious_additions.json'),
+  getJSON('data/governorate_images.json')
+]).then(([catalog, additions, media]) => ({ catalog, additions: toArray(additions), media }));
+
+export const loadDivisions = () => getJSON('data/governorates/index.json');
+
+export const loadGovernorate = id => {
+  const key = String(id || '').slice(0, 4).toLowerCase();
+  return /^[a-z0-9]+$/.test(key) ? getJSON(`data/governorates/${key}.json`) : Promise.reject(new Error('معرّف غير صالح'));
+};
+
+/* خريطة صور المعالم: "المحافظة|اسم المعلم" */
+export function imageMap(media) {
+  const map = new Map();
+  for (const g of toArray(media?.governorates)) for (const item of toArray(g.landmarks)) map.set(`${g.name}|${item.name}`, item);
+  return map;
+}

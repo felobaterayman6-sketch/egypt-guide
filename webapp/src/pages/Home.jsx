@@ -1,4 +1,4 @@
-import { link, oldPage } from '../data.js';
+import { link } from '../data.js';
 import { CityCard, LandmarkCard, Prose, Section } from '../ui.jsx';
 
 // كروت المحافظات على الرئيسية: صفّان × 4 — عدّل الترتيب من هنا
@@ -17,7 +17,7 @@ export default function Home({ site, cities, landmarks }) {
           <p>{h.subtitle}</p>
           <div className="hero-actions">
             <a className="btn" href="#cities">{h.button}</a>
-            <a className="btn hero-search-link" href={oldPage('search.html')}>ابحث عن مكان</a>
+            <a className="btn hero-search-link" href={link('search')}>ابحث عن مكان</a>
           </div>
         </div>
       </section>

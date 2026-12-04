@@ -1,8 +1,11 @@
-import { oldPage } from '../data.js';
+import Catalog from './Catalog.jsx';
 import { LandmarkCard, Notice, PageHead } from '../ui.jsx';
+
+const CATALOG_TYPES = ['historical', 'cultural', 'religious'];
 
 export default function Landmarks({ site, landmarks, query }) {
   const type = query.get('type');
+  if (CATALOG_TYPES.includes(type)) return <Catalog site={site} landmarks={landmarks} type={type} />;
   const list = type ? landmarks.filter(l => (l.types || []).includes(type)) : landmarks;
   const title = (type && site.types[type]) || 'كل المعالم';
   return (
@@ -17,7 +20,6 @@ export default function Landmarks({ site, landmarks, query }) {
       {list.length
         ? <div className="grid">{list.map(l => <LandmarkCard key={l.id} l={l} />)}</div>
         : <Notice>لا توجد عناصر في هذا القسم بعد.</Notice>}
-      <p className="notice">للقائمة الكاملة للمعالم السياحية المسجلة في الدليل (بمصادرها)، <a href={oldPage('landmarks.html') + (type ? '?type=' + type : '')}>افتح صفحة المعالم الكاملة</a>.</p>
     </div>
   );
 }
