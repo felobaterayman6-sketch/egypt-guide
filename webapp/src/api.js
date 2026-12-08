@@ -31,5 +31,7 @@ export const api = {
   register: body => request('/api/auth/register', { method: 'POST', body }),
   login: body => request('/api/auth/login', { method: 'POST', body }),
   me: () => request('/api/auth/me', { auth: true }),
-  logout: () => request('/api/auth/logout', { method: 'POST', auth: true })
+  logout: () => request('/api/auth/logout', { method: 'POST', auth: true }),
+  getLists: () => request('/api/me/lists', { auth: true }),
+  saveLists: body => request('/api/me/lists', { method: 'PUT', body, auth: true })
 };

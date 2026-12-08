@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { asset, hasThumbs, link, thumb } from './data.js';
-import { getSaved, toggleSaved } from './saved.js';
+import { hasKey, toggleFavorite, toggleTrip, useLists } from './saved.js';
+import { useAuth } from './auth.jsx';
 
 export const Img = ({ src, alt = '', sizes = '(max-width: 700px) 92vw, 340px' }) => src ? (
   <img src={asset(src)} alt={alt} loading="lazy" decoding="async"
@@ -21,12 +22,24 @@ export const Bullets = ({ items }) => {
 };
 
 export function FavoriteButton({ record }) {
-  const [on, setOn] = useState(() => getSaved().some(x => x.key === record.key));
+  const { favorites, trip } = useLists();
+  const { user } = useAuth();
+  const inTrip = hasKey(trip, record.key), fav = hasKey(favorites, record.key);
   return (
-    <button type="button" className={'favorite-btn' + (on ? ' is-saved' : '')} aria-pressed={on}
-      onClick={e => { e.preventDefault(); toggleSaved(record); setOn(!on); }}>
-      {on ? '♥ أُضيفت لخطتي' : '♡ أضف لخطتي'}
-    </button>
+    <>
+      <button type="button" className={'favorite-btn' + (inTrip ? ' is-saved' : '')} aria-pressed={inTrip}
+        onClick={e => { e.preventDefault(); toggleTrip(record); }}>
+        {inTrip ? '✓ في رحلتي' : '+ أضف لرحلتي'}
+      </button>
+      {user ? (
+        <button type="button" className={'favorite-btn heart-btn' + (fav ? ' is-saved' : '')} aria-pressed={fav}
+          onClick={e => { e.preventDefault(); toggleFavorite(record); }}>
+          {fav ? '♥ في المفضلة' : '♡ أضف للمفضلة'}
+        </button>
+      ) : (
+        <a className="favorite-btn heart-btn" href={link('login')} title="سجّل دخولك لحفظ المفضلة على حسابك">♡ المفضلة (سجّل دخولك)</a>
+      )}
+    </>
   );
 }
 

@@ -37,7 +37,7 @@ const NAV = [
   ['landmarks', 'المعالم'],
   ['atlas', 'الأطلس'],
   ['search', 'بحث'],
-  ['trip', 'خطتي']
+  ['trip', 'رحلتي']
 ];
 
 export default function Layout({ site, page = '', children }) {

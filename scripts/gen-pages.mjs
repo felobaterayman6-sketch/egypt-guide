@@ -11,13 +11,14 @@ const readJSON = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const index = readJSON('data/index.json');
 
 const routes = [];
+const BAD = /(^|\/)(undefined|null|NaN)(\/|$)/;
 const add = (route, title, desc) => routes.push({ route, title, desc });
 
 add('cities', 'المدن والمحافظات | اكتشف مصر', 'قائمة محافظات مصر والمدن السياحية في كل محافظة، مع صفحات تفصيلية لكل مدينة ومعالمها.');
 add('landmarks', 'المعالم السياحية | اكتشف مصر', 'أشهر المعالم السياحية في مصر: الأهرامات والمتاحف والمعابد والقلاع، بمعلومات تاريخية موثقة.');
 add('atlas', 'دليل معالم المحافظات | اكتشف مصر', 'دليل معالم المحافظات المصرية: الوحدات الإدارية والمعالم المسجلة في كل محافظة.');
 add('search', 'ابحث عن مكان | اكتشف مصر', 'ابحث في محافظات مصر ومدنها ومعالمها السياحية بالاسم أو بالكلمة.');
-add('trip', 'خطتي | اكتشف مصر', 'الأماكن التي حفظتها لخطة رحلتك في مصر، محفوظة على جهازك.');
+add('trip', 'رحلتي | اكتشف مصر', 'مفضلتك وخطة رحلتك في مصر: المحافظات والمعالم التي حفظتها، محفوظة على حسابك.');
 add('login', 'تسجيل الدخول | اكتشف مصر', 'سجّل حسابًا في اكتشف مصر لحفظ بياناتك، والدخول بالبريد الإلكتروني أو رقم الموبايل.');
 add('explorer', 'استكشاف المحافظات | اكتشف مصر', 'استكشف محافظات مصر ووحداتها الإدارية ومعالمها.');
 
@@ -29,8 +30,10 @@ for (const id of index.landmarks || []) {
   const l = readJSON(`data/landmarks/${id}.json`);
   add(`landmark/${id}`, `${l.name} | اكتشف مصر`, (l.summary || '').slice(0, 158));
 }
-for (const f of fs.readdirSync(path.join(ROOT, 'data/governorates')).filter(f => f.endsWith('.json'))) {
+// index.json فهرس وليس محافظة (ليس له id)، ويُتجاهل أي ملف بلا id صالح حتى لا يظهر رابط undefined
+for (const f of fs.readdirSync(path.join(ROOT, 'data/governorates')).filter(f => f.endsWith('.json') && f !== 'index.json')) {
   const g = readJSON(`data/governorates/${f}`);
+  if (!g || typeof g.id !== 'string' || !g.id.trim()) { console.warn('skipped governorate file without id:', f); continue; }
   add(`explorer/${g.id}`, `محافظة ${g.name} | اكتشف مصر`,
     `محافظة ${g.name}: الوحدات الإدارية والمعالم السياحية المسجلة فيها، مع صفحات تفصيلية لكل معلم.`);
 }
@@ -56,6 +59,8 @@ for (const r of routes) {
   n++;
 }
 
+const bad = routes.filter(r => BAD.test(r.route));
+if (bad.length) { console.error('bad routes:', bad.map(r => r.route)); process.exit(1); }
 const urls = ['', ...routes.map(r => r.route + '/')];
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),

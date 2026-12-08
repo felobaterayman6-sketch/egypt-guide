@@ -16,13 +16,15 @@ if (!MONGODB_URI) {
 }
 
 const client = new MongoClient(MONGODB_URI, { serverSelectionTimeoutMS: 10000 });
-let db, users, sessions;
+let db, users, sessions, userLists;
 
 async function connect() {
   await client.connect();
   db = client.db(DB_NAME);
   users = db.collection('users');
   sessions = db.collection('sessions');
+  userLists = db.collection('user_lists');
+  await userLists.createIndex({ userId: 1 }, { unique: true });
   await users.createIndexes([
     { key: { email: 1 }, unique: true, name: 'email_unique' },
     { key: { phone: 1 }, unique: true, name: 'phone_unique' }
@@ -87,7 +89,7 @@ function rateLimit(req, res, next) {
 /* ---------- app ---------- */
 const app = express();
 app.set('trust proxy', 1);
-app.use(express.json({ limit: '10kb' }));
+app.use(express.json({ limit: '300kb' }));
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
@@ -100,7 +102,7 @@ app.use((req, res, next) => {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, OPTIONS');
     res.setHeader('Access-Control-Max-Age', '600');
   }
   if (req.method === 'OPTIONS') return res.sendStatus(origin && ALLOWED.includes(origin) ? 204 : 403);
@@ -189,6 +191,63 @@ app.post('/api/auth/logout', async (req, res) => {
     res.json({ ok: true });
   } catch (e) {
     console.error('logout failed', e.message);
+    res.status(500).json({ error: 'حصل خطأ غير متوقع.' });
+  }
+});
+
+/* ---------- المفضلة والرحلة ---------- */
+const MAX_ITEMS = 200;
+const TYPES = new Set(['city', 'governorate', 'landmark', 'catalog']);
+const str = (v, n) => String(v == null ? '' : v).slice(0, n);
+function cleanItem(x) {
+  if (!x || typeof x !== 'object') return null;
+  const type = str(x.type, 20), key = str(x.key, 200), name = str(x.name, 160);
+  if (!TYPES.has(type) || !key || !name) return null;
+  const out = { type, key, id: str(x.id, 200), name };
+  if (x.governorate) out.governorate = str(x.governorate, 120);
+  const url = str(x.url, 400);
+  if (/^(\/|#\/)/.test(url) && !url.startsWith('//')) out.url = url;
+  const image = str(x.image, 300);
+  if (image && !/^\s*(javascript|data):/i.test(image)) out.image = image;
+  const map = str(x.mapUrl, 500);
+  if (/^https:\/\/www\.google\.com\/maps\//.test(map)) out.mapUrl = map;
+  const d = Number(x.durationMinutes);
+  if (Number.isFinite(d) && d > 0) out.durationMinutes = Math.min(720, Math.max(15, Math.round(d)));
+  return out;
+}
+function cleanList(v) {
+  if (!Array.isArray(v)) return null;
+  const seen = new Set(), out = [];
+  for (const raw of v.slice(0, MAX_ITEMS)) {
+    const it = cleanItem(raw);
+    if (it && !seen.has(it.key)) { seen.add(it.key); out.push(it); }
+  }
+  return out;
+}
+
+app.get('/api/me/lists', async (req, res) => {
+  try {
+    const found = await userFromRequest(req);
+    if (!found) return res.status(401).json({ error: 'الجلسة منتهية. سجّل الدخول من جديد.' });
+    const doc = await userLists.findOne({ userId: found.user._id });
+    res.json({ favorites: doc?.favorites || [], trip: doc?.trip || [], updatedAt: doc?.updatedAt || null });
+  } catch (e) {
+    console.error('lists get failed', e.message);
+    res.status(500).json({ error: 'حصل خطأ غير متوقع.' });
+  }
+});
+
+app.put('/api/me/lists', async (req, res) => {
+  try {
+    const found = await userFromRequest(req);
+    if (!found) return res.status(401).json({ error: 'الجلسة منتهية. سجّل الدخول من جديد.' });
+    const favorites = cleanList(req.body?.favorites), trip = cleanList(req.body?.trip);
+    if (!favorites || !trip) return res.status(400).json({ error: 'بيانات غير صحيحة.' });
+    const updatedAt = new Date();
+    await userLists.updateOne({ userId: found.user._id }, { $set: { favorites, trip, updatedAt } }, { upsert: true });
+    res.json({ ok: true, favorites: favorites.length, trip: trip.length, updatedAt });
+  } catch (e) {
+    console.error('lists put failed', e.message);
     res.status(500).json({ error: 'حصل خطأ غير متوقع.' });
   }
 });

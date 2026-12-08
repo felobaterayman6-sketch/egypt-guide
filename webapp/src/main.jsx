@@ -49,7 +49,7 @@ function App() {
   useEffect(() => {
     if (!data) return;
     const t = { cities: 'المدن والمحافظات', city: data.cities.find(c => c.id === id)?.name,
-      landmarks: 'المعالم', landmark: data.landmarks.find(l => l.id === id)?.name, trip: 'خطتي',
+      landmarks: 'المعالم', landmark: data.landmarks.find(l => l.id === id)?.name, trip: 'رحلتي',
       atlas: 'دليل معالم المحافظات', search: 'ابحث عن مكان', explorer: 'استكشاف المحافظات',
       login: 'تسجيل الدخول' }[page || 'home'];
     document.title = page && t ? `${t} | ${data.site.name}` : data.site.name;

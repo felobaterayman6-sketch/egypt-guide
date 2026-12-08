@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { api, getToken, setToken } from './api.js';
+import { attachUser } from './saved.js';
 
 const AuthContext = createContext(null);
 
@@ -16,6 +17,8 @@ export function AuthProvider({ children }) {
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
   }, []);
+
+  useEffect(() => { if (!loading) attachUser(user); }, [user, loading]);
 
   const afterAuth = d => { setToken(d.token); setUser(d.user); return d.user; };
 

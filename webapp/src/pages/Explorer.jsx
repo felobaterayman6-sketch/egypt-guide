@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { link, loadCatalog, loadDivisions, loadGovernorate, normalizeName, toArray } from '../data.js';
-import { Notice, PageHead } from '../ui.jsx';
+import { FavoriteButton, Notice, PageHead } from '../ui.jsx';
 
 const GMAPS = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
@@ -70,6 +70,9 @@ export default function Explorer({ id }) {
       <PageHead title={`محافظة ${gov.name}`} crumbs={[{ label: 'الرئيسية', href: '#/' }, { label: 'استكشاف المحافظات', href: link('explorer') }, { label: gov.name }]}>
         <p>{`${gov.unit_count} مراكز وأقسام ووحدات إدارية، و${gov.settlement_count} وحدة محلية تابعة.`}</p>
         <a className="more" href={`#/atlas?governorate=${encodeURIComponent(gov.name)}`}>عرض المعالم المسجلة لمحافظة {gov.name}</a>
+        <div className="profile-actions">
+          <FavoriteButton record={{ type: 'governorate', id: gov.id, name: gov.name, key: `governorate:${gov.id}`, url: link(`explorer/${gov.id}`), mapUrl: GMAPS(`${gov.name}, Egypt`) }} />
+        </div>
       </PageHead>
 
       <label className="division-search-label" htmlFor="div-search">ابحث داخل المحافظة</label>
