@@ -12,6 +12,9 @@ const SESSION_DAYS = 14;
 const PASSWORD_MAX_BYTES = 72;   // bcrypt بيتجاهل أي بايت بعد 72، فبنرفض الأطول بدل ما نقصّه في السر
 const LOCK_AFTER_FAILS = 5;      // قفل مؤقت للحساب بعد 5 محاولات فاشلة
 const LOCK_MINUTES = 15;
+const IP_WINDOW_MS = 60000;      // نافذة حد الـ IP: 10 محاولات في الدقيقة
+const IP_LIMIT = 10;
+const FAILS_TTL_MS = 24 * 3600 * 1000;  // عدّاد الفشل القديم يتمسح لوحده بعد يوم
 
 if (!MONGODB_URI) {
   console.error('MONGODB_URI is not set');
@@ -19,7 +22,7 @@ if (!MONGODB_URI) {
 }
 
 const client = new MongoClient(MONGODB_URI, { serverSelectionTimeoutMS: 10000 });
-let db, users, sessions, userLists;
+let db, users, sessions, userLists, limits;
 
 async function connect() {
   await client.connect();
@@ -27,7 +30,10 @@ async function connect() {
   users = db.collection('users');
   sessions = db.collection('sessions');
   userLists = db.collection('user_lists');
+  limits = db.collection('rate_limits');
   await userLists.createIndex({ userId: 1 }, { unique: true });
+  /* عدادات المحاولات: صف لكل IP ولكل حساب، وTTL بيمسح الصفوف القديمة لوحده */
+  await limits.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0, name: 'rate_limits_ttl' });
   await users.createIndexes([
     { key: { email: 1 }, unique: true, name: 'email_unique' },
     { key: { phone: 1 }, unique: true, name: 'phone_unique' }
@@ -63,18 +69,86 @@ const passwordBytes = p => Buffer.byteLength(p, 'utf8');
 let dummyHashPromise = null;
 const dummyHash = () => (dummyHashPromise ||= bcrypt.hash(crypto.randomBytes(24).toString('hex'), 12));
 
-/* قفل مؤقت لكل حساب بعد محاولات فاشلة متكررة، فوق حد الـ IP */
-const fails = new Map();
-function isLocked(key) { const r = fails.get(key); return !!r && r.until > Date.now(); }
-function noteFail(key) {
-  const now = Date.now();
-  const rec = fails.get(key) || { n: 0, until: 0 };
-  if (rec.until > now) return;
-  rec.n += 1;
-  if (rec.n >= LOCK_AFTER_FAILS) { rec.n = 0; rec.until = now + LOCK_MINUTES * 60000; }
-  fails.set(key, rec);
-  if (fails.size > 5000) fails.clear();
+/* ---------- عدادات المحاولات في الداتابيز ----------
+   كلها في collection واحدة اسمها rate_limits عشان تفضل شغالة بعد أي restart
+   أو لو Railway شغّل أكتر من نسخة، وTTL بيمسح الصفوف القديمة لوحده.
+   نوعان من الصفوف:
+     ip:<ip>    -> hits: مصفوفة أوقات المحاولات في آخر دقيقة
+     acct:<مفتاح الحساب> -> n: عدد المحاولات الفاشلة، lockedUntil: نهاية القفل */
+const ipKey = ip => 'ip:' + ip;
+const acctKey = key => 'acct:' + key;
+
+/* لو طلبين عملوا upsert لنفس الصف في نفس اللحظة ممكن واحد ياخد E11000، فبنعيد مرة واحدة */
+async function onceOnDup(fn) {
+  try { return await fn(); }
+  catch (e) {
+    if (e && e.code === 11000) return await fn();
+    throw e;
+  }
 }
+
+/* نافذة متحركة: بنشيل المحاولات الأقدم من دقيقة، وبعدين إما نسجّل المحاولة
+   أو نرفضها لو العدد وصل الحد. الحساب والكتابة في عملية واحدة ذرّية. */
+async function takeIpSlot(ip) {
+  const now = Date.now();
+  const cutoff = now - IP_WINDOW_MS;
+  const recent = { $filter: { input: { $ifNull: ['$hits', []] }, as: 't', cond: { $gte: ['$$t', cutoff] } } };
+  const doc = await onceOnDup(() => limits.findOneAndUpdate(
+    { _id: ipKey(ip) },
+    [
+      { $set: { limited: { $gte: [{ $size: recent }, IP_LIMIT] } } },
+      {
+        $set: {
+          hits: { $cond: ['$limited', recent, { $concatArrays: [recent, [now]] }] },
+          expiresAt: new Date(now + 2 * IP_WINDOW_MS)
+        }
+      }
+    ],
+    { upsert: true, returnDocument: 'after' }
+  ));
+  return !!doc && doc.limited !== true;
+}
+
+/* قفل مؤقت لكل حساب بعد محاولات فاشلة متكررة، فوق حد الـ IP */
+async function isLocked(key) {
+  const doc = await limits.findOne({ _id: acctKey(key) }, { projection: { lockedUntil: 1 } });
+  return !!doc && !!doc.lockedUntil && doc.lockedUntil.getTime() > Date.now();
+}
+async function noteFail(key) {
+  const now = new Date();
+  const lockUntil = new Date(now.getTime() + LOCK_MINUTES * 60000);
+  await onceOnDup(() => limits.updateOne(
+    { _id: acctKey(key) },
+    [
+      {
+        $set: {
+          n: {
+            $cond: [
+              { $gt: [{ $ifNull: ['$lockedUntil', new Date(0)] }, now] },   // مقفول بالفعل: منعدّش
+              { $ifNull: ['$n', 0] },
+              { $add: [{ $ifNull: ['$n', 0] }, 1] }
+            ]
+          }
+        }
+      },
+      {
+        $set: {
+          lockedUntil: { $cond: [{ $gte: ['$n', LOCK_AFTER_FAILS] }, lockUntil, '$lockedUntil'] },
+          n: { $cond: [{ $gte: ['$n', LOCK_AFTER_FAILS] }, 0, '$n'] },
+          expiresAt: {
+            $cond: [
+              { $gte: ['$n', LOCK_AFTER_FAILS] },
+              new Date(lockUntil.getTime() + 60000),
+              new Date(now.getTime() + FAILS_TTL_MS)
+            ]
+          }
+        }
+      }
+    ],
+    { upsert: true }
+  ));
+}
+async function clearFails(key) { await limits.deleteOne({ _id: acctKey(key) }); }
 
 async function createSession(userId) {
   const token = crypto.randomBytes(32).toString('hex');
@@ -97,15 +171,14 @@ async function userFromRequest(req) {
 }
 
 /* rate limit: 10 محاولات في الدقيقة لكل IP على مسارات الحسابات */
-const hits = new Map();
-function rateLimit(req, res, next) {
-  const ip = req.ip || 'unknown';
-  const now = Date.now();
-  const list = (hits.get(ip) || []).filter(t => now - t < 60000);
-  if (list.length >= 10) return res.status(429).json({ error: 'محاولات كثيرة. جرّب بعد دقيقة.' });
-  list.push(now); hits.set(ip, list);
-  if (hits.size > 5000) hits.clear();
-  next();
+async function rateLimit(req, res, next) {
+  try {
+    const allowed = await takeIpSlot(req.ip || 'unknown');
+    if (!allowed) return res.status(429).json({ error: 'محاولات كثيرة. جرّب بعد دقيقة.' });
+    next();
+  } catch (e) {
+    next(e);
+  }
 }
 
 /* ---------- app ---------- */
@@ -183,15 +256,15 @@ app.post('/api/auth/login', rateLimit, async (req, res) => {
     const hash = user ? user.passwordHash : await dummyHash();
     const ok = await bcrypt.compare(password, hash);
     if (!user || !ok) {
-      if (user) noteFail(key);
+      if (user) await noteFail(key);
       return badCredentials();
     }
-    if (isLocked(key)) {
+    if (await isLocked(key)) {
       return res.status(429).json({
         error: `الحساب مقفول مؤقتًا بعد محاولات دخول فاشلة كتيرة. جرّب تاني بعد ${LOCK_MINUTES} دقيقة.`
       });
     }
-    fails.delete(key);
+    await clearFails(key);
 
     await users.updateOne({ _id: user._id }, { $set: { lastLoginAt: new Date() } });
     const token = await createSession(user._id);
