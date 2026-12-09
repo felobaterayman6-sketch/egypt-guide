@@ -24,7 +24,9 @@ export function AuthProvider({ children }) {
 
   const value = {
     user, loading,
-    register: body => api.register(body).then(afterAuth),
+    /* التسجيل مش بيدخل تلقائيًا: السيرفر بيرد نفس الرد سواء الحساب جديد أو موجود،
+       فمفيش توكن إلا من الدخول نفسه */
+    register: body => api.register(body).then(d => (d && d.token ? afterAuth(d) : null)),
     login: body => api.login(body).then(afterAuth),
     logout: async () => {
       try { await api.logout(); } catch {}

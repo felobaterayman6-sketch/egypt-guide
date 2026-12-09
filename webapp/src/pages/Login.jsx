@@ -10,6 +10,7 @@ export default function Login() {
   const [form, setForm] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
 
   // بعد الدخول نرجع للصفحة الرئيسية
   useEffect(() => {
@@ -22,10 +23,16 @@ export default function Login() {
     e.preventDefault();
     if (busy) return;
     setError('');
+    setNotice('');
     setBusy(true);
     try {
       if (mode === 'signup') {
-        await register({ name: form.name, email: form.email, phone: form.phone, password: form.password });
+        const created = await register({ name: form.name, email: form.email, phone: form.phone, password: form.password });
+        if (!created) {
+          setNotice('اتعمل الحساب. سجّل الدخول بنفس البيانات.');
+          setForm(f => ({ ...f, identifier: form.email || form.phone, password: '' }));
+          setMode('login');
+        }
       } else {
         await login({ identifier: form.identifier, password: form.password });
       }
@@ -46,9 +53,9 @@ export default function Login() {
       <div className="auth-card">
         <div className="auth-tabs">
           <button type="button" className={mode === 'login' ? 'active' : ''}
-            onClick={() => { setMode('login'); setError(''); }}>دخول</button>
+            onClick={() => { setMode('login'); setError(''); setNotice(''); }}>دخول</button>
           <button type="button" className={mode === 'signup' ? 'active' : ''}
-            onClick={() => { setMode('signup'); setError(''); }}>حساب جديد</button>
+            onClick={() => { setMode('signup'); setError(''); setNotice(''); }}>حساب جديد</button>
         </div>
 
         <form className="auth-form" autoComplete="on" onSubmit={submit}>
@@ -80,6 +87,7 @@ export default function Login() {
           </button>
         </form>
 
+        {notice && <p className="auth-notice" role="status">{notice}</p>}
         {error && <p className="auth-error" role="alert">{error}</p>}
         <p className="auth-locked">
           بنحفظ الاسم والبريد ورقم الموبايل فقط، وكلمة المرور محفوظة مشفّرة. مش بنشارك بياناتك مع حد.

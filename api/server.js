@@ -8,7 +8,10 @@ const MONGODB_URI = process.env.MONGODB_URI || '';
 const DB_NAME = process.env.DB_NAME || 'egypt_guide';
 const ALLOWED = (process.env.ALLOWED_ORIGIN || 'https://felobaterayman6-sketch.github.io')
   .split(',').map(s => s.trim()).filter(Boolean);
-const SESSION_DAYS = 30;
+const SESSION_DAYS = 14;
+const PASSWORD_MAX_BYTES = 72;   // bcrypt بيتجاهل أي بايت بعد 72، فبنرفض الأطول بدل ما نقصّه في السر
+const LOCK_AFTER_FAILS = 5;      // قفل مؤقت للحساب بعد 5 محاولات فاشلة
+const LOCK_MINUTES = 15;
 
 if (!MONGODB_URI) {
   console.error('MONGODB_URI is not set');
@@ -54,6 +57,25 @@ const publicUser = u => ({ id: String(u._id), name: u.name, email: u.email, phon
 
 function hashToken(t) { return crypto.createHash('sha256').update(t).digest('hex'); }
 
+const passwordBytes = p => Buffer.byteLength(p, 'utf8');
+
+/* هاش وهمي ثابت: بنقارن بيه لما الحساب مش موجود عشان وقت الرد يبقى زي وقت الحساب الموجود */
+let dummyHashPromise = null;
+const dummyHash = () => (dummyHashPromise ||= bcrypt.hash(crypto.randomBytes(24).toString('hex'), 12));
+
+/* قفل مؤقت لكل حساب بعد محاولات فاشلة متكررة، فوق حد الـ IP */
+const fails = new Map();
+function isLocked(key) { const r = fails.get(key); return !!r && r.until > Date.now(); }
+function noteFail(key) {
+  const now = Date.now();
+  const rec = fails.get(key) || { n: 0, until: 0 };
+  if (rec.until > now) return;
+  rec.n += 1;
+  if (rec.n >= LOCK_AFTER_FAILS) { rec.n = 0; rec.until = now + LOCK_MINUTES * 60000; }
+  fails.set(key, rec);
+  if (fails.size > 5000) fails.clear();
+}
+
 async function createSession(userId) {
   const token = crypto.randomBytes(32).toString('hex');
   const now = new Date();
@@ -88,10 +110,12 @@ function rateLimit(req, res, next) {
 
 /* ---------- app ---------- */
 const app = express();
+app.disable('x-powered-by');
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '300kb' }));
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000');
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('Cache-Control', 'no-store');
   next();
@@ -109,10 +133,7 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get('/api/health', async (req, res) => {
-  try { await db.command({ ping: 1 }); res.json({ ok: true, db: 'up' }); }
-  catch { res.status(503).json({ ok: false, db: 'down' }); }
-});
+app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 app.post('/api/auth/register', rateLimit, async (req, res) => {
   try {
@@ -124,26 +145,21 @@ app.post('/api/auth/register', rateLimit, async (req, res) => {
     if (name.length < 2 || name.length > 60) return res.status(400).json({ error: 'الاسم لازم يكون بين حرفين و60 حرفًا.' });
     if (!EMAIL_RE.test(email) || email.length > 120) return res.status(400).json({ error: 'البريد الإلكتروني غير صحيح.' });
     if (!phone) return res.status(400).json({ error: 'رقم الموبايل غير صحيح. اكتبه بالشكل 01xxxxxxxxx أو بالكود الدولي.' });
-    if (password.length < 8 || password.length > 200) return res.status(400).json({ error: 'كلمة المرور لازم تكون 8 أحرف على الأقل.' });
+    if (password.length < 8) return res.status(400).json({ error: 'كلمة المرور لازم تكون 8 أحرف على الأقل.' });
+    if (passwordBytes(password) > PASSWORD_MAX_BYTES) return res.status(400).json({ error: 'كلمة المرور طويلة جدًا. خليها 72 حرفًا إنجليزيًا كحد أقصى.' });
 
-    const clash = await users.findOne({ $or: [{ email }, { phone }] }, { projection: { email: 1, phone: 1 } });
-    if (clash) {
-      return res.status(409).json({
-        error: clash.email === email ? 'البريد الإلكتروني مسجّل بالفعل.' : 'رقم الموبايل مسجّل بالفعل.'
-      });
-    }
-
+    /* بنحسب الهاش في كل الحالات، وبعدين نسجّل لو الإيميل والرقم مش مستخدمين.
+       الرد واحد سواء الحساب اتعمل أو كان موجود، عشان محدش يعرف مين مسجّل في الموقع. */
     const passwordHash = await bcrypt.hash(password, 12);
-    const now = new Date();
-    let inserted;
-    try {
-      inserted = await users.insertOne({ name, email, phone, passwordHash, createdAt: now, lastLoginAt: now });
-    } catch (e) {
-      if (e.code === 11000) return res.status(409).json({ error: 'البريد أو الرقم مسجّل بالفعل.' });
-      throw e;
+    const clash = await users.findOne({ $or: [{ email }, { phone }] }, { projection: { _id: 1 } });
+    if (!clash) {
+      try {
+        await users.insertOne({ name, email, phone, passwordHash, createdAt: new Date(), lastLoginAt: null });
+      } catch (e) {
+        if (e.code !== 11000) throw e;   // سباق نادر: حد سجّل بنفس البيانات في نفس اللحظة
+      }
     }
-    const token = await createSession(inserted.insertedId);
-    res.status(201).json({ token, user: publicUser({ _id: inserted.insertedId, name, email, phone, createdAt: now }) });
+    res.status(201).json({ ok: true, message: 'لو البيانات دي متاحة، الحساب اتعمل. سجّل الدخول بنفس البيانات.' });
   } catch (e) {
     console.error('register failed', e.message);
     res.status(500).json({ error: 'حصل خطأ غير متوقع. جرّب تاني.' });
@@ -158,11 +174,24 @@ app.post('/api/auth/login', rateLimit, async (req, res) => {
 
     const email = identifier.includes('@') ? identifier.toLowerCase() : '';
     const phone = email ? '' : normalizePhone(identifier);
-    if (!email && !phone) return res.status(401).json({ error: 'البريد أو الرقم أو كلمة المرور غير صحيحة.' });
+    const badCredentials = () => res.status(401).json({ error: 'البريد أو الرقم أو كلمة المرور غير صحيحة.' });
+    if (!email && !phone) return badCredentials();
 
+    const key = email ? 'e:' + email : 'p:' + phone;
     const user = await users.findOne(email ? { email } : { phone });
-    const ok = user ? await bcrypt.compare(password, user.passwordHash) : false;
-    if (!ok) return res.status(401).json({ error: 'البريد أو الرقم أو كلمة المرور غير صحيحة.' });
+    /* مقارنة bcrypt بتشتغل في الحالتين (بهاش وهمي لو الحساب مش موجود) عشان وقت الرد يبقى واحد */
+    const hash = user ? user.passwordHash : await dummyHash();
+    const ok = await bcrypt.compare(password, hash);
+    if (!user || !ok) {
+      if (user) noteFail(key);
+      return badCredentials();
+    }
+    if (isLocked(key)) {
+      return res.status(429).json({
+        error: `الحساب مقفول مؤقتًا بعد محاولات دخول فاشلة كتيرة. جرّب تاني بعد ${LOCK_MINUTES} دقيقة.`
+      });
+    }
+    fails.delete(key);
 
     await users.updateOne({ _id: user._id }, { $set: { lastLoginAt: new Date() } });
     const token = await createSession(user._id);
@@ -253,6 +282,17 @@ app.put('/api/me/lists', async (req, res) => {
 });
 
 app.use((req, res) => res.status(404).json({ error: 'not found' }));
+
+/* أي خطأ (JSON مكسور، جسم كبير، خطأ داخلي) يرد JSON بدل صفحة HTML بتاعة Express */
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  const status = err.status || err.statusCode || 500;
+  if (status >= 400 && status < 500) {
+    return res.status(status).json({ error: status === 413 ? 'الطلب كبير جدًا.' : 'الطلب غير صحيح.' });
+  }
+  console.error('unhandled error', err.message);
+  res.status(500).json({ error: 'حصل خطأ غير متوقع. جرّب تاني.' });
+});
 
 connect().then(() => {
   app.listen(PORT, () => console.log('api listening on', PORT));
