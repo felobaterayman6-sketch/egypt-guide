@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node scripts/build-site.mjs",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/egypt-guide", "destination": "/", "permanent": true },
+    { "source": "/egypt-guide/:path*", "destination": "/:path*", "permanent": true }
+  ]
+}

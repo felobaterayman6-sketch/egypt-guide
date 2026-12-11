@@ -1,10 +1,13 @@
 // يبني صفحة HTML حقيقية لكل مسار في الموقع حتى يكون لكل محافظة ومعلم رابط خاص به
 // التشغيل: node scripts/gen-pages.mjs
+// SITE_ROOT: المجلد اللي فيه index.html والبيانات (افتراضيًا جذر الريبو، أو dist وقت البناء)
+// SITE_ORIGIN: دومين الموقع في canonical و sitemap و robots
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve('.');
-const SITE = 'https://felobaterayman6-sketch.github.io/egypt-guide/';
+const ROOT = path.resolve(process.env.SITE_ROOT || '.');
+const ORIGIN = (process.env.SITE_ORIGIN || 'https://egypt-guide.vercel.app').replace(/\/+$/, '');
+const SITE = ORIGIN + '/';
 const tpl = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 const readJSON = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -41,10 +44,9 @@ for (const f of fs.readdirSync(path.join(ROOT, 'data/governorates')).filter(f =>
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function render({ route, title, desc }) {
-  const depth = route.split('/').length;
-  const up = '../'.repeat(depth);
+  // المسارات مطلقة من جذر الدومين، فالصفحات الداخلية تحمّل نفس التنسيقات والخطوط والصور
   let html = tpl
-    .replace(/(href=")(css\/|fonts\/|assets\/)/g, `$1${up}$2`)
+    .replace(/((?:href|src)=")(css\/|fonts\/|assets\/)/g, '$1/$2')
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${SITE}${route}/$2`);
@@ -68,4 +70,7 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') +
   `\n</urlset>\n`);
 
-console.log(`generated ${n} pages and sitemap with ${urls.length} urls`);
+fs.writeFileSync(path.join(ROOT, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
+
+console.log(`generated ${n} pages and sitemap with ${urls.length} urls for ${SITE}`);

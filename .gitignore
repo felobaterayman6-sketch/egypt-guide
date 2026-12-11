@@ -10,5 +10,6 @@ secrets.*
 Thumbs.db
 *.log
 node_modules/
+dist/
 .vscode/
 .idea/

@@ -48,6 +48,27 @@ tools/validate.js      فحص سلامة البيانات: node tools/validate.j
 - خطة الرحلة والأماكن المحفوظة تُخزَّن في `localStorage` على جهاز الزائر فقط، ولا تُرسَل لأي خادم.
 - صفحة `login.html` واجهة تجريبية فقط، غير مربوطة بأي نظام حسابات.
 
+## النشر على Vercel (من جذر الدومين)
+
+الموقع بيت بنى في مجلد `dist` وبيت خدم من جذر الدومين بدل المسار `/egypt-guide/`.
+
+إعدادات المشروع في Vercel (وهي مكتوبة كمان في `vercel.json`):
+
+- Framework Preset: **Other**
+- Build Command: `node scripts/build-site.mjs`
+- Output Directory: `dist`
+- Install Command: الافتراضي (السكربت بيثبّت اعتماديات `webapp` بنفسه)
+- Environment Variables: `VITE_API_BASE` = `https://api-production-e6bfa7bd.up.railway.app`
+  و `SITE_ORIGIN` = دومين الموقع الحقيقي (بيتحط في canonical و sitemap و robots؛
+  لو مش متظبط بيستخدم `https://egypt-guide.vercel.app`)
+
+بناء نسخة محلية: `node scripts/build-site.mjs` ثم قدّم مجلد `dist` من جذر السيرفر.
+
+الروابط القديمة `/egypt-guide/*` بتتحوّل تحويل دائم (308) للمسارات الجديدة من `vercel.json`.
+
+مهم: خدمة الحسابات على Railway بتقبل الطلبات من الأصل اللي في متغيّر `ALLOWED_ORIGIN` بس،
+فلازم يتضاف دومين Vercel هناك وإلا تسجيل الدخول مش هيشتغل من الموقع الجديد.
+
 ## مصادر البيانات والصور
 
 - التقسيم الإداري: [Open Admin Data — Egypt Administrative Divisions](https://github.com/open-admin-data/egypt-administrative-divisions) (رخصة CC-BY-4.0).
