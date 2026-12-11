@@ -44,9 +44,12 @@ for (const f of fs.readdirSync(path.join(ROOT, 'data/governorates')).filter(f =>
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function render({ route, title, desc }) {
-  // المسارات مطلقة من جذر الدومين، فالصفحات الداخلية تحمّل نفس التنسيقات والخطوط والصور
+  // التنسيقات والخطوط والصور بمسارات مطلقة من جذر الدومين،
+  // وسكربت التحويل بياخد مسار نسبي عشان يشتغل على النسختين (Vercel والمسار الفرعي القديم)
+  const up = '../'.repeat(route.split('/').length);
   let html = tpl
     .replace(/((?:href|src)=")(css\/|fonts\/|assets\/)/g, '$1/$2')
+    .replace(/(src=")(redirect-host\.js")/g, `$1${up}$2`)
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${SITE}${route}/$2`);
