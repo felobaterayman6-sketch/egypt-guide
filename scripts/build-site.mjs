@@ -25,7 +25,7 @@ run('npx', ['vite', 'build'], {
 for (const dir of ['css', 'fonts', 'assets', 'data', 'legacy']) {
   fs.cpSync(path.join(REPO, dir), path.join(DIST, dir), { recursive: true });
 }
-for (const file of ['404.html', 'redirect.js']) {
+for (const file of ['404.html', 'redirect.js', 'redirect-host.js']) {
   fs.copyFileSync(path.join(REPO, file), path.join(DIST, file));
 }
 
