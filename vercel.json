@@ -4,6 +4,6 @@
   "outputDirectory": "dist",
   "redirects": [
     { "source": "/egypt-guide", "destination": "/", "permanent": true },
-    { "source": "/egypt-guide/:path*", "destination": "/:path*", "permanent": true }
+    { "source": "/egypt-guide/:path(.*)", "destination": "/:path", "permanent": true }
   ]
 }
