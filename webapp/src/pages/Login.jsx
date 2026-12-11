@@ -58,7 +58,8 @@ export default function Login() {
             onClick={() => { setMode('signup'); setError(''); setNotice(''); }}>حساب جديد</button>
         </div>
 
-        <form className="auth-form" autoComplete="on" onSubmit={submit}>
+        {/* method="post" احتياطي: لو الجافاسكريبت اتوقف لأي سبب، الفورم مايبعتش كلمة السر في اللينك */}
+        <form className="auth-form" autoComplete="on" method="post" onSubmit={submit}>
           {mode === 'signup' && (
             <label>الاسم
               <input type="text" name="name" autoComplete="name" value={form.name} onChange={set('name')} placeholder="اسمك" required />
