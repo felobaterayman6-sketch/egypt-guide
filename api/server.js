@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import express from 'express';
 import bcrypt from 'bcryptjs';
 import { MongoClient } from 'mongodb';
+import { sendResetMail } from './mail.js';
 
 const PORT = process.env.PORT || 3000;
 const MONGODB_URI = process.env.MONGODB_URI || '';
@@ -15,6 +16,9 @@ const LOCK_MINUTES = 15;
 const IP_WINDOW_MS = 60000;      // نافذة حد الـ IP: 10 محاولات في الدقيقة
 const IP_LIMIT = 10;
 const FAILS_TTL_MS = 24 * 3600 * 1000;  // عدّاد الفشل القديم يتمسح لوحده بعد يوم
+const RESET_TTL_MINUTES = 30;      // صلاحية رابط إعادة تعيين كلمة المرور
+const RESET_COOLDOWN_SECONDS = 90; // مش أكتر من رابط واحد كل 90 ثانية لنفس الحساب
+const SITE_ORIGIN = (process.env.SITE_ORIGIN || 'https://egypt-guide-five.vercel.app').replace(/\/+$/, '');
 
 if (!MONGODB_URI) {
   console.error('MONGODB_URI is not set');
@@ -22,7 +26,7 @@ if (!MONGODB_URI) {
 }
 
 const client = new MongoClient(MONGODB_URI, { serverSelectionTimeoutMS: 10000 });
-let db, users, sessions, userLists, limits;
+let db, users, sessions, userLists, limits, passwordResets;
 
 async function connect() {
   await client.connect();
@@ -31,6 +35,7 @@ async function connect() {
   sessions = db.collection('sessions');
   userLists = db.collection('user_lists');
   limits = db.collection('rate_limits');
+  passwordResets = db.collection('password_resets');
   await userLists.createIndex({ userId: 1 }, { unique: true });
   /* عدادات المحاولات: صف لكل IP ولكل حساب، وTTL بيمسح الصفوف القديمة لوحده */
   await limits.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0, name: 'rate_limits_ttl' });
@@ -38,6 +43,10 @@ async function connect() {
     { key: { email: 1 }, unique: true, name: 'email_unique' },
     { key: { phone: 1 }, unique: true, name: 'phone_unique' }
   ]);
+  /* روابط إعادة التعيين: بنخزّن الهاش بس، وTTL بيمسح المنتهي لوحده */
+  await passwordResets.createIndex({ tokenHash: 1 }, { unique: true });
+  await passwordResets.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0, name: 'password_resets_ttl' });
+  await passwordResets.createIndex({ userId: 1 });
   await sessions.createIndex({ tokenHash: 1 }, { unique: true });
   await sessions.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
   console.log('mongo connected:', DB_NAME);
@@ -294,6 +303,86 @@ app.post('/api/auth/logout', async (req, res) => {
   } catch (e) {
     console.error('logout failed', e.message);
     res.status(500).json({ error: 'حصل خطأ غير متوقع.' });
+  }
+});
+
+/* ---------- إعادة تعيين كلمة المرور ---------- */
+/* الرد واحد دايمًا: سواء الحساب موجود أو لا، وسواء بعتنا إيميل أو لا،
+   عشان محدش يعرف مين مسجل في الموقع ولا يغرق إيميل حد. */
+const FORGOT_MESSAGE = 'لو البيانات دي مسجّلة عندنا، هيوصلك رابط لإعادة تعيين كلمة المرور. الرابط صالح 30 دقيقة.';
+
+app.post('/api/auth/forgot', rateLimit, async (req, res) => {
+  const same = () => res.json({ ok: true, message: FORGOT_MESSAGE });
+  try {
+    const identifier = clean(req.body?.identifier);
+    const email = identifier.includes('@') ? identifier.toLowerCase() : '';
+    const phone = email ? '' : normalizePhone(identifier);
+    if (!email && !phone) return same();
+
+    const user = await users.findOne(email ? { email } : { phone });
+    if (!user || !user.email) return same();
+
+    /* رابط واحد كل فترة قصيرة لكل حساب، فوق حد الـ IP، عشان مفيش إغراق للإيميل */
+    const now = Date.now();
+    const last = await passwordResets.findOne({ userId: user._id }, { sort: { createdAt: -1 } });
+    if (last && now - last.createdAt.getTime() < RESET_COOLDOWN_SECONDS * 1000) return same();
+
+    const token = crypto.randomBytes(32).toString('hex');
+    await passwordResets.insertOne({
+      userId: user._id,
+      tokenHash: hashToken(token),
+      createdAt: new Date(now),
+      expiresAt: new Date(now + RESET_TTL_MINUTES * 60000),
+      usedAt: null
+    });
+
+    const link = `${SITE_ORIGIN}/reset/?token=${token}`;
+    try {
+      await sendResetMail({ to: user.email, name: user.name, link });
+    } catch (e) {
+      console.error('reset mail failed', e.message);
+    }
+    return same();
+  } catch (e) {
+    console.error('forgot failed', e.message);
+    return same();
+  }
+});
+
+app.post('/api/auth/reset', rateLimit, async (req, res) => {
+  const bad = () => res.status(400).json({ error: 'الرابط غير صحيح أو انتهت صلاحيته. اطلب رابط جديد.' });
+  try {
+    const token = clean(req.body?.token);
+    const password = String(req.body?.password || '');
+    if (!/^[a-f0-9]{64}$/.test(token)) return bad();
+    if (password.length < 8) return res.status(400).json({ error: 'كلمة المرور لازم تكون 8 أحرف على الأقل.' });
+    if (passwordBytes(password) > PASSWORD_MAX_BYTES) {
+      return res.status(400).json({ error: 'كلمة المرور طويلة جدًا. خليها 72 حرفًا إنجليزيًا كحد أقصى.' });
+    }
+
+    const doc = await passwordResets.findOne({ tokenHash: hashToken(token), usedAt: null, expiresAt: { $gt: new Date() } });
+    if (!doc) return bad();
+
+    /* مرة واحدة بس: بنعلّم الرابط مستعمل في نفس اللحظة اللي بنستخدمه فيها */
+    const claim = await passwordResets.findOneAndUpdate({ _id: doc._id, usedAt: null }, { $set: { usedAt: new Date() } });
+    if (!claim) return bad();
+
+    const user = await users.findOne({ _id: doc.userId });
+    if (!user) return bad();
+
+    const passwordHash = await bcrypt.hash(password, 12);
+    await users.updateOne({ _id: user._id }, { $set: { passwordHash } });
+
+    /* كل الجلسات القديمة تموت، والروابط الباقية تتمسح، والقفل المؤقت يتفك */
+    await sessions.deleteMany({ userId: user._id });
+    await passwordResets.deleteMany({ userId: user._id });
+    if (user.email) await limits.deleteOne({ _id: acctKey('e:' + user.email) });
+    if (user.phone) await limits.deleteOne({ _id: acctKey('p:' + user.phone) });
+
+    res.json({ ok: true, message: 'تم تغيير كلمة المرور. سجّل الدخول بالكلمة الجديدة.' });
+  } catch (e) {
+    console.error('reset failed', e.message);
+    res.status(500).json({ error: 'حصل خطأ غير متوقع. جرّب تاني.' });
   }
 });
 

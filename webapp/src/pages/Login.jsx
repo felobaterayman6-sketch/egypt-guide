@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../auth.jsx';
+import { link } from '../data.js';
 import { PageHead } from '../ui.jsx';
 
 const EMPTY = { name: '', email: '', phone: '', password: '' };
@@ -93,6 +94,7 @@ export default function Login() {
         <p className="auth-locked">
           بنحفظ الاسم والبريد ورقم الموبايل فقط، وكلمة المرور محفوظة مشفّرة. مش بنشارك بياناتك مع حد.
         </p>
+        <p className="auth-locked"><a href={link('reset') + '/'}>نسيت كلمة المرور؟</a></p>
       </div>
     </div>
   );

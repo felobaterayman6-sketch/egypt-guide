@@ -14,6 +14,7 @@ import Atlas from './pages/Atlas.jsx';
 import Search from './pages/Search.jsx';
 import Explorer from './pages/Explorer.jsx';
 import Login from './pages/Login.jsx';
+import Reset from './pages/Reset.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 // تنسيقات الموقع (style.css و react.css و fonts.css) صارت في index.html مباشرة،
@@ -51,7 +52,7 @@ function App() {
     const t = { cities: 'المدن والمحافظات', city: data.cities.find(c => c.id === id)?.name,
       landmarks: 'المعالم', landmark: data.landmarks.find(l => l.id === id)?.name, trip: 'رحلتي',
       atlas: 'دليل معالم المحافظات', search: 'ابحث عن مكان', explorer: 'استكشاف المحافظات',
-      login: 'تسجيل الدخول' }[page || 'home'];
+      login: 'تسجيل الدخول', reset: 'استرجاع كلمة المرور' }[page || 'home'];
     document.title = page && t ? `${t} | ${data.site.name}` : data.site.name;
   }, [data, page, id]);
 
@@ -68,7 +69,8 @@ function App() {
     search: () => <Search {...data} query={query} />,
     explorer: () => <Explorer id={id} />,
     trip: () => <Trip />,
-    login: () => <Login />
+    login: () => <Login />,
+    reset: () => <Reset query={query} />
   };
   const View = routes[page];
   return <Layout site={data.site} page={page}>{View ? <View /> : <NotFound />}</Layout>;

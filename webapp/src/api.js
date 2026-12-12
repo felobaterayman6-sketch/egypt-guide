@@ -30,6 +30,8 @@ async function request(path, { method = 'GET', body, auth = false } = {}) {
 export const api = {
   register: body => request('/api/auth/register', { method: 'POST', body }),
   login: body => request('/api/auth/login', { method: 'POST', body }),
+  forgot: body => request('/api/auth/forgot', { method: 'POST', body }),
+  reset: body => request('/api/auth/reset', { method: 'POST', body }),
   me: () => request('/api/auth/me', { auth: true }),
   logout: () => request('/api/auth/logout', { method: 'POST', auth: true }),
   getLists: () => request('/api/me/lists', { auth: true }),
